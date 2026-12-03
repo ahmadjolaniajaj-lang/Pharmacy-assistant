@@ -58,6 +58,511 @@ img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-
 <button data-t="assess" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1M8.5 14l2.5 2.5 4.5-5"/></svg>التقييم</button>
 <button data-t="skin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>الجلدية</button>
 <button data-t="beauty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>البشرة</button>
+<button data-t="lib"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>المكتبة</button>
+</nav>
+<details class="card" id="aiset"><summary><b>⚙️ محركات الذكاء الاصطناعي (اختياري — المقارنة المحلية تعمل بدون مفتاح)</b></summary><div id="aicf"></div><button class="btn s" id="aick">فحص حالة المحركات الآن</button><div id="aist" class="note"></div><button class="btn s" id="aisv">حفظ الإعدادات</button><div class="note">المقارنة المحلية تعمل فوراً بدون أي API أو إنترنت. وإذا فعّلت محركاً سحابياً بمفتاحه فيمكن الدمج أو المقارنة السحابية أيضاً.</div></details>
+
+<section id="assess">
+<div class="card" id="cmpbox"><h3>وصف الشكوى</h3><label class="f">اكتب شكوى المريض بكلماتك (مثال: وجع ومغص بالبطن، أو وجع بالقدم والكاحل) فتظهر الأقسام المناسبة</label><input type="text" id="cmpt" autocomplete="off" placeholder="مثال: وجع بالقدم والكاحل"><div id="cmpr"></div></div>
+<div class="card">
+<h3>بيانات المريض</h3>
+<label class="f">الحالة</label><select id="mod"></select>
+<label class="f">العمر (سنة)</label><input type="number" id="age" min="0" max="120" inputmode="numeric">
+<label class="f">الوزن (كغ) اختياري: يحسب جرعة الأطفال</label><input type="number" id="wt" min="0" max="200" inputmode="decimal">
+<label class="f">الجنس</label><select id="sex"><option value="f">أنثى</option><option value="m">ذكر</option></select>
+<div class="ck" id="pregw"><input type="checkbox" id="preg"><label for="preg">حامل أو مرضعة</label></div>
+<select id="tri" hidden><option value="1">الثلث الأول (1 إلى 3 أشهر)</option><option value="2">الثلث الثاني (4 إلى 6 أشهر)</option><option value="3">الثلث الثالث (7 إلى 9 أشهر)</option><option value="L">مرضعة</option></select>
+</div>
+<div class="card"><h3>الأعراض</h3><div id="core"></div></div>
+<div class="card"><h3>أعلام حمراء</h3><div id="flags"></div></div>
+<button class="btn" id="go">قيّم الحالة</button>
+<div id="out"></div>
+</section>
+
+<section id="skin" hidden>
+<div class="card">
+<h3>مقارنة حالة جلدية بالمكتبة المرجعية</h3>
+<label class="f">العمر (سنة)</label><input type="number" id="sa" min="0" max="120" inputmode="numeric">
+<div class="ck"><input type="checkbox" id="sr"><label for="sr">حامل أو مرضعة</label></div>
+<label class="f">الموضع / المدة / حكة (اختياري)</label>
+<textarea id="sn" rows="2" placeholder="مثال: طفل 4 سنوات، الساعد، 3 أيام، حكة شديدة"></textarea>
+<input type="file" id="sf" accept="image/*" capture="environment" hidden>
+<input type="file" id="sh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="sb">📷 الكاميرا</button><button class="btn s" id="sg">🖼️ المعرض</button></div>
+<img class="pv" id="spv" hidden alt="">
+<button class="btn" id="sc" hidden>قارن مع المكتبة</button>
+<div id="si" class="res wa" hidden></div>
+<div id="sp"></div>
+<div class="note">تُقارن الصورة محلياً مع مكتبتك دون اشتراط API. لا تُعتمد النتيجة وحدها: الأحمر الذي لا يبيض بالضغط، الحمى، الانتشار السريع، الرضع، أو إصابة العين والفم تستوجب التحويل.</div>
+</div>
+</section>
+
+<section id="beauty" hidden>
+<div class="card"><h3>تقييم بالأسئلة (اختر المشكلة)</h3><div class="grid" id="kq"></div></div>
+<div class="card">
+<h3>تحليل البشرة بالصورة والمقارنة بالمكتبة</h3>
+<label class="f">العمر (سنة)</label><input type="number" id="ka" min="0" max="120" inputmode="numeric">
+<div class="ck"><input type="checkbox" id="kr"><label for="kr">حامل أو مرضعة</label></div>
+<label class="f">نوع البشرة / المشكلة / المدة / المنتجات المستعملة (اختياري)</label>
+<textarea id="kn" rows="2" placeholder="مثال: بشرة دهنية، حبوب بالجبهة منذ شهرين، أستعمل غسولاً قوياً"></textarea>
+<input type="file" id="kf" accept="image/*" capture="environment" hidden>
+<input type="file" id="kh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="kb">📷 الكاميرا</button><button class="btn s" id="kg">🖼️ المعرض</button></div>
+<img class="pv" id="kpv" hidden alt="">
+<button class="btn" id="kc" hidden>قارن مع المكتبة</button>
+<div id="ki" class="res wa" hidden></div>
+<div id="kp"></div>
+<div class="note">تعمل المقارنة البصرية المحلية مع مكتبتك فوراً دون الحاجة لـ API. النتيجة دعم قرار وليست تشخيصاً.</div>
+</div>
+</section>
+
+<section id="lib" hidden>
+<div class="card" id="batch"><h3>رفع دفعة صور مكتوب عليها اسم الحالة</h3>
+<label class="f">القسم</label><select id="bk"><option value="derm">جلدية (أمراض)</option><option value="skin">بشرة وتجميل</option></select>
+<div class="note">اختر عدة صور، وأدخل أو راجع اسم الحالة والتصنيف والوصف ثم احفظ.</div>
+<div class="ck"><input type="checkbox" id="ai"><label for="ai">قراءة تلقائية عبر AI (يتطلب مفتاح/جلسة مفعّلة؛ الحفظ اليدوي يعمل دائماً)</label></div>
+<input type="file" id="bf" accept="image/*" multiple hidden>
+<button class="btn s" id="bb">🖼️ اختيار صور متعددة</button>
+<datalist id="rl"></datalist><div id="bl"></div><button class="btn" id="bs" hidden>حفظ الكل في المكتبة</button></div>
+<div class="card">
+<h3>إضافة صورة مرجعية</h3>
+<div id="libmsg" class="note" hidden></div>
+<div id="addbox">
+<label class="f">القسم</label><select id="rk"><option value="derm">جلدية (أمراض)</option><option value="skin">بشرة وتجميل</option></select>
+<label class="f">التصنيف</label><select id="rc"></select>
+<label class="f">اسم الحالة</label><input type="text" id="rn" placeholder="مثال: قوباء (Impetigo)">
+<label class="f">ملاحظات ومصدر الصورة</label><input type="text" id="rt" placeholder="المصدر، أهم علامات التمييز">
+<input type="file" id="rf" accept="image/*" capture="environment" hidden>
+<input type="file" id="rh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="rb">📷 الكاميرا</button><button class="btn s" id="rg">🖼️ المعرض</button></div>
+<img class="pv" id="rpv" hidden alt="">
+<button class="btn" id="rs" hidden>حفظ في المكتبة</button>
+</div>
+</div>
+<div class="card"><h3>🔒 نسخ المشاركة للزملاء</h3><div class="note">تنشئ ملفاً خاصاً لكل زميل بعلامة مائية وتاريخ انتهاء ورمز دخول اختياري.</div><label class="f">اسم الزميل</label><input type="text" id="gn"><label class="f">صالحة حتى (اختياري، مثل 2027-01-31)</label><input type="text" id="ge" inputmode="numeric"><label class="f">رمز الدخول (اختياري)</label><input type="text" id="gc"><button class="btn" id="gb">إنشاء نسخة للزميل</button></div>
+<div class="card"><h3>نسخة احتياطية ونقل المكتبة</h3><div class="note">الصور المحلية محفوظة في هذا المتصفح (`IndexedDB`) وتعمل بدون إنترنت. صدّر نسخة احتياطية بشكل دوري.</div><div id="stor" class="note"></div><div class="row"><button class="btn s" id="ex">⬇️ تصدير المكتبة</button><button class="btn s" id="im">⬆️ استيراد نسخة</button></div><input type="file" id="imf" accept=".json,application/json" multiple hidden><button class="btn s" id="rcb">🔁 مراجعة وإعادة تصنيف المكتبة تلقائياً</button><button class="btn" id="sy" hidden>☁️ مزامنة المكتبة مع السحابة</button></div>
+<div class="card"><h3>المكتبة (<span id="cnt">0</span>)</h3><div class="grid" id="refs"></div></div>
+</section>
+</main>
+
+<script>
+const SHARE=false;
+const GUARD=null;
+const LIBIDX=null;
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const A=(n,c)=>({n,c,ab:1}),O=(n,c)=>({n,c});
+
+/* ===== محرك المقارنة الذكية المتكامل (بنية dHash + توزيع مكاني + ألوان) ===== */
+const SmartImageEngine={
+  async loadImage(source){
+    if(source instanceof HTMLImageElement){
+      if(source.complete)return source;
+      return new Promise((res,rej)=>{source.onload=()=>res(source);source.onerror=rej});
+    }
+    const url=source instanceof Blob?URL.createObjectURL(source):source;
+    return new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.crossOrigin='anonymous';
+      img.onload=()=>{if(source instanceof Blob)URL.revokeObjectURL(url);resolve(img)};
+      img.onerror=e=>{if(source instanceof Blob)URL.revokeObjectURL(url);reject(e)};
+      img.src=url;
+    });
+  },
+  async extractFeatures(source){
+    const img=await this.loadImage(source);
+    const hCanvas=document.createElement('canvas');hCanvas.width=9;hCanvas.height=8;
+    const hCtx=hCanvas.getContext('2d');hCtx.drawImage(img,0,0,9,8);
+    const hData=hCtx.getImageData(0,0,9,8).data;
+    let dHash='';
+    for(let y=0;y<8;y++){
+      for(let x=0;x<8;x++){
+        const i1=(y*9+x)*4,i2=(y*9+x+1)*4;
+        const g1=0.299*hData[i1]+0.587*hData[i1+1]+0.114*hData[i1+2];
+        const g2=0.299*hData[i2]+0.587*hData[i2+1]+0.114*hData[i2+2];
+        dHash+=g1>g2?'1':'0';
+      }
+    }
+    const fCanvas=document.createElement('canvas');fCanvas.width=16;fCanvas.height=16;
+    const fCtx=fCanvas.getContext('2d');fCtx.drawImage(img,0,0,16,16);
+    const fData=fCtx.getImageData(0,0,16,16).data;
+    const spatialVec=[],hist=new Array(48).fill(0),total=256;
+    for(let i=0;i<fData.length;i+=4){
+      const r=fData[i],g=fData[i+1],b=fData[i+2];
+      spatialVec.push(r/255,g/255,b/255);
+      hist[Math.floor(r/16)]+=1/total;
+      hist[16+Math.floor(g/16)]+=1/total;
+      hist[32+Math.floor(b/16)]+=1/total;
+    }
+    return {dHash,spatialVec,hist};
+  },
+  compareFeatures(featA,featB){
+    let diff=0;
+    for(let i=0;i<featA.dHash.length;i++)if(featA.dHash[i]!==featB.dHash[i])diff++;
+    const structScore=1-diff/featA.dHash.length;
+
+    let dot=0,normA=0,normB=0;
+    for(let i=0;i<featA.spatialVec.length;i++){
+      dot+=featA.spatialVec[i]*featB.spatialVec[i];
+      normA+=featA.spatialVec[i]**2;
+      normB+=featB.spatialVec[i]**2;
+    }
+    const spatialScore=(normA&&normB)?dot/(Math.sqrt(normA)*Math.sqrt(normB)):0;
+
+    let histSum=0;
+    for(let i=0;i<featA.hist.length;i++)histSum+=Math.min(featA.hist[i],featB.hist[i]);
+    const colorScore=histSum/3;
+
+    const total=(spatialScore*0.40)+(structScore*0.35)+(colorScore*0.25);
+    return {
+      total:Math.max(0,Math.min(100,Math.round(total*100))),
+      spatial:Math.round(spatialScore*100),
+      struct:Math.round(structScore*100),
+      color:Math.round(colorScore*100)
+    };
+  }
+};
+
+const MODS=[
+{name:'التهاب المسالك البولية',pn:'ويُفضّل زرع بول لأن التهاب المسالك بالحمل قد يتطور بسرعة',minAge:16,maxAge:64,fOnly:1,need:2,
+core:['حرقة أو ألم عند التبول','تكرار التبول','إلحاح بولي','ألم فوق العانة','بول عكر أو كريه الرائحة'],
+flags:['حرارة أو قشعريرة|u','ألم في الخاصرة أو الظهر|u','دم ظاهر في البول','غثيان أو تقيؤ|u','إفرازات أو تهيج مهبلي|w|f','سكري غير منضبط أو نقص مناعة','قسطرة بولية','التهابات متكررة (2 خلال 6 أشهر أو 3 خلال سنة)|w','الأعراض أكثر من 7 أيام|w'],
+ok:'احتمال التهاب مثانة بسيط غير معقد',
+care:['حوّل لوصف مضاد حيوي وفق البروتوكول المحلي','سوائل كافية ومسكن مناسب','مراجعة طبية إذا لم تتحسن خلال 48 ساعة أو ظهرت حرارة أو ألم خاصرة'],
+why:['التهاب كلية','حصى بولية','التهاب مهبلي أو منقول جنسياً','التهاب أو تضخم بروستات','سكري أو انسداد بولي'],
+tests:['تحليل بول وزرع وحساسية','CBC وCRP وكرياتينين','سونار كلى ومسالك'],
+opts:[A('Nitrofurantoin','تجنب مع قصور كلوي (eGFR أقل من 45) وقرب موعد الولادة'),A('Fosfomycin (جرعة واحدة)','بديل حسب التوفر'),A('Trimethoprim','تجنب في الثلث الأول من الحمل ومع ارتفاع البوتاسيوم'),A('Cephalexin','بديل آمن نسبياً بالحمل'),O('Paracetamol','انتبه للحد الأقصى اليومي وأمراض الكبد'),O('Ibuprofen','تجنب مع القرحة والربو والقصور الكلوي والمميعات')]},
+{name:'الشقيقة / الصداع',ex:[['thund','grad']],minAge:12,need:4,
+core:['ألم نابض','في جانب واحد','متوسط إلى شديد','يزداد مع الحركة','غثيان أو تقيؤ|u','حساسية للضوء أو الصوت','هالة قبل الصداع'],
+flags:['صداع مفاجئ شديد جداً|thund,u','أول صداع بعد عمر 50||a50','تيبس رقبة مع حرارة|u','ضعف أو تنميل بجانب أو اضطراب كلام ونظر مستمر|u','بعد ضربة على الرأس|u','تغير بالوعي أو تشنج|u'],
+ok:'احتمال شقيقة',care:['راحة بمكان هادئ ومظلم','انتظام النوم والوجبات والترطيب'],why:['صداع توتري أو عنقودي','ارتفاع ضغط الدم','التهاب جيوب','أسباب عصبية'],tests:['قياس الضغط','فحص عصبي','تصوير دماغ عند اللزوم'],
+opts:[O('Ibuprofen','مع الطعام؛ تجنب مع القرحة والحمل'),O('Paracetamol','أقل فعالية وحده'),O('Metoclopramide','للغثيان؛ قصير المدى'),O('Sumatriptan','حسب القانون المحلي؛ تجنب مع أمراض القلب والضغط غير المنضبط')]},
+{name:'روتين العناية اليومية (حسب نوع البشرة)',grp:'skin',need:1,
+dx:{oil:'بشرة دهنية',dry:'بشرة جافة',comb:'بشرة مختلطة',sens:'بشرة حساسة'},ex:[['oil','dry','comb'],['dry','comb']],
+core:['لمعان خلال ساعات من الغسل|oil','مسام واضحة وميل للحبوب|oil','شد وتقشر بعد الغسل|dry','جفاف أغلب اليوم|dry','دهنية بمنطقة T وجفاف بالخدين|comb','احمرار أو وخز مع المنتجات|sens'],
+flags:['تورم أو طفح حاد بعد منتج|u','عدوى (صديد أو حرارة)','بقعة تتغير بالشكل أو اللون|u'],
+ok:'روتين عناية مقترح حسب نوع البشرة',
+care:['صباحاً: غسول لطيف ثم مرطب ثم واقي شمس SPF 30 فأعلى','مساءً: غسول لطيف ثم مرطب أو المكوّن الفعال','أدخل منتجاً جديداً واحداً كل 2 إلى 3 أسابيع'],
+why:['التهاب جلد تماسي','أكزيما أو ورديّة','عدوى جلدية'],tests:['تقييم طبيب جلدية'],
+opts:[O('Gel / foaming cleanser','للدهنية والمختلطة؛ مرتين يومياً'),O('Cream / milk cleanser','للجافة والحساسة'),O('Rich moisturizer with ceramides','للجافة والحساسة'),O('Salicylic acid 0.5-2%','مقشر للدهنية والمسام'),O('Sunscreen SPF 30-50','أساسي لكل الأنواع')]},
+{name:'حب الشباب',grp:'skin',minAge:10,need:1,crit:['n'],sev:['n','p','c'],
+dx:{c:'خفيف (رؤوس سوداء وبيضاء)',p:'متوسط (بثور التهابية)',n:'شديد (عقد وأكياس): طبيب جلدية'},
+core:['رؤوس سوداء أو بيضاء|c','بثور حمراء صغيرة أو بها صديد|p','عقد أو أكياس عميقة ومؤلمة|n','دهنية ولمعان','آثار داكنة أو ندبات'],
+flags:['حرارة أو ألم مفاصل مع الحبوب|u','ندبات عميقة منتشرة','اشتباه تكيس مبايض|w','حمل|w|fa12'],
+ok:'حب شباب خفيف إلى متوسط',care:['غسل لطيف مرتين فقط، بدون عصر الحبوب','مرطب غير كوميدوجيني وواقي شمس يومياً'],why:['حب شباب شديد','تكيس المبايض','أدوية'],tests:['تقييم طبيب جلدية'],
+opts:[O('Benzoyl peroxide 2.5-5%','خط أول للبثور؛ ابدأ تدريجياً'),O('Adapalene 0.1% gel','للكوميدونات والبثور؛ ليس للحمل'),O('Azelaic acid 15-20%','بديل أخف ويفيد الآثار الداكنة'),O('Salicylic acid 0.5-2%','للكوميدونات')]},
+{name:'جفاف وحساسية واحمرار البشرة',grp:'skin',need:1,
+dx:{dry:'جفاف الجلد',ecz:'أكزيما / التهاب جلد',ros:'ورديّة',seb:'التهاب جلد دهني',sens:'تهيج أو حساسية منتج'},ex:[['ros','ecz','seb']],
+core:['شد وتقشر|dry','حكة شديدة وبقع حمراء متقشرة|ecz','احمرار وجنتين وأنف مع توهج|ros','قشور دهنية بجانب الأنف والحاجبين|seb','حرقة أو وخز بعد منتج جديد|sens'],
+flags:['تورم الوجه أو الشفتين|u','احمرار العين مع ألم|u','عدوى (فقاعات أو صديد أو حرارة)'],
+ok:'مشكلة حاجز بشرة',care:['رطّب مرتين يومياً وبعد الاستحمام مباشرة','ماء فاتر وغسول لطيف خالٍ من العطور'],why:['أكزيما','ورديّة','التهاب جلد دهني','التهاب جلد تماسي'],tests:['تقييم طبيب جلدية'],
+opts:[O('Emollient with ceramides','للجفاف والأكزيما والحساسة'),O('Panthenol repair cream','مرمم ومهدئ'),O('Hydrocortisone 1%','للأكزيما الخفيفة قصير المدى'),O('Mineral sunscreen','يحمي ويهدئ الحساسة')]},
+{name:'التصبغات والكلف وآثار الحبوب',grp:'skin',minAge:12,need:1,
+dx:{mel:'كلف',pih:'تصبغ بعد الالتهاب',lent:'بقع شمسية'},
+core:['بقع بنية متماثلة على الخدين والجبهة|mel','آثار داكنة بعد حبوب أو جرح|pih','بقع بنية بعد التعرض للشمس|lent'],
+flags:['بقعة تتغير بالشكل أو اللون أو تنزف|u','حمل|w|fa12'],
+ok:'تصبغ سطحي',care:['واقي شمس SPF 50 يومياً وتجديده','النتائج تحتاج 8 إلى 12 أسبوعاً'],why:['كلف','تصبغ بعد الالتهاب','بقع شمسية'],tests:['فحص جلدية'],
+opts:[O('Sunscreen SPF 50','الأساس اليومي'),O('Azelaic acid 15-20%','آمن نسبياً؛ يفيد الكلف والآثار'),O('Vitamin C serum','صباحاً مضاد أكسدة ومفتّح'),O('Hydroquinone 2%','للكلف؛ حتى 3 أشهر ثم استراحة؛ ليس للحمل')]},
+{name:'واقيات الشمس (اختيار المناسب)',grp:'skin',minAge:1,need:1,
+core:['بشرة دهنية أو معرضة للحبوب|oil','بشرة جافة|dry','بشرة حساسة أو ورديّة|sens','نشاط خارجي مطوّل أو سباحة|out','أستعمله مع مكياج|mk'],
+flags:['حروق شمس شديدة مع فقاعات|u','تحسس ضوئي دوائي|w'],
+ok:'واقي شمس مناسب',care:['كمية كافية قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين'],why:['حروق شمس','تحسس ضوئي'],tests:['تقييم طبيب جلدية'],
+opts:[O('Mineral sunscreen SPF 30-50','للحساسة والأطفال والحمل'),O('Gel / fluid sunscreen','للدهنية والمعرضة للحبوب'),O('Cream sunscreen','للجافة')]}
+];
+
+const R={'Salicylic':{a:12,h:['dry','sens']},'Benzoyl':{a:12},'Adapalene':{a:12,np:[1,2,3]},'Azelaic':{a:12,h:['dry','ecz','seb']},'Hydroquinone':{a:12,np:[1,2,3],nl:1},'Hydrocortisone':{a:12,h:['ros','seb']},'Ibuprofen':{a:1,np:[1,2,3]},'Sumatriptan':{a:18,np:[1,2,3]},'Metoclopramide':{a:18},'Nitrofurantoin':{a:1,3,nl:1},'Trimethoprim':{a:1}};
+const DZ={'Paracetamol':{a:'500 إلى 1000 مغ كل 4 إلى 6 ساعات، الأقصى 4 غ/يوم',p:'15 مغ/كغ كل 4 إلى 6 ساعات، الأقصى 75 مغ/كغ/يوم',k:[15,15,1000]},'Ibuprofen':{a:'200 إلى 400 مغ كل 6 إلى 8 ساعات مع الطعام',p:'5 إلى 10 مغ/كغ كل 6 إلى 8 ساعات',k:[5,10,400]}};
+
+const sel=$('#mod');let m=MODS[0],CF={};
+function fillSel(){const cur=m,sx=$('#sex').value,gr={g:el('optgroup'),s:el('optgroup')};gr.g.label='طب الصيدلية';gr.s.label='البشرة والتجميل';sel.replaceChildren();MODS.forEach((x,i)=>{if(x.f&&(sx==='m'||parseInt($('#age').value)<8))return;const o=el('option',null,x.name);o.value=i;(x.grp==='skin'?gr.s:gr.g).append(o)});sel.append(gr.g,gr.s);const k=MODS.indexOf(cur);if([...sel.options].some(o=>+o.value===k))sel.value=k}
+function doseOf(n){let b=null,l=-1;for(const k in DZ)if(n.startsWith(k)&&k.length>l){b=k;l=k.length}return b?DZ[b]:null}
+function doseLine(o){const d=doseOf(o.n);if(!d)return '';const ag=parseFloat($('#age').value),wt=parseFloat($('#wt').value);if(isNaN(ag))return 'للبالغ: '+d.a;if(ag<12){let t=d.p;if(d.k&&wt>0){const v=Math.min(d.k[0]*wt,d.k[2]||1e9);t+=' ← حوالي '+v.toFixed(v<10?1:0)+' مغ ('+wt+' كغ)'}return t}return d.a}
+function planBox(name,opts,title,lvl){
+const c=el('div','card');c.append(el('h3',null,'قرارك كصيدلاني: العلاج الموصى به'));
+const boxes=[];opts.forEach(o=>{const d=el('div','ck'),k=el('input'),lb=el('label'),id='o'+Math.random().toString(36).slice(2);k.type='checkbox';k.id=id;lb.htmlFor=id;lb.append(el('span',null,o.n),el('div','cn',o.c));const dl=doseLine(o);if(dl)lb.append(el('div','dz','💊 '+dl));d.append(k,lb);c.append(d);boxes.push([k,o])});
+const nt=el('textarea');nt.rows=2;nt.placeholder='نصائح ومتابعة للمريض';
+const out=el('textarea');out.rows=6;out.readOnly=true;out.hidden=true;
+const b=el('button','btn','إنشاء الملخص');
+b.onclick=()=>{const L=['الحالة: '+name,'التاريخ: '+new Date().toLocaleDateString('ar'),'النتيجة: '+title];const ch=boxes.filter(x=>x[0].checked).map(x=>x[1].n);if(ch.length)L.push('العلاج المختار: '+ch.join('، '));if(nt.value.trim())L.push('نصائح: '+nt.value.trim());out.value=L.join('\n');out.hidden=false;out.select()};
+c.append(el('label','f','نصائح ومتابعة'),nt,b,out);return c}
+function checks(box,list){box.replaceChildren();list.forEach((t,i)=>{const [tx,tg,sp]=t.split('|'),d=el('div','ck'),c=el('input');c.type='checkbox';c.id=box.id+i;c.onchange=sync;d.dataset.t=tg||'';if(sp){if(sp.includes('f'))d.dataset.f=1;const a=sp.match(/a(\d+)/);if(a)d.dataset.a=a[1]}const l=el('label',null,tx);l.htmlFor=c.id;d.append(c,l);box.append(d)})}
+function sync(){const age=parseInt($('#age').value),sx=$('#sex').value,pw=sx!=='f'||(!isNaN(age)&&age<12);$('#pregw').hidden=pw;if(pw)$('#preg').checked=false;$('#tri').hidden=!$('#preg').checked;const its=[...document.querySelectorAll('#core .ck,#flags .ck')],on=new Set();its.forEach(d=>{if(d.firstChild.checked)d.dataset.t.split(',').forEach(t=>t&&on.add(t))});its.forEach(d=>{const c=d.firstChild,t=d.dataset.t.split(',').filter(Boolean);const bad=(d.dataset.f&&sx!=='f')||(d.dataset.a&&!isNaN(age)&&age<+d.dataset.a)||t.some(x=>(CF[x]||[]).some(y=>on.has(y)));if(bad)c.checked=false;c.disabled=!!bad;d.classList.toggle('dis',!!bad)})}
+function load(){m=MODS[+sel.value];CF={};(m.ex||[]).forEach(g=>g.slice(1).forEach(b=>{(CF[g[0]]=CF[g[0]]||[]).push(b);(CF[b]=CF[b]||[]).push(g[0])}));checks($('#core'),m.core);checks($('#flags'),m.flags);$('#out').replaceChildren();sync()}
+sel.onchange=load;fillSel();load();
+function buildKq(){const c=$('#kq');c.replaceChildren();MODS.forEach((x,i)=>{if(x.grp!=='skin')return;const b=el('button','btn s',x.name);b.onclick=()=>{document.querySelector('nav button[data-t=assess]').click();sel.value=i;load()};c.append(b)})}
+buildKq();
+
+$('#cmpt').oninput=()=>{const r=$('#cmpr');r.replaceChildren();const q=$('#cmpt').value.trim();if(q.length<2)return;const hits=MODS.map((x,i)=>[x,i]).filter(([x])=>x.name.includes(q)||x.core.some(c=>c.includes(q)));if(!hits.length){r.append(el('div','note','لم يتم العثور على قسم مطابق؛ جرّب كلمة أخرى أو اختر من القائمة.'));return}hits.slice(0,6).forEach(([x,i])=>{const b=el('button','btn s',x.name);b.onclick=()=>{sel.value=i;load()};r.append(b)})};
+
+function refresh(){const old=m;fillSel();if(MODS[+sel.value]!==old)load();else sync()}
+$('#sex').onchange=refresh;$('#preg').onchange=sync;$('#age').onchange=refresh;$('#age').oninput=sync;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+['assess','skin','beauty','lib'].forEach(s=>$('#'+s).hidden=s!==b.dataset.t)});
+
+$('#go').onclick=()=>{
+const age=parseInt($('#age').value),sex=$('#sex').value,pr=sex==='f'&&$('#preg').checked,crit=[],urg=[],amb=[];
+if(isNaN(age)){msg('أدخل العمر');return}
+if(m.minAge&&age<m.minAge)crit.push('العمر أقل من '+m.minAge+' سنة');
+if(m.fOnly&&sex==='m')crit.push('مريض ذكر');
+document.querySelectorAll('#flags .ck').forEach(d=>{if(!d.firstChild.checked)return;const t=d.dataset.t.split(','),tx=d.lastChild.textContent;(t.includes('u')?urg:t.includes('w')?amb:crit).push(tx)});
+const n=document.querySelectorAll('#core input:checked').length,o=$('#out');o.replaceChildren();
+let cls,title,acts;
+if(urg.length){cls='rd';title='تحويل عاجل إلى الطبيب';acts=urg.concat(crit)}
+else if(crit.length){cls='rd';title='يُنصح بمراجعة الطبيب';acts=crit}
+else if(n>=m.need){cls='ok';title=m.ok;acts=m.care}
+else{cls='wa';title='الأعراض لا تكفي لترجيح: '+m.name;acts=['أعد السؤال أو ابحث عن سبب آخر','مراجعة طبية إذا استمرت الأعراض']}
+const r=el('div','res '+cls),ul=el('ul');r.append(el('b',null,title));acts.forEach(a=>ul.append(el('li',null,a)));r.append(ul);o.append(r);
+if(m.opts&&m.opts.length)o.append(planBox(m.name,m.opts,title,urg.length?1:0));
+};
+
+function msg(t){const d=el('div','toast',t);document.body.append(d);setTimeout(()=>d.remove(),5000)}
+function shrink(f,max=1024){return new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);
+i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
+c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};
+i.onerror=no;i.src=u})}
+
+/* ===== قاعدة بيانات المكتبة المحلية IndexedDB ===== */
+let refs=[],lref=[];
+const IDBN='pharmacyLib',IDS='refs';
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open(IDBN,1);q.onupgradeneeded=()=>q.result.createObjectStore(IDS,{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+const tx=async(m,f)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction(IDS,m),r=f(t.objectStore(IDS));t.oncomplete=()=>{d.close();ok(r&&r.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
+function mergeRefs(){refs=lref.slice();draw()}
+function storInfo(){try{navigator.storage.estimate().then(e=>{const n=$('#stor');if(n)n.textContent='المساحة المستخدمة: '+(e.usage/1048576).toFixed(1)+' MB من '+Math.round(e.quota/1048576)+' MB'}).catch(()=>{})}catch(e){}}
+async function loadLocal(){try{const a=await tx('readonly',s=>s.getAll());lref.forEach(r=>r.url&&URL.revokeObjectURL(r.url));lref=(a||[]).map(r=>({...r,local:true,url:r.blob?URL.createObjectURL(r.blob):r.url}))}catch(e){lref=[]}mergeRefs();storInfo()}
+async function addLocal(o){const id='l'+Date.now()+'-'+Math.random().toString(36).slice(2,7);const smartFeat=await SmartImageEngine.extractFeatures(o.blob);await tx('readwrite',s=>s.put({id,kind:o.kind,name:o.name,category:o.category||'',notes:o.notes||'',features:o.features||'',smartFeat,blob:o.blob,ts:Date.now()}));await loadLocal()}
+async function delLocal(ids){await tx('readwrite',s=>{ids.forEach(i=>s.delete(i))});await loadLocal()}
+
+/* ===== محرك المقارنة البصرية المحلي مع المكتبة (بدون API) ===== */
+async function runLocalLibraryCompare(patientBlob,kind){
+  const items=refs.filter(r=>(r.kind||'derm')===kind);
+  if(!items.length)return {empty:true,candidates:[]};
+  const queryFeat=await SmartImageEngine.extractFeatures(patientBlob);
+  const scored=[];
+  for(const r of items){
+    const feat=r.smartFeat||await SmartImageEngine.extractFeatures(r.blob||r.url);
+    const sc=SmartImageEngine.compareFeatures(queryFeat,feat);
+    scored.push({
+      name:r.name,
+      category:r.category||'',
+      notes:r.notes||r.features||'',
+      url:r.url,
+      scores:sc
+    });
+  }
+  scored.sort((a,b)=>b.scores.total-a.scores.total);
+  return {empty:false,candidates:scored.slice(0,5)};
+}
+
+function mkCmp(P,kind){
+  let patient=null;
+  $('#'+P+'b').onclick=()=>$('#'+P+'f').click();
+  $('#'+P+'g').onclick=()=>$('#'+P+'h').click();
+  const gotP=async e=>{
+    const f=e.blob||(e.target&&e.target.files[0]);
+    if(!f)return;
+    patient=await shrink(f);
+    const p=$('#'+P+'pv');p.src=URL.createObjectURL(patient);p.hidden=false;
+    $('#'+P+'c').hidden=false;$('#'+P+'i').hidden=true;$('#'+P+'p').replaceChildren();
+    if(e.target)e.target.value='';
+  };
+  $('#'+P+'f').onchange=gotP;$('#'+P+'h').onchange=gotP;
+
+  $('#'+P+'c').onclick=async()=>{
+    const a=$('#'+P+'i'),sp=$('#'+P+'p');
+    a.hidden=false;a.className='res wa';a.textContent='جارٍ مقارنة الصورة مع مكتبتك محلياً (بدون API)...';sp.replaceChildren();
+    try{
+      const res=await runLocalLibraryCompare(patient,kind);
+      if(res.empty){
+        a.className='res wa';
+        a.textContent='المكتبة فارغة لهذا القسم حالياً. اذهب إلى تبويب "المكتبة" وأضف صوراً مرجعية ثم أعد المقارنة.';
+        return;
+      }
+      a.className='res ok';
+      a.textContent='تمت المقارنة محلياً مع '+refs.filter(r=>(r.kind||'derm')===kind).length+' صورة مرجعية بدون أي API.';
+      const card=el('div','card');
+      card.append(el('h3',null,'أقرب الحالات المطابقة في المكتبة'));
+      res.candidates.forEach((c,idx)=>{
+        const box=el('div','res '+(idx===0?'ok':'wa'));
+        const ul=el('ul');
+        box.append(el('b',null,(idx+1)+') '+c.name+' — نسبة التشابه: '+c.scores.total+'%'));
+        ul.append(el('li',null,'التفاصيل: بنية '+c.scores.struct+'% • توزيع مكاني '+c.scores.spatial+'% • ألوان '+c.scores.color+'%'));
+        if(c.category)ul.append(el('li',null,'التصنيف: '+c.category));
+        if(c.notes)ul.append(el('li',null,'ملاحظات: '+c.notes));
+        box.append(ul);
+        if(c.url){
+          const im=el('img','pv');im.src=c.url;im.style.maxHeight='140px';box.append(im);
+        }
+        card.append(box);
+      });
+      sp.append(card);
+    }catch(err){
+      a.className='res rd';
+      a.textContent='حدث خطأ أثناء المقارنة المحلية: '+(err&&err.message||'');
+    }
+  };
+}
+
+let ref=null;
+$('#rb').onclick=()=>$('#rf').click();$('#rg').onclick=()=>$('#rh').click();
+const gotR=async e=>{
+  const f=e.blob||(e.target&&e.target.files[0]);if(!f)return;
+  ref=await shrink(f,900);const p=$('#rpv');p.src=URL.createObjectURL(ref);p.hidden=false;$('#rs').hidden=false;
+  if(e.target)e.target.value='';
+};
+$('#rf').onchange=gotR;$('#rh').onchange=gotR;
+$('#rs').onclick=async()=>{
+  const name=$('#rn').value.trim();if(!name||!ref){msg('أدخل اسم الحالة والصورة');return}
+  await addLocal({kind:$('#rk').value,name,category:$('#rc').value,notes:$('#rt').value.trim(),blob:ref});
+  $('#rn').value='';$('#rt').value='';ref=null;$('#rpv').hidden=true;$('#rs').hidden=true;
+  msg('تم حفظ الصورة في المكتبة المحلية');
+};
+
+function draw(){
+  const g=$('#refs');g.replaceChildren();
+  const G={};
+  refs.forEach(r=>{
+    const k=(r.kind||'derm')+'|'+r.name;
+    const q=(G[k]=G[k]||{n:r.name,k:r.kind||'derm',c:r.category,u:[],l:[]});
+    q.u.push(r.url);if(r.local)q.l.push(r.id);
+  });
+  const ks=Object.keys(G);$('#cnt').textContent=refs.length+' صورة / '+ks.length+' حالة';
+  $('#rl').replaceChildren();
+  [...new Set(ks.map(k=>G[k].n))].forEach(n=>{const o=el('option');o.value=n;$('#rl').append(o)});
+  ks.forEach(k=>{
+    const x=G[k],d=el('div','ref'),i=el('img');i.src=x.u[0];i.alt=x.n;
+    d.append(i,el('div',null,(x.k==='skin'?'🧴 ':'🩺 ')+x.n+(x.c?' – '+x.c:'')+' ('+x.u.length+')'));
+    if(x.l.length){
+      const b=el('button','btn s','🗑 حذف');b.style.cssText='margin:0 6px 6px;width:calc(100% - 12px);padding:6px;font-size:12px';
+      b.onclick=async()=>{await delLocal(x.l);msg('تم الحذف')};d.append(b);
+    }
+    g.append(d);
+  });
+}
+
+const CATS=['فطرية','بكتيرية','فيروسية','أكزيما / التهابية','صدفية','طفيلية / حشرية','صبغية / أخرى','سرطان وأورام جلدية','اضطرابات جلدية أخرى'];
+const CATS_S=['حب الشباب','جفاف وحساسية','تصبغات وكلف','تجاعيد وشيخوخة ضوئية','حروق','جروح وندوب','دهنية ومسام','أخرى'];
+function fillRc(){const sl=$('#rc');sl.replaceChildren();[['','بدون تصنيف']].concat(($('#rk').value==='skin'?CATS_S:CATS).map(x=>[x,x])).forEach(([v,t])=>{const o=el('option',null,t);o.value=v;sl.append(o)})}
+$('#rk').onchange=fillRc;fillRc();
+
+let batch=[];
+$('#bb').onclick=()=>$('#bf').click();
+$('#bf').onchange=async e=>{
+  const fs=[...e.target.files];e.target.value='';const kind=$('#bk').value,cats=kind==='skin'?CATS_S:CATS;if(!fs.length)return;
+  batch=[];const L=$('#bl');L.replaceChildren();$('#bs').hidden=true;
+  for(let i=0;i<fs.length;i++){
+    const blob=await shrink(fs[i],1024);
+    const it={kind,blob,name:fs[i].name.replace(/\.[^.]+$/,''),category:cats[cats.length-1],notes:'',features:''};
+    const row=el('div','card'),im=el('img','pv');im.src=URL.createObjectURL(blob);im.style.maxHeight='140px';
+    const nm=el('input');nm.type='text';nm.setAttribute('list','rl');nm.value=it.name;nm.oninput=()=>{it.name=nm.value};
+    const ct=el('select');cats.forEach(c=>{const o=el('option',null,c);o.value=c;ct.append(o)});ct.value=it.category;ct.onchange=()=>{it.category=ct.value};
+    const ft=el('textarea');ft.rows=2;ft.placeholder='ملاحظات أو علامات مميزة';ft.oninput=()=>{it.features=ft.value};
+    const rm=el('button','btn s','حذف');rm.onclick=()=>{it.skip=1;row.remove()};
+    row.append(im,el('label','f','اسم الحالة'),nm,el('label','f','التصنيف'),ct,el('label','f','علامات التمييز'),ft,rm);
+    L.append(row);batch.push(it);
+  }
+  if(batch.length)$('#bs').hidden=false;
+};
+$('#bs').onclick=async()=>{
+  const L=batch.filter(x=>!x.skip&&x.name.trim());if(!L.length){msg('أدخل اسم الحالة لكل صورة');return}
+  $('#bs').disabled=true;let k=0;
+  for(const it of L){await addLocal({kind:it.kind,name:it.name.trim(),category:it.category,notes:it.notes,features:it.features,blob:it.blob});k++}
+  batch=[];$('#bl').replaceChildren();$('#bs').hidden=true;$('#bs').disabled=false;msg('تم حفظ '+k+' صورة في المكتبة');
+};
+
+const b2d=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+const d2b=u=>{const m=u.match(/^data:([^;]+);base64,(.*)$/);if(!m)throw 0;const t=atob(m[2]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return new Blob([a],{type:m[1]})};
+$('#ex').onclick=async()=>{
+  const a=(await tx('readonly',s=>s.getAll()))||[];
+  if(!a.length){msg('لا توجد صور محلية للتصدير');return}
+  const out=[];
+  for(const r of a){out.push({...r,blob:await b2d(r.blob)})}
+  const blob=new Blob([JSON.stringify({v:1,refs:out})],{type:'application/json'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='pharmacy-library.json';link.click();
+  msg('تم تصدير '+out.length+' صورة');
+};
+$('#im').onclick=()=>$('#imf').click();
+$('#imf').onchange=async e=>{
+  const fl=[...e.target.files];e.target.value='';if(!fl.length)return;let n=0;
+  for(const f of fl){
+    const j=JSON.parse(await f.text());
+    for(const r of j.refs||[]){
+      const blob=d2b(r.blob);
+      const smartFeat=r.smartFeat||await SmartImageEngine.extractFeatures(blob);
+      await tx('readwrite',s=>s.put({...r,blob,smartFeat}));n++;
+    }
+  }
+  await loadLocal();msg('تم استيراد '+n+' صورة');
+};
+
+mkCmp('s','derm');mkCmp('k','skin');
+loadLocal();
+try{navigator.storage.persist()}catch(e){}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fffdf7;--tx:#14302a;--mu:#5d716b;--bd:#e3ddcb;--pr:#0b6b5c;--pr2:#0f8a74;--prt:#fff;--ok:#e3f4ea;--okt:#0f6b3a;--wa:#fff1d2;--wat:#855400;--rd:#fde6e4;--rdt:#9f1c1c;--sh:0 2px 10px rgba(20,48,42,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--card:#14231f;--tx:#e6f1ee;--mu:#93aaa3;--bd:#233933;--pr:#2dd4bf;--pr2:#14b8a6;--prt:#04231e;--ok:#12301f;--okt:#7ee2a8;--wa:#33290f;--wat:#f5c15a;--rd:#3a1717;--rdt:#ff9b9b;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d1917;--card:#14231f;--tx:#e6f1ee;--mu:#93aaa3;--bd:#233933;--pr:#2dd4bf;--pr2:#14b8a6;--prt:#04231e;--ok:#12301f;--okt:#7ee2a8;--wa:#33290f;--wat:#f5c15a;--rd:#3a1717;--rdt:#ff9b9b;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle at 100% 0,rgba(15,138,116,.10),transparent 38%),radial-gradient(circle at 0 100%,rgba(224,165,38,.10),transparent 34%) fixed;color:var(--tx);font:16px/1.65 'Tajawal',system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:680px;margin:0 auto;padding:0 14px 40px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 -14px;padding:20px 18px 14px;background:linear-gradient(135deg,#0a5448,#0f8068);color:#fff;border-radius:0 0 30px 30px;box-shadow:0 10px 26px rgba(10,84,72,.28);overflow:hidden}
+.hero .art{width:36%;max-width:150px;flex:none}
+.brand{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 14px 6px 16px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.18);color:#c8102e;line-height:1.15}.brand span{display:flex;flex-direction:column}.brand small{font-size:12px;font-weight:500}.brand b{font-size:19px;font-weight:800}
+h1{font-size:19px;font-weight:800;margin:0 0 4px;line-height:1.3}.hero h1{color:#fff}.sub{color:var(--mu);font-size:13px;margin-bottom:10px}.hero .sub{color:#cdeee5;font-size:12.5px;margin:0;line-height:1.5}
+nav{display:flex;gap:8px;margin:16px 0 6px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:16px;font:inherit;font-size:12.5px;font-weight:500;box-shadow:var(--sh)}
+nav button.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:var(--prt);border-color:transparent;font-weight:700}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px;font-weight:700}
+.card h3::before{content:"";width:5px;height:18px;border-radius:4px;background:linear-gradient(var(--pr),var(--pr2))}
+.card:has(#flags) h3::before{background:linear-gradient(#e0554f,#f08a5d)}
+label.f{display:block;font-size:13px;color:var(--mu);margin:9px 0 3px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr2);outline-offset:1px}
+.ck{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--pr)}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:var(--prt);font:inherit;font-weight:700;margin-top:10px;box-shadow:0 6px 16px rgba(11,107,92,.25)}
+.btn.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd);box-shadow:none;font-weight:500}
+.res{border-radius:16px;padding:14px;margin-top:12px}
+.res.ok{background:var(--ok);color:var(--okt)}.res.wa{background:var(--wa);color:var(--wat)}.res.rd{background:var(--rd);color:var(--rdt)}
+.res>b:first-child::before{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:currentColor;margin-inline-end:8px;font-size:14px}
+.res.ok>b:first-child::before{content:"✓";color:var(--ok)}.res.wa>b:first-child::before{content:"!";color:var(--wa)}.res.rd>b:first-child::before{content:"!";color:var(--rd)}
+.res b{display:block;margin-bottom:4px}.res ul{margin:4px 0 0;padding-inline-start:20px}
+img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:8px;background:#0001}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ref{border:1px solid var(--bd);border-radius:14px;overflow:hidden;font-size:13px;background:var(--bg)}
+.ref img{width:100%;height:100px;object-fit:cover;display:block}.ref div{padding:6px}
+.dz{font-size:12.5px;line-height:1.5;margin-top:4px;padding:6px 8px;border-radius:10px;background:var(--bg);border-inline-start:3px solid var(--pr);color:var(--tx)}
+.note{font-size:12px;color:var(--mu);margin-top:10px}.sk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sk figure{margin:0;width:68px;text-align:center;font-size:10px;color:var(--mu)}.sk img{width:68px;height:68px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);background:linear-gradient(135deg,var(--ok),var(--card))}
+.eye{text-align:center;margin:8px 0}
+.ck.dis{opacity:.35;text-decoration:line-through}.toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px;border-radius:14px;z-index:100;font-size:14px}
+#ai{white-space:pre-wrap}
+.row{display:flex;gap:8px}.row .btn{margin-top:10px}.cn{color:var(--mu);font-size:12px;line-height:1.4}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b5c"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<header class="hero"><div><div class="brand"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#c8102e"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M50 26v48M26 50h48" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg><span><small>صيدلية</small><b>ضاحية مكة</b></span></div><h1>مساعد تقييم الحالات</h1><div class="sub">أداة دعم قرار للصيدلاني، وليست بديلاً عن التشخيص الطبي</div></div><svg class="art" viewBox="0 0 220 150" aria-hidden="true"><circle cx="118" cy="80" r="62" fill="#fff" opacity=".10"/><path d="M4 112H56l8-24 12 46 12-60 10 38h118" fill="none" stroke="#9be7d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 120c10-26 30-34 46-30-6 22-24 34-46 30z" fill="#4cc2a5"/><path d="M30 120c10-12 22-20 36-26" stroke="#0a5448" stroke-width="2" fill="none"/><rect x="66" y="64" width="88" height="10" rx="5" fill="#fff"/><path d="M72 74h76c0 26-16 42-38 42s-38-16-38-42z" fill="#f6f1e3"/><rect x="92" y="114" width="36" height="8" rx="4" fill="#d9d2bd"/><rect x="116" y="22" width="14" height="62" rx="7" transform="rotate(24 123 53)" fill="#e0a526"/><g transform="translate(150 14)"><rect width="38" height="38" rx="11" fill="#e0a526"/><path d="M19 9v20M9 19h20" stroke="#0a3f37" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(-30 40 46)"><rect x="18" y="36" width="44" height="20" rx="10" fill="#fff"/><path d="M40 36h12a10 10 0 0 1 0 20H40z" fill="#e0a526"/></g><circle cx="182" cy="106" r="11" fill="#9be7d3"/><path d="M174 106h16" stroke="#0a3f37" stroke-width="2"/></svg></header>
+<nav>
+<button data-t="assess" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1M8.5 14l2.5 2.5 4.5-5"/></svg>التقييم</button>
+<button data-t="skin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>الجلدية</button>
+<button data-t="beauty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>البشرة</button>
 <button data-t="lib" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>المكتبة</button>
 </nav>
 <details class="card" id="aiset"><summary><b>⚙️ محركات الذكاء الاصطناعي (دمج Claude وChatGPT وGemini)</b></summary><div id="aicf"></div><button class="btn s" id="aick">فحص حالة المحركات الآن</button><div id="aist" class="note"></div><button class="btn s" id="aisv">حفظ الإعدادات</button><div class="note">عند تفعيل محركين أو أكثر: إذا اتفقوا تظهر نتيجة موحدة، وإذا اختلفوا تُجرى مراجعة إضافية تقارن الأدلة وتُخرج الأرجح والبدائل. تنبيه خصوصية: تُرسل صورة المريض إلى كل محرك مفعّل، فلا ترسل صوراً تكشف هوية المريض إلا بموافقته. المفاتيح تُحفظ في هذا المتصفح فقط.</div></details>
