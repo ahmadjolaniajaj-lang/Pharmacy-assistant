@@ -49,6 +49,7 @@ img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-
 .row{display:flex;gap:8px}.row .btn{margin-top:10px}.cn{color:var(--mu);font-size:12px;line-height:1.4}
 [hidden]{display:none!important}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b5c"><link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main>
@@ -950,15 +951,18 @@ async function addLocal(o){const id='l'+Date.now()+'-'+Math.random().toString(36
 async function delLocal(ids){await tx('readwrite',s=>{ids.forEach(i=>s.delete(i))});await loadLocal()}
 const b2d=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 const d2b=u=>{const m=u.match(/^data:([^;]+);base64,(.*)$/);if(!m)throw 0;const t=atob(m[2]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return new Blob([a],{type:m[1]})};
-async function saveFile(name,blob){let d=null;try{d=await claude.use('downloads')}catch(e){}if(d){try{await d.save({filename:name,data:blob});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),1000)}
+async function saveFile(name,blob){let d=null;try{d=await claude.use('downloads')}catch(e){}
+if(d){try{await d.save({filename:name,data:blob});return true}catch(e){return false}}
+if(typeof claude!=='undefined')return false;
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),1000);return true}
 $('#ex').onclick=async()=>{try{const a=(await tx('readonly',s=>s.getAll()))||[],cl=(typeof cref!=='undefined'?cref:[]).filter(r=>r.url);
 if(!a.length&&!cl.length){msg('لا توجد صور للتصدير');return}
 const jobs=a.map(r=>async()=>({...r,blob:await b2d(r.blob)})).concat(cl.map(r=>async()=>({id:r.id,kind:r.kind||'derm',name:r.name,category:r.category||'',features:r.features||'',notes:r.notes||'',blob:await b2d(await (await fetch(r.url)).blob())}))),
-day=new Date().toISOString().slice(0,10),PART=100;let part=0,out=[],n=0,bad=0;
-const flush=async()=>{if(!out.length)return;part++;await saveFile('pharmacy-library-'+day+'-part'+part+'.json',new Blob([JSON.stringify({v:1,refs:out})],{type:'application/json'}));out=[]};
+day=new Date().toISOString().slice(0,10),PART=100;let part=0,out=[],n=0,bad=0,saved=0;
+const flush=async()=>{if(!out.length)return;part++;const ok=await saveFile('pharmacy-library-'+day+'-part'+part+'.json',new Blob([JSON.stringify({v:1,refs:out})],{type:'application/json'}));if(!ok)throw new Error('nosave');saved+=out.length;out=[]};
 msg('جارٍ تجهيز '+jobs.length+' صورة للتصدير، لا تغلق الصفحة...');
 for(const j of jobs){try{out.push(await j());n++}catch(e){bad++}if(out.length>=PART)await flush()}
-await flush();msg('تم تصدير '+n+' صورة في '+part+' ملف'+(bad?' وتعذّر '+bad:'')+'. استوردها كلها في النسخة الجديدة.')}catch(e){msg('تعذّر التصدير')}};
+await flush();msg('تم حفظ '+saved+' صورة في '+part+' ملف'+(bad?' وتعذّر '+bad:'')+'. استوردها كلها في النسخة الجديدة.')}catch(e){msg(e&&e.message==='nosave'?'لم يُحفظ الملف: وافق على نافذة الحفظ التي تظهر لكل جزء (أو افتح الرابط في متصفح)':'تعذّر التصدير')}};
 $('#sy').onclick=async()=>{if(!db||!assets){msg('المزامنة تحتاج اتصالاً وفتح الصفحة المنشورة بحسابك');return}
 const a=await tx('readonly',s=>s.getAll());if(!a||!a.length){msg('لا توجد صور محلية للمزامنة');return}
 $('#sy').disabled=true;let n=0,f=0;
@@ -1241,5 +1245,6 @@ try{db=await claude.use('db')}catch(e){}
 if(db){try{db.collection('refs').onSnapshot(s=>{cref=s.docs.map(d=>({...d.data(),id:d.id}));mergeRefs()},()=>{})}catch(e){}}
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
