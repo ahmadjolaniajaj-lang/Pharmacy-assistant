@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fffdf7;--tx:#14302a;--mu:#5d716b;--bd:#e3ddcb;--pr:#0b6b5c;--pr2:#0f8a74;--prt:#fff;--ok:#e3f4ea;--okt:#0f6b3a;--wa:#fff1d2;--wat:#855400;--rd:#fde6e4;--rdt:#9f1c1c;--sh:0 2px 10px rgba(20,48,42,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--card:#14231f;--tx:#e6f1ee;--mu:#93aaa3;--bd:#233933;--pr:#2dd4bf;--pr2:#14b8a6;--prt:#04231e;--ok:#12301f;--okt:#7ee2a8;--wa:#33290f;--wat:#f5c15a;--rd:#3a1717;--rdt:#ff9b9b;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d1917;--card:#14231f;--tx:#e6f1ee;--mu:#93aaa3;--bd:#233933;--pr:#2dd4bf;--pr2:#14b8a6;--prt:#04231e;--ok:#12301f;--okt:#7ee2a8;--wa:#33290f;--wat:#f5c15a;--rd:#3a1717;--rdt:#ff9b9b;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle at 100% 0,rgba(15,138,116,.10),transparent 38%),radial-gradient(circle at 0 100%,rgba(224,165,38,.10),transparent 34%) fixed;color:var(--tx);font:16px/1.65 'Tajawal',system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:680px;margin:0 auto;padding:0 14px 40px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 -14px;padding:20px 18px 14px;background:linear-gradient(135deg,#0a5448,#0f8068);color:#fff;border-radius:0 0 30px 30px;box-shadow:0 10px 26px rgba(10,84,72,.28);overflow:hidden}
+.hero .art{width:36%;max-width:150px;flex:none}
+.brand{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 14px 6px 16px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.18);color:#c8102e;line-height:1.15}.brand span{display:flex;flex-direction:column}.brand small{font-size:12px;font-weight:500}.brand b{font-size:19px;font-weight:800}
+h1{font-size:19px;font-weight:800;margin:0 0 4px;line-height:1.3}.hero h1{color:#fff}.sub{color:var(--mu);font-size:13px;margin-bottom:10px}.hero .sub{color:#cdeee5;font-size:12.5px;margin:0;line-height:1.5}
+nav{display:flex;gap:8px;margin:16px 0 6px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:16px;font:inherit;font-size:12.5px;font-weight:500;box-shadow:var(--sh)}
+nav button.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:var(--prt);border-color:transparent;font-weight:700}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px;font-weight:700}
+.card h3::before{content:"";width:5px;height:18px;border-radius:4px;background:linear-gradient(var(--pr),var(--pr2))}
+.card:has(#flags) h3::before{background:linear-gradient(#e0554f,#f08a5d)}
+label.f{display:block;font-size:13px;color:var(--mu);margin:9px 0 3px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr2);outline-offset:1px}
+.ck{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--pr)}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:var(--prt);font:inherit;font-weight:700;margin-top:10px;box-shadow:0 6px 16px rgba(11,107,92,.25)}
+.btn.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd);box-shadow:none;font-weight:500}
+.res{border-radius:16px;padding:14px;margin-top:12px}
+.res.ok{background:var(--ok);color:var(--okt)}.res.wa{background:var(--wa);color:var(--wat)}.res.rd{background:var(--rd);color:var(--rdt)}
+.res>b:first-child::before{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:currentColor;margin-inline-end:8px;font-size:14px}
+.res.ok>b:first-child::before{content:"✓";color:var(--ok)}.res.wa>b:first-child::before{content:"!";color:var(--wa)}.res.rd>b:first-child::before{content:"!";color:var(--rd)}
+.res b{display:block;margin-bottom:4px}.res ul{margin:4px 0 0;padding-inline-start:20px}
+img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:8px;background:#0001}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ref{border:1px solid var(--bd);border-radius:14px;overflow:hidden;font-size:13px;background:var(--bg)}
+.ref img{width:100%;height:100px;object-fit:cover;display:block}.ref div{padding:6px}
+.dz{font-size:12.5px;line-height:1.5;margin-top:4px;padding:6px 8px;border-radius:10px;background:var(--bg);border-inline-start:3px solid var(--pr);color:var(--tx)}
+.note{font-size:12px;color:var(--mu);margin-top:10px}.sk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sk figure{margin:0;width:68px;text-align:center;font-size:10px;color:var(--mu)}.sk img{width:68px;height:68px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);background:linear-gradient(135deg,var(--ok),var(--card))}
+.eye{text-align:center;margin:8px 0}
+.ck.dis{opacity:.35;text-decoration:line-through}.toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px;border-radius:14px;z-index:100;font-size:14px}
+#ai{white-space:pre-wrap}
+.row{display:flex;gap:8px}.row .btn{margin-top:10px}.cn{color:var(--mu);font-size:12px;line-height:1.4}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b5c"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<header class="hero"><div><div class="brand"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#c8102e"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M50 26v48M26 50h48" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg><span><small>صيدلية</small><b>ضاحية مكة</b></span></div><h1>مساعد تقييم الحالات</h1><div class="sub">أداة دعم قرار للصيدلاني، وليست بديلاً عن التشخيص الطبي</div></div><svg class="art" viewBox="0 0 220 150" aria-hidden="true"><circle cx="118" cy="80" r="62" fill="#fff" opacity=".10"/><path d="M4 112H56l8-24 12 46 12-60 10 38h118" fill="none" stroke="#9be7d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 120c10-26 30-34 46-30-6 22-24 34-46 30z" fill="#4cc2a5"/><path d="M30 120c10-12 22-20 36-26" stroke="#0a5448" stroke-width="2" fill="none"/><rect x="66" y="64" width="88" height="10" rx="5" fill="#fff"/><path d="M72 74h76c0 26-16 42-38 42s-38-16-38-42z" fill="#f6f1e3"/><rect x="92" y="114" width="36" height="8" rx="4" fill="#d9d2bd"/><rect x="116" y="22" width="14" height="62" rx="7" transform="rotate(24 123 53)" fill="#e0a526"/><g transform="translate(150 14)"><rect width="38" height="38" rx="11" fill="#e0a526"/><path d="M19 9v20M9 19h20" stroke="#0a3f37" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(-30 40 46)"><rect x="18" y="36" width="44" height="20" rx="10" fill="#fff"/><path d="M40 36h12a10 10 0 0 1 0 20H40z" fill="#e0a526"/></g><circle cx="182" cy="106" r="11" fill="#9be7d3"/><path d="M174 106h16" stroke="#0a3f37" stroke-width="2"/></svg></header>
+<nav>
+<button data-t="assess" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1M8.5 14l2.5 2.5 4.5-5"/></svg>التقييم</button>
+<button data-t="skin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>الجلدية</button>
+<button data-t="beauty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>البشرة</button>
+<button data-t="lib" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>المكتبة</button>
+</nav>
+<details class="card" id="aiset"><summary><b>⚙️ محركات الذكاء الاصطناعي (دمج Claude وChatGPT وGemini)</b></summary><div id="aicf"></div><button class="btn s" id="aick">فحص حالة المحركات الآن</button><div id="aist" class="note"></div><button class="btn s" id="aisv">حفظ الإعدادات</button><div class="note">عند تفعيل محركين أو أكثر: إذا اتفقوا تظهر نتيجة موحدة، وإذا اختلفوا تُجرى مراجعة إضافية تقارن الأدلة وتُخرج الأرجح والبدائل. تنبيه خصوصية: تُرسل صورة المريض إلى كل محرك مفعّل، فلا ترسل صوراً تكشف هوية المريض إلا بموافقته. المفاتيح تُحفظ في هذا المتصفح فقط.</div></details>
+
+<section id="assess">
+<div class="card" id="cmpbox"><h3>وصف الشكوى</h3><label class="f">اكتب شكوى المريض بكلماتك (مثال: وجع ومغص بالبطن، أو وجع بالقدم والكاحل) فتظهر الأقسام المناسبة</label><input type="text" id="cmpt" autocomplete="off" placeholder="مثال: وجع بالقدم والكاحل"><div id="cmpr"></div></div>
+<div class="card">
+<h3>بيانات المريض</h3>
+<label class="f">الحالة</label><select id="mod"></select>
+<label class="f">العمر (سنة)</label><input type="number" id="age" min="0" max="120" inputmode="numeric">
+<label class="f">الوزن (كغ) اختياري: يحسب جرعة الأطفال</label><input type="number" id="wt" min="0" max="200" inputmode="decimal">
+<label class="f">الجنس</label><select id="sex"><option value="f">أنثى</option><option value="m">ذكر</option></select>
+<div class="ck" id="pregw"><input type="checkbox" id="preg"><label for="preg">حامل أو مرضعة</label></div>
+<select id="tri" hidden><option value="1">الثلث الأول (1 إلى 3 أشهر)</option><option value="2">الثلث الثاني (4 إلى 6 أشهر)</option><option value="3">الثلث الثالث (7 إلى 9 أشهر)</option><option value="L">مرضعة</option></select>
+</div>
+<div class="card"><h3>الأعراض</h3><div id="core"></div></div>
+<div class="card"><h3>أعلام حمراء</h3><div id="flags"></div></div>
+<button class="btn" id="go">قيّم الحالة</button>
+<div id="out"></div>
+</section>
+
+<section id="skin" hidden>
+<div class="card">
+<h3>مقارنة حالة جلدية بالمكتبة المرجعية</h3>
+<label class="f">العمر (سنة)</label><input type="number" id="sa" min="0" max="120" inputmode="numeric">
+<div class="ck"><input type="checkbox" id="sr"><label for="sr">حامل أو مرضعة</label></div>
+<label class="f">الموضع / المدة / حكة (اختياري)</label>
+<textarea id="sn" rows="2" placeholder="مثال: طفل 4 سنوات، الساعد، 3 أيام، حكة شديدة"></textarea>
+<input type="file" id="sf" accept="image/*" capture="environment" hidden>
+<input type="file" id="sh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="sb">📷 الكاميرا</button><button class="btn s" id="sg">🖼️ المعرض</button></div>
+<img class="pv" id="spv" hidden alt="">
+<button class="btn" id="sc" hidden>قارن مع المكتبة</button>
+<div id="si" class="res wa" hidden></div>
+<div id="sp"></div>
+<div class="note">تُقارن الصورة بالمكتبة عبر المحركات المفعّلة. المقارنة المحلية تعمل دائماً بدون إنترنت وبدون Claude، أما بقية المحركات فترسل الصورة لخدماتها. لا تُعتمد النتيجة وحدها: الأحمر الذي لا يبيض بالضغط، الحمى، الانتشار السريع، الرضع، أو إصابة العين والفم تستوجب التحويل.</div>
+</div>
+</section>
+<section id="beauty" hidden>
+<div class="card"><h3>تقييم بالأسئلة (اختر المشكلة)</h3><div class="grid" id="kq"></div></div>
+<div class="card">
+<h3>تحليل البشرة بالصورة والمقارنة بالمكتبة</h3>
+<label class="f">العمر (سنة)</label><input type="number" id="ka" min="0" max="120" inputmode="numeric">
+<div class="ck"><input type="checkbox" id="kr"><label for="kr">حامل أو مرضعة</label></div>
+<label class="f">نوع البشرة / المشكلة / المدة / المنتجات المستعملة (اختياري)</label>
+<textarea id="kn" rows="2" placeholder="مثال: بشرة دهنية، حبوب بالجبهة منذ شهرين، أستعمل غسولاً قوياً"></textarea>
+<input type="file" id="kf" accept="image/*" capture="environment" hidden>
+<input type="file" id="kh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="kb">📷 الكاميرا</button><button class="btn s" id="kg">🖼️ المعرض</button></div>
+<img class="pv" id="kpv" hidden alt="">
+<button class="btn" id="kc" hidden>قارن مع المكتبة</button>
+<div id="ki" class="res wa" hidden></div>
+<div id="kp"></div>
+<div class="note">تُرسل الصورة إلى Claude للتحليل. النتيجة دعم قرار وليست تشخيصاً: أي بقعة تتغير، أو جرح عميق، أو حرق واسع أو بالوجه واليدين، يستوجب التحويل.</div>
+</div>
+</section>
+
+<section id="lib" hidden>
+<div class="card" id="batch"><h3>رفع دفعة صور مكتوب عليها اسم الحالة</h3>
+<label class="f">القسم</label><select id="bk"><option value="derm">جلدية (أمراض)</option><option value="skin">بشرة وتجميل</option></select>
+<div class="note">اختر عدة صور، وأقرأ النص المكتوب فوق كل صورة وأصنّف الحالة، ثم تراجع وتحفظ.</div>
+<div class="ck"><input type="checkbox" id="ai" checked><label for="ai">قراءة الاسم والتصنيف والوصف من الصور عبر Claude (تلقائياً من حسابك)</label></div>
+<input type="file" id="bf" accept="image/*" multiple hidden>
+<button class="btn s" id="bb">🖼️ اختيار صور متعددة</button>
+<datalist id="rl"></datalist><div id="bl"></div><button class="btn" id="bs" hidden>حفظ الكل في المكتبة</button></div>
+<div class="card">
+<h3>إضافة صورة مرجعية</h3>
+<div id="libmsg" class="note" hidden></div>
+<div id="addbox">
+<label class="f">القسم</label><select id="rk"><option value="derm">جلدية (أمراض)</option><option value="skin">بشرة وتجميل</option></select>
+<label class="f">التصنيف</label><select id="rc"></select>
+<label class="f">اسم الحالة</label><input type="text" id="rn" placeholder="مثال: قوباء (Impetigo)">
+<label class="f">ملاحظات ومصدر الصورة</label><input type="text" id="rt" placeholder="المصدر، أهم علامات التمييز">
+<input type="file" id="rf" accept="image/*" capture="environment" hidden>
+<input type="file" id="rh" accept="image/*" hidden>
+<div class="row"><button class="btn s" id="rb">📷 الكاميرا</button><button class="btn s" id="rg">🖼️ المعرض</button></div>
+<img class="pv" id="rpv" hidden alt="">
+<button class="btn" id="rs" hidden>حفظ في المكتبة</button>
+</div>
+</div>
+<div class="card"><h3>🔒 نسخ المشاركة للزملاء</h3><div class="note">تنشئ ملفاً خاصاً لكل زميل: اسمه علامة مائية على كل الشاشات، وتاريخ انتهاء، ورمز دخول اختياري، ولا يحتوي مكتبتك ولا مفاتيحك. لا يمكن منع النسخ تقنياً؛ هذه علامات ردع وتتبّع.</div><label class="f">اسم الزميل</label><input type="text" id="gn"><label class="f">صالحة حتى (اختياري، مثل 2027-01-31)</label><input type="text" id="ge" inputmode="numeric"><label class="f">رمز الدخول (اختياري)</label><input type="text" id="gc"><button class="btn" id="gb">إنشاء نسخة للزميل</button></div>
+<div class="card"><h3>نسخة احتياطية ونقل المكتبة</h3><div class="note">الصور المحلية محفوظة في هذا المتصفح بدون حد ثابت وبدون اتصال، ومسح بيانات الموقع يحذفها. صدّر نسخة بشكل دوري، واستوردها في أي متصفح أو في الصفحة المنشورة.</div><div id="stor" class="note"></div><div class="row"><button class="btn s" id="ex">⬇️ تصدير المكتبة (المحلية والسحابية)</button><button class="btn s" id="im">⬆️ استيراد نسخة (يمكن اختيار عدة ملفات)</button></div><input type="file" id="imf" accept=".json,application/json" multiple hidden><button class="btn s" id="rcb">🔁 مراجعة وإعادة تصنيف المكتبة تلقائياً</button><div class="note">تطبق قواعد تصنيف على أسماء الحالات (سرطان، صدفية، اضطرابات جلدية...) وتطلب تأكيداً قبل التعديل.</div><button class="btn" id="sy" hidden>☁️ مزامنة المكتبة مع السحابة (لتعمل المقارنة عند زملائك)</button><div class="note">تنقل الصور المحلية إلى المكتبة المشتركة، فيستعملها زملاؤك في المقارنة دون أن يروا تبويب المكتبة.</div></div>
+<div class="card"><h3>المكتبة (<span id="cnt">0</span>)</h3><div class="grid" id="refs"></div></div>
+</section>
+
+</main>
+
+<script>
+const SHARE=false;
+const GUARD=null;
+const LIBIDX=null;
+(function(){const G=GUARD;if(!G)return;
+const hs=s=>{let x=5381;for(const c of String(s))x=((x<<5)+x+c.charCodeAt(0))|0;return x};
+const run=()=>{const w=document.createElement('div');w.textContent='نسخة خاصة بـ '+G.to+' · ممنوع إعادة التوزيع'+(G.exp?' · تنتهي '+G.exp:'');w.style.cssText='position:fixed;bottom:3px;left:0;right:0;text-align:center;font-size:11px;opacity:.6;pointer-events:none;z-index:50;color:#c8102e';document.body.append(w);
+let okS=false;try{okS=sessionStorage.getItem('gk')==='1'}catch(e){}
+const expired=G.exp&&new Date()>new Date(G.exp+'T23:59:59');
+if(!expired&&(!G.code||okS))return;
+const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#0a5448;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:18px/1.7 system-ui,Tahoma,sans-serif';
+const t=document.createElement('div');t.style.cssText='font-size:20px;font-weight:700';ov.append(t);
+if(expired){t.textContent='انتهت صلاحية هذه النسخة. اطلب نسخة جديدة من صاحب التطبيق.'}
+else{t.textContent='أدخل رمز الدخول';const i=document.createElement('input');i.type='password';i.inputMode='numeric';i.style.cssText='padding:12px;border-radius:12px;border:0;font-size:18px;text-align:center;width:200px';const b=document.createElement('button');b.textContent='دخول';b.style.cssText='padding:12px 28px;border-radius:12px;border:0;font-size:17px;font-weight:700;background:#fff;color:#0a5448';const m=document.createElement('div');b.onclick=()=>{if(hs(i.value.trim())===G.code){try{sessionStorage.setItem('gk','1')}catch(e){}ov.remove()}else m.textContent='الرمز غير صحيح'};ov.append(i,b,m)}
+document.body.append(ov)};
+document.body?run():addEventListener('DOMContentLoaded',run)})();
+
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const A=(n,c)=>({n,c,ab:1}),O=(n,c)=>({n,c});
+const MODS=[
+{name:'التهاب المسالك البولية',pn:'ويُفضّل زرع بول لأن التهاب المسالك بالحمل قد يتطور بسرعة',minAge:16,maxAge:64,fOnly:1,need:2,
+core:['حرقة أو ألم عند التبول','تكرار التبول','إلحاح بولي','ألم فوق العانة','بول عكر أو كريه الرائحة'],
+flags:['حرارة أو قشعريرة|u','ألم في الخاصرة أو الظهر|u','دم ظاهر في البول','غثيان أو تقيؤ|u','إفرازات أو تهيج مهبلي|w|f','سكري غير منضبط أو نقص مناعة','قسطرة بولية','التهابات متكررة (2 خلال 6 أشهر أو 3 خلال سنة)|w','الأعراض أكثر من 7 أيام|w'],
+ok:'احتمال التهاب مثانة بسيط غير معقد',
+care:['حوّل لوصف مضاد حيوي وفق البروتوكول المحلي (NICE CKS / Pharmacy First)','سوائل كافية ومسكن مناسب','مراجعة طبية إذا لم تتحسن خلال 48 ساعة أو ظهرت حرارة أو ألم خاصرة','للالتهابات المتكررة: فكّر بمستخلص التوت البري (قسم المكملات)'],
+why:['التهاب كلية (Pyelonephritis)','حصى بولية','التهاب مهبلي أو منقول جنسياً','التهاب أو تضخم بروستات (للذكور)','سكري أو انسداد بولي'],
+tests:['تحليل بول وزرع وحساسية','CBC وCRP وكرياتينين','سونار كلى ومسالك','فحوصات STI عند الاشتباه','فحص بروستات/PSA للذكور'],
+opts:[A('Nitrofurantoin','تجنب مع قصور كلوي (eGFR أقل من 45) وقرب موعد الولادة'),A('Fosfomycin (جرعة واحدة)','بديل حسب التوفر'),A('Trimethoprim','تجنب في الثلث الأول من الحمل ومع ارتفاع البوتاسيوم'),A('Pivmecillinam','حسب التوفر؛ انتبه لحساسية البنسلين'),A('Cephalexin','بديل آمن نسبياً بالحمل'),O('Paracetamol','انتبه للحد الأقصى اليومي وأمراض الكبد'),O('Ibuprofen','تجنب مع القرحة والربو والقصور الكلوي والمميعات')]},
+{name:'الشقيقة / الصداع',ex:[['thund','grad']],minAge:12,need:4,
+core:['ألم نابض','في جانب واحد','متوسط إلى شديد','يزداد مع الحركة','غثيان أو تقيؤ|u','حساسية للضوء أو الصوت','هالة (أضواء أو تنميل) قبل الصداع'],
+flags:['صداع مفاجئ شديد جداً («أسوأ صداع»)|thund,u','أول صداع بعد عمر 50||a50','تيبس رقبة مع حرارة|u','ضعف أو تنميل بجانب أو اضطراب كلام ونظر مستمر|u','بعد ضربة على الرأس|u','تغير بالوعي أو تشنج|u','نمط جديد أو يتفاقم تدريجياً|grad','مسكنات أكثر من 10 أيام بالشهر|w'],
+ok:'احتمال شقيقة (معايير ICHD-3)',
+care:['راحة بمكان هادئ ومظلم','انتظام النوم والوجبات والترطيب','تسجيل المحفزات'],
+why:['صداع توتري أو عنقودي','صداع الإفراط بالمسكنات','ارتفاع ضغط الدم','التهاب جيوب','التهاب سحايا أو نزف أو ورم (نادر)'],
+tests:['قياس الضغط','فحص عصبي وقاع العين','تصوير دماغ (CT/MRI) حسب الأعراض','ESR/CRP إذا العمر فوق 50'],
+opts:[O('Ibuprofen','مع الطعام؛ تجنب مع القرحة والحمل'),O('Naproxen','تحفظات مثل Ibuprofen'),O('Paracetamol','أقل فعالية وحده'),O('Metoclopramide','للغثيان؛ قصير المدى'),O('Sumatriptan','حسب القانون المحلي؛ تجنب مع أمراض القلب والضغط غير المنضبط')]},
+{name:'آلام الدورة الشهرية',f:1,minAge:10,need:2,
+core:['ألم أسفل البطن مع الدورة أو قبلها','تقلصات','يمتد للظهر أو الفخذين','يستمر 1 إلى 3 أيام','غثيان أو إسهال مع الدورة'],
+flags:['ألم مفاجئ شديد أو غير معتاد|u','احتمال حمل (تأخر دورة)|w|fa10','حرارة أو إفرازات كريهة','نزيف غزير (فوطة كل ساعة)','ألم بين الدورات أو أثناء الجماع||a13','ألم جديد بعد عمر 25 أو يتفاقم||a25','لا يستجيب للمسكنات|w','دوخة أو إغماء|u'],
+ok:'احتمال عسر طمث أولي',
+care:['كمادات دافئة','نشاط خفيف','متابعة نمط الألم'],
+why:['بطانة الرحم المهاجرة','أورام ليفية','التهاب حوضي','حمل خارج الرحم','كيسات مبيض'],
+tests:['فحص حمل','سونار حوض','CBC','مسحة عند الاشتباه بالتهاب','تنظير بطن عند الاشتباه بالبطانة المهاجرة'],
+opts:[O('Ibuprofen','مع الطعام؛ تجنب مع القرحة والربو والحمل'),O('Naproxen','تحفظات مثل Ibuprofen'),O('Mefenamic acid','مع الطعام'),O('Paracetamol','أخف تأثيراً'),O('Hyoscine butylbromide','للمغص؛ تجنب مع الجلوكوما والانسداد')]},
+{name:'اضطرابات الدورة وتكيس المبايض',f:1,ex:[['amen','heavy','between','light','hv2'],['prim','amen','heavy','between','light','irr','hv2'],['heavy','light']],minAge:12,need:1,
+core:['دورة غير منتظمة (أقل من 21 أو أكثر من 35 يوم)|irr','انقطاع أكثر من 3 أشهر|amen','نزيف غزير|heavy','نزيف بين الدورات|between','دورة خفيفة جداً|light'],
+flags:['احتمال حمل|w|fa10','نزيف غزير مع دوخة أو شحوب|hv2,u','ألم حوضي شديد|u','نزيف بعد انقطاع الطمث أو بعد الجماع','حرارة أو إفرازات كريهة','شعر زائد بالوجه والجسم مع حب شباب وزيادة وزن (اشتباه PCOS)|w','تأخر أول دورة بعد عمر 15|prim|a15'],
+ok:'احتمال اضطراب دورة وظيفي (توتر، وزن، رياضة، غدة)',
+care:['تسجيل الدورة 3 أشهر','تنظيم الوزن والنوم والغذاء','مراجعة إذا استمر الاضطراب'],
+why:['تكيس المبايض (PCOS)','اضطراب الغدة الدرقية','ارتفاع البرولاكتين','ضغط نفسي أو تغير وزن','فقر دم','أورام ليفية أو سلائل','أدوية هرمونية'],
+tests:['فحص حمل','TSH وProlactin وFSH وLH وTestosterone','سونار حوض','CBC وFerritin','سكر صائم ومقاومة الإنسولين'],
+opts:[O('Tranexamic acid','للنزيف الغزير؛ تجنب مع خطر الجلطات'),O('Mefenamic acid','يقلل النزيف والألم'),O('Ferrous (حديد)','عند النزيف الغزير أو الشحوب'),O('Ibuprofen','تحفظات NSAIDs المعتادة')]},
+{name:'الرشح والإنفلونزا والسيلان',ex:[['mf','hf']],minAge:2,need:2,
+core:['سيلان أو احتقان أنف','عطاس','التهاب حلق خفيف','سعال خفيف','حرارة خفيفة أو أوجاع جسم|mf','بدء تدريجي'],
+flags:['ضيق نفس أو ألم صدر|u','حرارة فوق 39 أو أكثر من 3 أيام|hf','أعراض أكثر من 10 أيام|w','ألم حلق شديد مع صعوبة بلع','تيبس رقبة|u','نقص مناعة أو مرض قلب/رئة مزمن','جفاف أو دوخة شديدة','حمل متأخر|w|fa12'],
+ok:'احتمال رشح أو إنفلونزا خفيفة',
+care:['راحة وسوائل','غسل أنف بالمحلول الملحي','مراجعة إذا لم تتحسن خلال 7 إلى 10 أيام'],
+why:['التهاب رئوي','التهاب لوزتين بكتيري','التهاب جيوب','إنفلونزا مع مضاعفات','كوفيد-19','ربو أو انسداد رئوي'],
+tests:['فحص صدر وتشبع الأكسجين','مسحة سريعة إنفلونزا/كوفيد/Strep','أشعة صدر','CBC وCRP'],
+opts:[O('Paracetamol','انتبه للجرعة وأدوية الرشح المركبة'),O('Ibuprofen','تحفظات NSAIDs'),O('Saline nasal spray','آمن لجميع الأعمار'),O('Pseudoephedrine','تجنب مع الضغط والقلب والغدة والحمل ولأقل من 12 سنة'),O('Cetirizine / Loratadine','للسيلان والعطاس'),O('Oseltamivir','بوصفة؛ للإنفلونزا خلال 48 ساعة')]},
+{name:'التهاب الجيوب الأنفية',ex:[['nb','wor']],minAge:6,need:3,
+core:['احتقان أنف','إفرازات أنفية ملونة','ألم أو ضغط بالوجه','يزداد بالانحناء','ضعف الشم','سعال ليلي'],
+flags:['تورم أو احمرار حول العين أو ازدواج رؤية|u','صداع شديد مع تيبس رقبة|u','حرارة عالية|hf','أعراض أكثر من 10 أيام بدون تحسن|nb,w','تحسن ثم تدهور|wor,w','نقص مناعة','ألم شديد من جانب واحد أو بالأسنان','نزف أنفي متكرر|w'],
+ok:'احتمال التهاب جيوب (غالباً فيروسي)',
+care:['غسل الأنف بالمحلول الملحي','بخار وسوائل','المضاد الحيوي غير ضروري غالباً قبل 10 أيام'],
+why:['التهاب جيوب بكتيري','حساسية أنفية','انحراف حاجز أو سلائل','مصدر سني','مضاعفات حول العين (نادراً)'],
+tests:['فحص أنف وأذن وحنجرة','تنظير أنف','CT جيوب عند التكرار أو الاشتباه بمضاعفات','اختبارات حساسية'],
+opts:[O('Saline irrigation','الأساس'),O('Mometasone / Fluticasone nasal','بخاخ ستيرويدي موضعي؛ أسبوعين تقريباً'),O('Xylometazoline','لا يتجاوز 7 أيام (ارتداد الاحتقان)'),O('Paracetamol / Ibuprofen','للألم'),A('Amoxicillin','إذا استمرت أكثر من 10 أيام أو تدهور')]},
+{name:'السعال (جاف / رطب)',ex:[['dry','wet'],['acute','chronic']],minAge:2,need:1,
+core:['سعال جاف|dry','سعال رطب (بلغم)|wet','يزداد ليلاً','مع حرقة معدة','مدته أقل من 3 أسابيع|acute'],
+flags:['سعال دم|u','ضيق نفس أو صفير|u','ألم صدر|u','حرارة عالية مستمرة','أكثر من 3 أسابيع|chronic','فقدان وزن أو تعرق ليلي','يتناول دواء ضغط من مثبطات ACE|w|a18','مدخن لفترة طويلة|w|a18'],
+ok:'احتمال سعال حاد بعد عدوى تنفسية',
+care:['سوائل دافئة','تجنب المهيجات والتدخين','مراجعة إذا طال أكثر من 3 أسابيع'],
+why:['التهاب قصبات أو رئة','ربو أو انسداد رئوي','ارتجاع معدي مريئي','سعال دوائي (ACE inhibitors)','سل أو ورم رئة (نادر)'],
+tests:['أشعة صدر','قياس وظائف الرئة','فحص بلغم/سل عند اللزوم','CBC وCRP'],
+opts:[O('Guaifenesin','للرطب'),O('Acetylcysteine / Carbocisteine','للرطب'),O('Dextromethorphan','للجاف؛ تجنب مع SSRI/MAOI ولأقل من 6 سنوات'),O('عسل وشراب مرطب','للجاف؛ ليس لأقل من سنة'),O('مضاد هيستامين ليلي','إذا السعال تحسسي؛ يسبب نعاساً')]},
+{name:'الإسهال',ex:[['sh','lg'],['mf','hf']],minAge:1,need:2,
+core:['براز سائل 3 مرات فأكثر','مغص','غثيان أو تقيؤ|u','حرارة خفيفة|mf','مدة أقل من 7 أيام|sh'],
+flags:['دم أو مخاط بالبراز','جفاف (عطش، قلة بول، دوخة)|u','حرارة عالية|hf','ألم بطن شديد|u','أكثر من 7 أيام (أو يومين للأطفال)|lg','عودة من سفر|w','بعد مضاد حيوي','مرض مزمن أو عمر فوق 75|w','حمل|w|fa12'],
+ok:'احتمال إسهال حاد خفيف (غالباً فيروسي)',
+care:['تعويض السوائل والأملاح','طعام خفيف','نظافة اليدين'],
+why:['التهاب معدة وأمعاء فيروسي أو بكتيري','تسمم غذائي','C. difficile بعد مضاد حيوي','طفيليات (جيارديا، أميبا)','التهاب أمعاء (Crohn / UC)','قولون عصبي أو فرط درقية'],
+tests:['تحليل براز وزرع','CBC وCRP','أملاح وكرياتينين','دم خفي بالبراز','تنظير قولون عند اللزوم'],
+opts:[O('ORS (محلول معالجة الجفاف)','الأساس لجميع الأعمار'),O('Loperamide','للبالغين فقط؛ تجنب مع الدم أو الحرارة'),O('Zinc','للأطفال'),O('Probiotics','مساعد'),A('Azithromycin','لإسهال المسافرين المتوسط فقط بعد استبعاد الدم والحرارة العالية')]},
+{name:'الإمساك',minAge:2,need:2,
+core:['أقل من 3 مرات أسبوعياً','براز قاسٍ','مجهود شديد','إفراغ غير كامل','انتفاخ'],
+flags:['دم بالبراز','فقدان وزن غير مبرر','تغير حديث بعد عمر 50||a50','ألم شديد أو تقيؤ أو انتفاخ مع انسداد','حرارة','أكثر من أسبوعين رغم العلاج|w','تاريخ عائلي لسرطان القولون|w'],
+ok:'احتمال إمساك وظيفي',
+care:['ألياف وسوائل وحركة','الاستجابة لرغبة الإخراج','مراجعة الأدوية المسببة'],
+why:['نمط غذاء قليل الألياف','أدوية (أفيونات، حديد، مضادات حموضة، مضادات اكتئاب)','قصور درقية','قولون عصبي','انسداد أو ورم قولون','شق شرجي أو باسور'],
+tests:['TSH','CBC (فقر دم)','كالسيوم','تنظير قولون','تصوير بطن'],
+opts:[O('Lactulose','يحتاج أياماً ليعمل'),O('Macrogol (PEG)','خيار أول للبالغين'),O('Psyllium','مع سوائل كثيرة'),O('Bisacodyl','قصير المدى فقط'),O('Glycerin suppository','للحالات السريعة')]},
+{name:'الربو',minAge:5,need:2,
+core:['صفير أو أزيز','ضيق نفس','سعال خاصة ليلاً أو فجراً','ضغط بالصدر','يزداد مع الجهد أو الحساسية أو البرد'],
+flags:['صعوبة الكلام بجمل كاملة|u','شفاه أو أظافر زرقاء|u','لا يتحسن بعد البخاخ الإنقاذي','استخدام البخاخ الإنقاذي أكثر من مرتين أسبوعياً|w','نوبات ليلية توقظ من النوم|w','أول نوبة صفير بدون تشخيص سابق','حرارة وبلغم ملون','دخول مستشفى سابق بسبب الربو'],
+ok:'احتمال ربو أو نوبة خفيفة',
+care:['البخاخ الإنقاذي حسب خطة الطبيب','تجنب المحفزات (دخان، غبار، حيوانات)','مراجعة تقنية استعمال البخاخ'],
+why:['ربو غير منضبط','التهاب قصبات أو رئة','انسداد رئوي مزمن (COPD)','ارتجاع معدي مريئي','فشل قلب (صفير قلبي)'],
+tests:['قياس وظائف الرئة (Spirometry) وPEF','تشبع الأكسجين','أشعة صدر','Eosinophils وIgE','FeNO إن توفر'],
+opts:[O('Salbutamol','إنقاذي؛ حذر مع اضطراب نظم القلب'),O('Budesonide / Beclomethasone','وقائي؛ يحتاج تشخيصاً وخطة طبيب'),O('Cetirizine / Loratadine','للحساسية المرافقة'),O('Montelukast','بوصفة؛ انتبه للتأثيرات النفسية')]},
+{name:'التهاب الحلق واللوزتين (علوي)',minAge:3,need:2,
+core:['ألم حلق','ألم عند البلع','احمرار الحلق','حرارة خفيفة','سعال أو سيلان أنف (يميل للفيروسي)'],
+flags:['صعوبة بلع شديدة أو سيلان لعاب|u','صعوبة تنفس أو صوت مكتوم|u','تورم أحادي الجانب باللوزة|u','تيبس رقبة أو صعوبة فتح الفم|u','صديد على اللوزتين وحرارة بدون سعال (FeverPAIN 4 أو أكثر)|w','أكثر من أسبوع|w','حرارة فوق 39','طفح جلدي مع حرارة','نقص مناعة'],
+ok:'احتمال التهاب حلق فيروسي',
+care:['سوائل وراحة','غرغرة مهدئة','مراجعة إذا لم يتحسن خلال أسبوع'],
+why:['التهاب لوزتين بكتيري (Strep)','خراج حول اللوزة','وحيدات النوى (EBV)','التهاب لسان المزمار (طارئ)'],
+tests:['مسحة Strep سريعة','CBC وCRP','Monospot / EBV','تقييم عاجل عند صعوبة التنفس'],
+opts:[O('Paracetamol','للألم والحرارة'),O('Ibuprofen','تحفظات NSAIDs'),O('Benzydamine (غرغرة)','موضعي'),O('أقراص مص (Flurbiprofen / Amylmetacresol)','قصيرة المدى'),A('Phenoxymethylpenicillin','فقط عند ترجيح بكتيري (FeverPAIN مرتفع)؛ انتبه لحساسية البنسلين'),A('Amoxicillin','بديل عند التوفر؛ تجنبه إذا اشتُبه بوحيدات النوى')]},
+{name:'التهاب الجهاز التنفسي السفلي (قصبات / رئة)',minAge:5,need:3,
+core:['سعال مع بلغم','حرارة','ضيق نفس خفيف','ألم صدر عند التنفس','تعب وأوجاع','أزيز'],
+flags:['ضيق نفس عند الراحة|u','سعال دم|u','تنفس سريع أو شفاه زرقاء|u','ارتباك أو نعاس|u','حرارة فوق 39 أكثر من 3 أيام','مرض قلب أو رئة مزمن أو نقص مناعة','مدخن لفترة طويلة|w|a18','أكثر من 3 أسابيع'],
+ok:'احتمال التهاب قصبات حاد (غالباً فيروسي)',
+care:['سوائل وراحة','تجنب التدخين','مراجعة إذا تدهورت الأعراض أو لم تتحسن خلال أسبوع'],
+why:['التهاب رئوي','التهاب قصبات حاد أو مزمن','ربو أو COPD','فشل قلب','انصمام رئوي','سل'],
+tests:['أشعة صدر','تشبع الأكسجين','CBC وCRP','بلغم وزرع','CT صدر عند الاشتباه'],
+opts:[O('Paracetamol','للحرارة والألم'),O('Carbocisteine / Acetylcysteine','للبلغم'),A('Amoxicillin / Doxycycline','بعد تقييم سريري؛ Doxycycline: تجنبه بالحمل والإرضاع وتحت 8 سنوات')]},
+{name:'التهابات المهبل والفطريات المهبلية',f:1,dx:{can:'فطريات مهبلية (Candida)',bv:'التهاب مهبلي بكتيري (BV)',trich:'تريكوموناس (منقول جنسياً)'},dxnote:'للتأكد: قياس pH المهبل (أعلى من 4.5 يرجّح BV أو تريكوموناس)، واختبار الرائحة بـ KOH، والمجهر. شريك المصابة بتريكوموناس يُعالَج معها.',minAge:12,need:1,ex:[['can','bv','trich'],['bv','trich']],
+core:['حكة مهبلية شديدة|can','إفرازات بيضاء جبنية متكتلة|can','احمرار وتورم الفرج|can','بدون رائحة مميزة|can','بعد مضاد حيوي أو سكري أو حمل|can','رائحة سمكية (تزداد بعد الجماع)|bv','إفرازات رمادية رقيقة متجانسة|bv','حكة قليلة أو معدومة|bv','إفرازات صفراء خضراء رغوية|trich','ألم عند الجماع أو التبول مع رائحة كريهة|trich','حرقة أو تهيج عام'],
+flags:['ألم حوضي أو حرارة','نزيف غير طبيعي','قروح أو بثور تناسلية','علاقة جديدة غير محمية أو شريك لديه أعراض|w|a13','أعراض متكررة (4 مرات أو أكثر بالسنة)|w','سكري غير منضبط|w','فشل علاج سابق|w'],
+ok:'احتمال التهاب مهبلي (فطري إذا إفرازات جبنية مع حكة)',
+care:['ملابس قطنية وتجنب المهيجات','تجنب الغسول المهبلي الداخلي','علاج الشريك إذا لزم'],
+why:['فطريات (Candida)','التهاب مهبلي بكتيري (BV)','تريكوموناس','كلاميديا أو سيلان','التهاب عنق الرحم أو حوض','حساسية أو تهيج'],
+tests:['مسحة مهبلية ومجهر وpH','فحوصات STI (NAAT)','فحص حمل','سكر دم','فحص نسائي'],
+opts:[O('Clotrimazole (كريم / تحميلة)','للفطري؛ قد يضعف الواقي المطاطي'),O('Miconazole','بديل موضعي'),O('Fluconazole (فموي)','للفطري؛ تجنب بالحمل وانتبه للتداخلات (Warfarin وStatins)'),A('Clindamycin vaginal cream','للـ BV؛ يضعف الواقي المطاطي'),A('Tinidazole','للـ BV وتريكوموناس؛ تجنبه بالحمل والإرضاع ومع الكحول'),A('Metronidazole','لـ BV وتريكوموناس؛ تجنب الكحول')]},
+{name:'الباسور',minAge:12,need:1,
+core:['حكة أو تهيج شرجي','دم أحمر فاتح على الورق أو البراز','كتلة أو انتفاخ خارجي','ألم خفيف عند الإخراج'],
+flags:['نزيف غزير أو متكرر','دم داكن أو ممزوج بالبراز','فقدان وزن','تغير عادات الإخراج أكثر من 6 أسابيع','ألم شديد مع كتلة صلبة','حرارة أو إفراز صديدي','تاريخ عائلي لسرطان القولون|w','أول نزيف بعد عمر 45||a45'],
+ok:'احتمال باسور بسيط',
+care:['ألياف وسوائل','تجنب الإجهاد والجلوس الطويل','حمام مقعدة دافئ'],
+why:['باسور داخلي أو خارجي','شق شرجي','ناسور أو خراج','سرطان قولون أو مستقيم (يجب استبعاده)','التهاب أمعاء'],
+tests:['فحص شرجي','تنظير شرجي','تنظير قولون حسب العمر','CBC (فقر دم)'],
+opts:[O('Hydrocortisone + Lidocaine (مرهم / تحميلة)','قصير المدى (حتى أسبوع)'),O('Diosmin / Hesperidin','للأعراض المزمنة'),O('Lactulose / Psyllium','لتليين البراز')]},
+{name:'قرحة المعدة وعسر الهضم',minAge:16,need:2,
+core:['ألم أو حرقة أعلى البطن','يتأثر بالأكل','انتفاخ وتجشؤ','حموضة أو ارتجاع','غثيان'],
+flags:['قيء دموي أو براز أسود|u','صعوبة أو ألم عند البلع','فقدان وزن غير مبرر','قيء متكرر','شحوب أو فقر دم','ألم صدر مع تعرق أو ضيق نفس|u','أكثر من 4 أسابيع رغم العلاج','يتناول NSAIDs أو مميعات|w|a12','تاريخ عائلي لسرطان معدة|w','أعراض جديدة بعد عمر 55||a55'],
+ok:'احتمال عسر هضم أو ارتجاع (القرحة غير مستبعدة)',
+care:['وجبات صغيرة وتجنب المهيجات','رفع الرأس عند النوم','تجنب NSAIDs والتدخين'],
+why:['قرحة معدة أو اثني عشر (H. pylori / NSAIDs)','ارتجاع معدي مريئي','التهاب معدة','حصى مرارية أو التهاب بنكرياس','ذبحة صدرية','سرطان معدة (نادر)'],
+tests:['اختبار H. pylori (نفس / براز)','تنظير معدة','CBC وFerritin','تخطيط قلب عند الاشتباه','سونار بطن'],
+opts:[O('Alginate / Aluminium-Magnesium antacid','سريع المفعول'),O('Omeprazole / Esomeprazole','2 إلى 4 أسابيع ولا يغني عن التقييم'),O('Famotidine','بديل'),O('Domperidone','حسب التوفر؛ حذر مع إطالة QT')]},
+{name:'آلام البطن والقولون العصبي',minAge:5,need:3,
+core:['ألم متكرر أو مغص','يخف بعد الإخراج','انتفاخ وغازات','إسهال وإمساك متناوبان','لا يوقظ من النوم'],
+flags:['ألم شديد مفاجئ أو أسفل يمين البطن|u','بطن متصلب أو ألم عند اللمس|u','حرارة','تقيؤ مستمر أو انتفاخ شديد|u','دم بالبراز أو براز أسود','فقدان وزن غير مبرر','بداية بعد عمر 50||a50','إسهال ليلي يوقظ','ألم مع احتمال حمل||fa10'],
+ok:'احتمال قولون عصبي (Rome IV)',
+care:['تسجيل الأطعمة المحفزة','ألياف قابلة للذوبان','نوم ونشاط منتظم'],
+why:['التهاب زائدة','التهاب أمعاء (Crohn / UC)','داء الداليات (Celiac)','حصى مرارية أو التهاب بنكرياس','كيسات مبيض أو حمل خارج الرحم','عدم تحمل اللاكتوز'],
+tests:['CBC وCRP وCalprotectin','tTG للداليات','سونار بطن','تحليل براز','تنظير قولون عند علامات الإنذار'],
+opts:[O('Hyoscine butylbromide','للمغص'),O('Peppermint oil','للقولون العصبي'),O('Psyllium','للإمساك أو الإسهال المتناوب'),O('Paracetamol','تجنب NSAIDs عند الاشتباه بقرحة')]},
+{name:'آلام اللثة والأسنان',minAge:3,need:2,
+core:['ألم سن مع الحار أو البارد','ألم نابض مستمر','نزيف اللثة عند التفريش','احمرار أو تورم اللثة','رائحة فم كريهة','ألم عند المضغ'],
+flags:['تورم الوجه أو الفك|u','حرارة','صعوبة بلع أو فتح الفم|u','صديد أو خراج','ألم شديد يوقظ ليلاً','تورم يمتد للرقبة أو العين|u','إصابة بعد ضربة','قرح فموية أكثر من 3 أسابيع','نزيف لثة تلقائي أو أخذ مميعات|w','سكري غير منضبط|w'],
+ok:'احتمال التهاب لثة أو حساسية أسنان',
+care:['تفريش لطيف مرتين وخيط الأسنان','غسول مؤقت','مراجعة طبيب الأسنان'],
+why:['تسوس عميق أو التهاب لب','خراج سني','التهاب لثة أو نسج داعمة','ضرس عقل مدفون','التهاب جيوب (ألم أسنان علوية)','ألم العصب الثلاثي التوائم'],
+tests:['فحص سريري وأشعة أسنان','اختبار حيوية اللب','CBC وCRP عند انتشار العدوى','سكر دم'],
+opts:[O('Ibuprofen','الخيار الأول للألم السني'),O('Paracetamol','بديل'),O('Chlorhexidine mouthwash','لا يتجاوز أسبوعين'),O('Choline salicylate gel','موضعي للثة'),A('Amoxicillin ± Metronidazole','للعدوى السنية الظاهرة (تورم أو صديد) مؤقتاً حتى مراجعة طبيب الأسنان')]},
+{name:'التهاب الأذن الخارجية',minAge:2,need:2,
+core:['ألم يزداد بلمس أو سحب الصيوان','حكة بقناة الأذن','احتقان أو إفراز','سماع مكتوم','سباحة أو دخول ماء مؤخراً'],
+flags:['حرارة','تورم أو احمرار خلف الأذن أو بالوجه|u','ألم شديد ليلاً|w','دوخة أو دوار|u','فقدان سمع مفاجئ|u','ثقب طبلة معروف أو سيلان صديدي من داخل الأذن|perf','سكري أو نقص مناعة','أكثر من 7 أيام|w'],
+ok:'احتمال التهاب أذن خارجية',
+care:['إبقاء الأذن جافة','عدم إدخال أعواد قطن أو أدوات','مراجعة إذا لم تتحسن خلال 48 إلى 72 ساعة'],
+why:['التهاب أذن خارجية بكتيري أو فطري','التهاب أذن وسطى مع سيلان','دمل بقناة الأذن','التهاب أذن خارجية خبيث (سكري)','جسم غريب'],
+tests:['فحص الأذن بالمنظار','مسحة وزرع','تقييم عاجل عند السكري'],
+opts:[O('Acetic acid ear drops','للحالات الخفيفة؛ لا تُستعمل مع ثقب الطبلة'),A('Ciprofloxacin ear drops','للحالات المتوسطة'),O('Paracetamol','للألم'),O('Ibuprofen','للألم')]},
+{name:'التهاب الأذن الوسطى',minAge:2,need:2,
+core:['ألم عميق بالأذن','حرارة','سماع مكتوم','شد الأذن أو بكاء (طفل)','بعد رشح أو التهاب حلق'],
+flags:['سيلان صديدي من الأذن','تورم أو احمرار خلف الأذن|u','دوخة أو ضعف بعضلات الوجه|u','حرارة فوق 39 أو أكثر من 48 ساعة','التهابات متكررة (3 خلال 6 أشهر)|w','فقدان سمع أو طنين مستمر','صداع شديد وتيبس رقبة|u','أكثر من 3 أيام|w','نقص مناعة'],
+ok:'احتمال التهاب أذن وسطى خفيف (يمكن مراقبته 48 إلى 72 ساعة)',
+care:['مسكن وراحة','مراقبة 48 إلى 72 ساعة','مراجعة إذا ظهرت حرارة أو سيلان أو لم يتحسن'],
+why:['التهاب أذن وسطى حاد (فيروسي أو بكتيري)','سائل خلف الطبلة (OME)','ثقب الطبلة','التهاب الخشاء','خلل نفير يوستاش'],
+tests:['فحص الأذن بالمنظار','Tympanometry','تخطيط سمع عند فقدان السمع','CBC وCRP عند الاشتباه بمضاعفات'],
+opts:[O('Paracetamol','للألم والحرارة'),O('Ibuprofen','للألم'),A('Amoxicillin','حسب تقييم الطبيب')]},
+{name:'انسداد الأذن (شمع / ضغط) وألم غير التهابي',minAge:3,need:1,
+core:['إحساس بانسداد أو امتلاء','نقص سمع خفيف','طنين','ألم مع المضغ أو فتح الفم','ضغط بعد رشح أو سفر جوي','حكة خفيفة'],
+flags:['فقدان سمع مفاجئ|u','ألم شديد مفاجئ','نزيف أو صديد','دوار أو اختلال توازن','ثقب طبلة معروف|perf','جراحة أذن سابقة|w','طنين من جانب واحد فقط','ضعف بعضلات الوجه|u'],
+ok:'احتمال شمع أو ضغط أذن بسيط',
+care:['عدم استعمال أعواد القطن','تثاؤب أو مضغ علكة عند الضغط','تجنب الغوص أو السفر مع احتقان شديد'],
+why:['شمع أذن','خلل نفير يوستاش','اضطراب المفصل الفكي (TMJ)','فقدان سمع حسي عصبي مفاجئ (طارئ)','جسم غريب','ألم محال من الأسنان أو الحلق'],
+tests:['فحص الأذن بالمنظار','تخطيط سمع','Tympanometry','تقييم عاجل عند فقدان السمع المفاجئ'],
+opts:[O('Olive oil / Sodium bicarbonate drops','لتليين الشمع؛ ممنوع مع ثقب الطبلة'),O('Paracetamol','لألم المفصل الفكي'),O('Ibuprofen','لألم المفصل الفكي')]},
+{name:'الفطريات الجلدية',minAge:2,need:2,
+core:['حكة','بقعة دائرية حمراء بحواف نشطة','تقشر','شقوق بين أصابع القدم','بقع بالأربية أو الإبط'],
+flags:['إصابة فروة الرأس أو اللحية','إصابة الأظافر','انتشار واسع','فقاعات أو صديد أو حرارة','سكري أو نقص مناعة','لا تتحسن بعد أسبوعين علاج|w','أكزيما أو صدفية معروفة|w'],
+ok:'احتمال فطريات جلدية سطحية (Tinea)',
+care:['إبقاء الجلد جافاً','عدم مشاركة المناشف','غسل الملابس بماء ساخن','الاستمرار بالعلاج أسبوعين بعد الاختفاء'],
+why:['Tinea (جسم / قدم / أربية)','أكزيما أو صدفية','حزاز','التهاب جلد تماسي','Candida جلدية','عدوى بكتيرية ثانوية'],
+tests:['فحص KOH مجهري','زرع فطري','مصباح وود','سكر دم عند التكرار'],
+opts:[O('Terbinafine cream','1 إلى 2 أسبوع'),O('Clotrimazole cream','2 إلى 4 أسابيع'),O('Miconazole cream','بديل'),O('Ketoconazole shampoo','للنخالية والقشرة'),O('Hydrocortisone 1%','فقط مع التهاب شديد وبالتزامن مع مضاد فطري؛ قد يخفي الفطر')]},
+{name:'الفطريات الداخلية (قلاع الفم)',need:2,
+core:['بقع بيضاء على اللسان أو الخد (تُكشط)','احمرار أو حرقة بالفم','طعم معدني أو ضعف تذوق','تشقق زوايا الفم','ألم عند البلع'],
+flags:['صعوبة أو ألم شديد عند البلع','حرارة','نقص مناعة أو HIV أو علاج كيماوي','بخاخ ستيرويد استنشاقي دون غسل الفم|w','سكري غير منضبط|w','رضيع أقل من شهر','أكثر من أسبوعين رغم العلاج|w','إسهال مزمن مع نقص وزن'],
+ok:'احتمال قلاع فموي (Candida)',
+care:['غسل الفم بعد البخاخات','تنظيف الأطقم وتركها ليلاً','تقليل السكريات'],
+why:['Candida فموي أو مريئي','نقص مناعة (سكري، HIV، كيماوي)','استخدام ستيرويد استنشاقي أو مضاد حيوي','نقص حديد أو B12 (التهاب زوايا الفم)','حزاز مسطح','سرطان فم (بقع لا تُكشط)'],
+tests:['مسحة وزرع فطري','CBC وسكر وHbA1c','فحص HIV عند اللزوم','تنظير مريء عند عسر البلع','Ferritin وB12'],
+opts:[O('Nystatin oral suspension','موضعي؛ يُحتفظ به بالفم'),O('Miconazole oral gel','يتداخل مع Warfarin؛ ليس لأقل من 4 أشهر'),A('Oral fluconazole','بوصفة؛ للحالات المعندة أو المريئية')]},
+{name:'التهاب المرارة والحصى المرارية',minAge:12,need:3,refer:2,
+core:['ألم أعلى يمين البطن','يمتد للكتف أو الظهر','يأتي بعد وجبة دسمة','غثيان أو تقيؤ','نوبات تستمر أكثر من 30 دقيقة','انتفاخ وتجشؤ'],
+flags:['حرارة وقشعريرة|u','اصفرار العين أو الجلد|u','ألم مستمر أكثر من 6 ساعات|u','بول داكن وبراز فاتح|u','ألم شديد مع قيء مستمر|u'],
+ok:'اشتباه مغص صفراوي أو التهاب مرارة: تقييم طبي خلال 24 ساعة',
+care:['صيام مؤقت ووجبات خفيفة قليلة الدهون','لا تؤخر التقييم الطبي','طوارئ إذا ظهرت حرارة أو يرقان أو ألم مستمر'],
+why:['حصى مرارية (مغص صفراوي)','التهاب مرارة حاد','انسداد القناة الصفراوية','التهاب القناة الصفراوية','التهاب بنكرياس صفراوي'],
+tests:['سونار بطن','CBC وCRP','وظائف كبد وبيليروبين','Lipase / Amylase'],
+opts:[O('Paracetamol','تخفيف مؤقت فقط ولا يؤخر التحويل؛ تجنب NSAIDs والأفيونات قبل التقييم')]},
+{name:'التهاب البنكرياس',minAge:12,need:3,refer:1,
+core:['ألم أعلى البطن يمتد للظهر','يتحسن بالانحناء للأمام','غثيان وتقيؤ','انتفاخ وألم عند اللمس','بدأ بعد وجبة دسمة أو كحول'],
+flags:['حرارة|u','ضيق نفس|u','دوخة أو هبوط ضغط|u','اصفرار العين أو الجلد|u','تقيؤ مستمر|u','ألم شديد لا يحتمل|u'],
+ok:'اشتباه التهاب بنكرياس: تحويل عاجل',
+care:['لا تعطِ طعاماً أو مسكنات قوية','ترطيب بسوائل بالرشفات إن أمكن','طوارئ فوراً'],
+why:['التهاب بنكرياس حاد (صفراوي أو كحولي)','قرحة معدة مثقوبة','التهاب مرارة','احتشاء قلبي سفلي','انسداد أمعاء'],
+tests:['Lipase (الأدق) أو Amylase','CBC وCRP','وظائف كبد وكلى وكالسيوم وسكر ودهون','سونار بطن وCT عند اللزوم'],
+opts:[O('Paracetamol','تخفيف مؤقت فقط ولا يؤخر التحويل؛ تجنب NSAIDs والأفيونات')]},
+{name:'الزائدة الدودية (اشتباه)',minAge:2,need:3,refer:1,
+core:['ألم يبدأ حول السرة ثم ينتقل أسفل يمين البطن','فقدان شهية','غثيان أو تقيؤ','حرارة خفيفة','يزداد مع الحركة أو السعال','ألم عند الضغط ثم الرفع'],
+flags:['بطن متصلب|u','ألم شديد مفاجئ|u','حرارة عالية|u','تقيؤ مستمر|u','دوخة أو تسرع قلب|u','ألم شديد ثم زواله فجأة (احتمال انفجار)|u'],
+ok:'اشتباه التهاب زائدة دودية: تحويل عاجل',
+care:['لا طعام ولا مسهلات','لا مسكنات قوية قبل التقييم','طوارئ فوراً'],
+why:['التهاب زائدة دودية','التهاب عقد مساريقية (أطفال)','التواء أو كيسات مبيض','حمل خارج الرحم','حصى حالب أو التهاب كلية','داء كرون'],
+tests:['فحص سريري (McBurney / Rovsing)','CBC وCRP','تحليل بول وفحص حمل','سونار بطن أو CT'],
+opts:[O('Paracetamol','تخفيف مؤقت فقط ولا يؤخر التحويل؛ تجنب المسهلات والمسكنات القوية')]},
+{name:'العين الحمراء (التهاب / جفاف / تحسس)',minAge:1,need:1,svg:1,
+dx:{vir:'التهاب ملتحمة فيروسي',bac:'التهاب ملتحمة بكتيري',alg:'تحسس العين',dry:'جفاف العين'},
+ex:[['alg','bac','vir'],['dry','bac','vir'],['bac','vir']],
+core:['إفرازات مائية شفافة|vir','بدأت بعد رشح أو التهاب حلق|vir','عدوى انتقلت من شخص قريب|vir','غدة متورمة أمام الأذن|vir','إفرازات صفراء أو خضراء سميكة|bac','أجفان لاصقة صباحاً|bac','بدأت بعين وانتقلت للثانية|bac','حكة شديدة بالعين|alg','العينان معاً مع عطاس أو سيلان أنف|alg','موسمية أو بعد تعرض لغبار أو حيوانات|alg','تورم وانتفاخ الأجفان|alg','حرقة أو إحساس رمل بالعين|dry','تزداد مع الشاشات أو المكيف|dry','دموع زائدة متقطعة وتغبش يزول بالرمش|dry','أعراض مزمنة منذ أسابيع|dry'],
+flags:['ألم شديد بالعين|u','ضعف أو تغير مفاجئ بالرؤية|u','حساسية شديدة للضوء|u','يستخدم عدسات لاصقة|u','إصابة أو جسم غريب أو مواد كيميائية|u','هالات حول الأضواء مع غثيان|u','بقعة بيضاء على القرنية|u','تورم مؤلم حول العين مع حرارة|u','احمرار عين واحدة بدون إفراز مع ألم خفيف','نقص مناعة','جراحة عين سابقة','أعراض أكثر من أسبوعين|w','التهابات عين متكررة|w'],
+ok:'التهاب أو تهيج سطحي بالعين (التمييز بالنتيجة أدناه)',
+care:['غسل اليدين وعدم مشاركة المناشف','تجنب لمس العينين أو فركهما','مراجعة إذا ظهر ألم أو ضعف رؤية'],
+why:['التهاب ملتحمة (فيروسي / بكتيري / تحسسي)','التهاب القرنية','التهاب العنبية (Uveitis)','جلوكوما حادة','التهاب الصلبة','جسم غريب'],
+tests:['فحص مصباح شقي مع صبغة فلوريسين','قياس ضغط العين','قياس حدة البصر','مسحة ملتحمة عند الإفراز المتكرر'],
+opts:[O('Artificial tears (Sodium hyaluronate / CMC)','للجفاف والتهيج؛ بدون مواد حافظة إن زاد الاستعمال عن 4 مرات يومياً'),O('Lubricating eye ointment (ليلاً)','للجفاف الصباحي؛ يغبّش الرؤية مؤقتاً'),O('Olopatadine / Ketotifen eye drops','للتحسسي؛ ليس لأقل من 3 سنوات'),O('Cetirizine / Loratadine','للتحسسي المرافق (عطاس وسيلان)'),A('Chloramphenicol eye drops','للبكتيري؛ يشفى ذاتياً غالباً؛ لا يُستعمل مع العدسات اللاصقة'),A('Fusidic acid eye gel','بديل بكتيري؛ مناسب للأطفال'),O('كمادات (باردة للتحسسي والفيروسي، دافئة للجفاف)','مساعد')]},
+{name:'التهاب الأعصاب الطرفية',minAge:16,need:2,refer:2,
+core:['تنميل أو وخز بالقدمين أو اليدين','حرقة أو ألم كهربائي','يشبه القفاز والجورب (متماثل)','يزداد ليلاً','ضعف بالإمساك بالأشياء أو تعثر','فقدان إحساس الحرارة أو الألم'],
+flags:['ضعف يتزايد بسرعة أو يصعد للأعلى خلال أيام|u','صعوبة تنفس أو بلع|u','فقدان تحكم بالبول أو البراز|u','ضعف مفاجئ بجانب واحد أو اضطراب كلام|u','جرح أو قرحة بالقدم لا تلتئم','أعراض من جانب واحد فقط','كحول يومي بكميات كبيرة|w','سكري غير منضبط|w','علاج كيماوي أو أدوية معروفة بتسبيب التهاب الأعصاب|w','نباتي صارم أو عملية سمنة|w','Metformin أو مثبطات المضخة لسنوات|w'],
+ok:'اشتباه اعتلال أعصاب طرفية: يحتاج فحوصات لتحديد السبب',
+care:['افحص القدمين يومياً وارتدِ حذاءً مناسباً (خاصة مع السكري)','تجنب الكحول','لا تعطِ جرعات عالية من فيتامين B6: قد تسبب اعتلال أعصاب','لا تبدأ فيتامينات ب دون فحص B12','مراجعة الطبيب لتحديد السبب'],
+why:['السكري (الأشيع)','نقص B12 (نباتي، Metformin، مثبطات المضخة، الأنيميا الخبيثة)','الكحول','قصور الغدة الدرقية','قصور الكلى','أدوية (كيماوي، Isoniazid، Amiodarone، Metronidazole طويل، Nitrofurantoin، Phenytoin، جرعات عالية من B6)','اعتلال أعصاب التهابي (GBS / CIDP)','انحشار عصب (النفق الرسغي أو الجذور العنقية والقطنية)','التهاب أوعية أو أمراض مناعية','HIV أو التهاب كبد C'],
+tests:['سكر صائم وHbA1c','B12 (± MMA) وFolate','TSH','CBC','كلى وكبد وكالسيوم','ESR وCRP','بروتين كهربي (SPEP)','دراسة توصيل الأعصاب وEMG','HIV والتهاب كبد عند الاشتباه','بزل قطني عند الاشتباه بـ GBS أو CIDP'],
+opts:[O('Capsaicin cream (موضعي)','للألم الموضعي؛ حرقة في البداية؛ دليل متوسط'),O('Alpha-lipoic acid','لاعتلال الأعصاب السكري؛ دليل متوسط؛ قد يخفض السكر فراقبه'),O('Vitamin B12 (Methylcobalamin / Cyanocobalamin)','فقط عند ثبوت النقص أو الاشتباه القوي'),O('Duloxetine / Pregabalin / Gabapentin','خط أول للألم العصبي؛ يُوصف عادة طبياً؛ حذر مع الكلى والنعاس')]},
+{name:'الوهن العضلي (اشتباه)',minAge:12,need:2,refer:2,
+core:['تدلي الجفن','ازدواج الرؤية','ضعف يزداد مع النشاط ويتحسن بالراحة','ضعف يزداد آخر اليوم','صعوبة المضغ أو البلع','خنة بالصوت أو صعوبة بالكلام','ضعف الذراعين أو رفع الرأس'],
+flags:['صعوبة تنفس|u','اختناق أو سعال عند البلع|u','تفاقم سريع بالضعف|u','عدم القدرة على رفع الرأس|u','تناول فلوروكينولونات أو ماكروليدات أو أمينوغليكوزيدات أو حاصرات بيتا مؤخراً|w'],
+ok:'اشتباه وهن عضلي: تحويل لطبيب أعصاب لإثبات التشخيص',
+care:['لا تصرف فلوروكينولونات أو ماكروليدات أو أمينوغليكوزيدات أو حاصرات بيتا','تجنب الإجهاد والحرارة الشديدة','طوارئ عند أي صعوبة بالتنفس أو البلع','العلاج (Pyridostigmine وغيره) بإشراف أخصائي فقط'],
+why:['الوهن العضلي الوخيم (أجسام مضادة AChR أو MuSK)','ورم أو تضخم الغدة الزعترية','متلازمة لامبرت إيتون','أمراض الغدة الدرقية','أدوية تفاقم الضعف العضلي','سكتة جذع أو شلل أعصاب العين (إذا ازدواج الرؤية مفاجئ)','التهاب عضلات'],
+tests:['أجسام مضادة AChR وMuSK','تحفيز عصبي متكرر أو Single-fiber EMG','اختبار كمادة الثلج للجفن','CT أو MRI للصدر (الغدة الزعترية)','TSH'],
+opts:[]},
+{name:'التعب العام',minAge:12,need:2,refer:2,
+core:['تعب مستمر أكثر من أسبوعين','نوم غير مريح','نعاس نهاري','ضعف تركيز','إرهاق بعد جهد بسيط','تغير بالمزاج أو قلة الدافعية'],
+flags:['أفكار بإيذاء النفس أو يأس شديد|u','ألم صدر أو خفقان|u','ضيق نفس|u','دم بالبراز أو براز أسود|u','فقدان وزن غير مبرر','حرارة مستمرة أو تعرق ليلي','تضخم غدد أو كتل','أدوية جديدة مؤخراً|w','نوم أقل من 6 ساعات|w','حمل|w|fa12'],
+ok:'تعب عام: يحتاج فحوصات أساسية لتحديد السبب',
+care:['نوم منتظم 7 إلى 9 ساعات','نشاط بدني تدريجي','تجنب المنبهات والكحول','لا مقويات أو فيتامينات متعددة دون فحص: لا دليل على فائدتها بدون نقص'],
+why:['فقر دم نقص حديد','نقص B12 أو الفوليك','قصور الغدة الدرقية','السكري','اكتئاب أو قلق','انقطاع النفس النومي','نقص فيتامين D','عدوى (EBV، التهاب كبد، سل، HIV)','أمراض الكلى أو الكبد أو القلب','الداء الزلاقي','أدوية (حاصرات بيتا، مضادات هيستامين مهدئة)','حمل'],
+tests:['CBC','Ferritin وTIBC','B12 وFolate','TSH','سكر صائم وHbA1c','كلى وكبد وكالسيوم','CRP وESR','Vitamin D عند وجود خطورة','فحص الداء الزلاقي (tTG)','فحص حمل','استبيان اكتئاب (PHQ-9) وتقييم النوم'],
+opts:[O('Ferrous sulfate / fumarate / bisglycinate','فقط عند ثبوت أو رجحان نقص الحديد (Ferritin منخفض)'),O('Vitamin B12','فقط عند ثبوت النقص أو الاشتباه (نباتي، Metformin أو PPI لسنوات)'),O('Vitamin D3','فقط عند ثبوت النقص')]},
+{name:'ضعف الدم (فقر الدم)',minAge:6,need:2,refer:2,
+core:['شحوب','تعب وإرهاق','دوخة','خفقان أو تسارع نبض','ضيق نفس مع الجهد','برودة الأطراف','تساقط شعر أو هشاشة أظافر','رغبة بأكل الثلج أو التراب','تقرح زوايا الفم أو التهاب اللسان'],
+flags:['ضيق نفس عند الراحة|u','ألم صدر|u','إغماء|u','براز أسود أو دم بالبراز|u','قيء دموي|u','اصفرار أو بول داكن','فقدان وزن غير مبرر','تعب شديد مفاجئ','نزيف حيض غزير جداً|w','حمل|w|fa12','مرض كلى مزمن|w','تاريخ عائلي لثلاسيميا أو أنيميا منجلية|w','نباتي صارم|w'],
+ok:'اشتباه فقر دم: أكّد بفحص CBC وFerritin قبل العلاج',
+care:['افحص CBC وFerritin أولاً','الحديد على معدة فارغة أو مع عصير حمضي، بعيداً بساعتين عن الشاي والقهوة والكالسيوم ومضادات الحموضة','براز داكن طبيعي مع الحديد ولا يُخلط بالنزيف','أعد CBC بعد 2 إلى 4 أسابيع من بدء العلاج'],
+why:['فقر دم نقص حديد (نزيف حيض غزير، نزيف هضمي خفي، سوء امتصاص كالداء الزلاقي، نقص غذائي)','نقص B12 أو الفوليك (نباتي، Metformin، PPI، الأنيميا الخبيثة)','أنيميا المرض المزمن أو قصور الكلى','انحلال دم','ثلاسيميا أو منجلية','اضطراب نقي العظم (نادر)','حمل'],
+tests:['CBC مع MCV وRDW','Ferritin وTIBC وTSAT','B12 وFolate','Reticulocytes وفيلم دم محيطي','كرياتينين وeGFR وCRP','دم خفي بالبراز أو تنظير هضمي عند نقص الحديد بالرجال أو بعد سن اليأس','فحص الداء الزلاقي','Hemoglobin electrophoresis عند الاشتباه'],
+opts:[O('Ferrous sulfate / fumarate / bisglycinate','بعد تأكيد نقص الحديد؛ الجرعة يوم بعد يوم تقلل الأعراض الهضمية وتحسّن الامتصاص؛ تجنب مع مضادات الحموضة'),O('Vitamin B12','فقط عند ثبوت النقص'),O('Folic acid','فقط عند ثبوت النقص أو التخطيط للحمل')]},
+{name:'الغثيان والتقيؤ',ex:[['sh','lg']],minAge:1,need:2,
+core:['غثيان','قيء مرة أو أكثر','مدة أقل من 48 ساعة|sh','بعد طعام مشكوك فيه أو مخالطة مصاب','مع إسهال أو مغص','يزداد مع الحركة أو السفر','احتمال حمل (تأخر دورة)||fa10'],
+flags:['قيء دموي أو بلون القهوة|u','قيء أخضر أو انتفاخ بطن شديد|u','ألم بطن شديد أو متصلب|u','جفاف (عطش شديد، قلة بول، دوخة)|u','صداع شديد مع تيبس رقبة أو ارتباك|u','ألم صدر أو ضيق نفس|u','بعد ضربة على الرأس|u','رضيع أو طفل خامل أو لا يتبول منذ 8 ساعات|u','أكثر من 48 ساعة|lg','فقدان وزن غير مبرر أو قيء متكرر أكثر من أسبوع','حرارة فوق 39|w','سكري (خطر الحماض الكيتوني)|w','أدوية جديدة مؤخراً (مضاد حيوي، Metformin، أفيونات، كيماوي)|w','قيء حملي شديد (لا يحتمل السوائل أو يفقد وزناً)|w|f'],
+ok:'احتمال غثيان وقيء بسيط (غالباً التهاب معدة وأمعاء أو دوار حركة)',
+care:['رشفات صغيرة متكررة من السوائل أو ORS بعد ساعة من آخر قيء','تجنب الطعام الدسم 6 ساعات ثم عودة تدريجية لطعام خفيف','غثيان الحمل: وجبات صغيرة متكررة وزنجبيل؛ البيريدوكسين مع أو بدون دوكسيلامين بإشراف الطبيب','مراجعة إذا استمر أكثر من 48 ساعة أو لم تُحتمل السوائل'],
+why:['التهاب معدة وأمعاء أو تسمم غذائي','حمل','أدوية','دوار حركي أو اضطراب دهليزي','شقيقة','التهاب زائدة أو انسداد أمعاء أو التهاب مرارة أو بنكرياس','التهاب كبد','حماض كيتوني سكري','التهاب مسالك بولية أو سحايا','نوبة قلبية بأعراض غير نمطية'],
+tests:['فحص الجفاف والعلامات الحيوية','سكر دم وكيتونات','أملاح وكرياتينين','فحص حمل','إنزيمات كبد وLipase','تحليل بول','CBC وCRP','سونار أو أشعة بطن عند الاشتباه'],
+opts:[O('ORS (محلول معالجة الجفاف)','الأساس لكل الأعمار؛ رشفات صغيرة متكررة'),O('Domperidone','حسب التوفر؛ مدة قصيرة؛ تجنب مع إطالة QT وأمراض الكبد'),O('Metoclopramide','للبالغين؛ قصير المدى؛ حذر من الحركات اللاإرادية'),O('Ondansetron','بوصفة؛ للتقيؤ الشديد؛ حذر مع إطالة QT والإمساك'),O('Dimenhydrinate','للدوار الحركي؛ يسبب نعاساً؛ ليس لأقل من سنتين')]},
+{name:'التهاب المعدة والأمعاء الحاد (تعب المعدة)',ex:[['vir','bac','tox'],['bac','tox']],minAge:1,need:2,
+dx:{vir:'التهاب معدة وأمعاء فيروسي',bac:'عدوى بكتيرية (Salmonella / Campylobacter / E. coli)',tox:'تسمم غذائي بسموم بكتيرية (Staph / Bacillus)'},
+core:['غثيان وقيء|vir','إسهال مائي|vir','مغص','حرارة خفيفة وأوجاع جسم|vir','مخالطة مصاب أو أطفال بالمدرسة|vir','حرارة عالية وقشعريرة|bac','بعد دجاج أو بيض أو لحم غير مطبوخ|bac','بدأ فجأة خلال 1 إلى 6 ساعات من وجبة|tox','عدة أشخاص أكلوا نفس الوجبة|tox'],
+flags:['دم بالبراز أو براز أسود','جفاف (عطش شديد، قلة بول، دوخة)|u','قيء مستمر لا يحتمل السوائل|u','ألم بطن شديد أو متصلب|u','بعد فطر أو سمك نيء أو معلبات منتفخة|u','رضيع أو طفل خامل أو قليل التبول|u','حرارة فوق 39 أو أكثر من 3 أيام','عودة من سفر|w','بعد مضاد حيوي أو إقامة بمستشفى|w','نقص مناعة أو عمر فوق 75|w|a18','مرض كلى أو قلب أو سكري|w|a18','مدرات بول أو Metformin أو أدوية ضغط (خطر جفاف وقصور كلوي)|w|a18','أعراض أكثر من 7 أيام'],
+ok:'احتمال التهاب معدة وأمعاء حاد (غالباً فيروسي)',
+care:['تعويض السوائل والأملاح بـ ORS بعد كل إسهال أو قيء','طعام خفيف وعودة مبكرة للأكل الطبيعي','غسل اليدين بالماء والصابون وعزل أدوات المريض','لا مضاد حيوي في الحالات البسيطة','مراجعة إذا ظهر دم أو جفاف أو لم يتحسن خلال 48 ساعة'],
+why:['فيروس (Norovirus / Rotavirus)','Salmonella أو Campylobacter أو E. coli','تسمم غذائي (Staph aureus / Bacillus cereus)','C. difficile بعد مضاد حيوي','طفيليات (جيارديا، أميبا)','التهاب أمعاء (Crohn / UC)','التهاب زائدة بمرحلة مبكرة'],
+tests:['تحليل براز وزرع','CBC وCRP','أملاح وكرياتينين','Toxin لـ C. difficile عند الاشتباه','فحص طفيليات عند الإسهال المطول'],
+opts:[O('ORS (محلول معالجة الجفاف)','الأساس لكل الأعمار'),O('Probiotics / Saccharomyces boulardii','مساعد؛ تجنب مع نقص المناعة أو القسطرة الوريدية'),O('Racecadotril','لتقليل الإسهال المائي؛ حسب التوفر'),O('Loperamide','للبالغين فقط؛ تجنب مع الدم أو الحرارة العالية'),O('Paracetamol','للحرارة والمغص؛ تجنب NSAIDs مع الجفاف'),O('Domperidone','للغثيان؛ مدة قصيرة')]},
+{name:'الدوخة (غير الدوارية)',minAge:5,need:2,refer:2,
+dx:{orth:'انخفاض ضغط وضعي أو جفاف',gl:'هبوط سكر الدم',anem:'فقر دم',anx:'قلق أو فرط تنفس'},
+core:['شعور بخفة الرأس أو قرب الإغماء','عند الوقوف المفاجئ|orth','تتحسن بالجلوس أو الاستلقاء|orth','مع جوع ورجفة وتعرق|gl','مع شحوب وتعب وضيق نفس بالجهد|anem','مع قلق أو تنفس سريع وتنميل الأصابع|anx','تشوش نظر لحظي'],
+flags:['فقدان وعي أو إغماء كامل|u','ألم صدر أو خفقان شديد أو ضيق نفس|u','ضعف أو تنميل بجانب أو اضطراب كلام أو ازدواج رؤية|u','صداع مفاجئ شديد|u','بعد ضربة على الرأس|u','براز أسود أو نزيف|u','عدم القدرة على المشي أو الوقوف|u','سكري|w','أدوية ضغط أو مدرات أو مهدئات|w','أكثر من أسبوعين|w','حمل|w|fa12'],
+ok:'اشتباه دوخة غير دوارية: قس الضغط والنبض والسكر قبل أي توصية',
+care:['اجلس أو استلقِ فوراً وارفع الساقين','قس الضغط (جلوس ثم وقوف) والنبض وسكر الدم','سوائل وأملاح؛ سكر سريع إذا السكر منخفض','قم تدريجياً وتجنب القيادة والأماكن المرتفعة حتى التحسن'],
+why:['انخفاض ضغط وضعي أو جفاف','أدوية (ضغط، مدرات، مهدئات)','هبوط سكر','فقر دم','اضطراب نظم القلب أو تضيق صمام أبهر','نقص B12','قلق أو فرط تنفس','قصور غدة درقية'],
+tests:['ضغط جلوس ووقوف ونبض','سكر شعري','CBC وFerritin','تخطيط قلب','أملاح وكرياتينين','TSH وB12','هولتر عند الإغماء المتكرر'],
+opts:[O('ORS / سوائل وأملاح','عند الجفاف أو الضغط المنخفض؛ حذر مع القلب والكلى'),O('Glucose tablets (جلوكوز سريع)','فقط بعد قياس السكر وثبوت انخفاضه'),O('Ferrous sulfate / fumarate / bisglycinate','فقط عند ثبوت نقص الحديد'),O('Vitamin B12','فقط عند ثبوت النقص')]},
+{name:'الدوار (Vertigo)',minAge:12,need:2,refer:2,
+dx:{bppv:'دوار وضعي حميد (BPPV)',vn:'التهاب العصب الدهليزي أو التيه',men:'مرض مينيير',mig:'دوار الشقيقة'},
+dxnote:'للتأكد: مناورة Dix-Hallpike واختبار HINTS يجريهما مختص، وقياس السمع. الدوار المصحوب بعلامات عصبية يُعامل كسكتة حتى يثبت العكس.',
+core:['إحساس بدوران الغرفة أو الجسم','نوبات قصيرة (ثوانٍ إلى دقيقة) عند تغيير وضع الرأس أو الاستلقاء|bppv','دوار مستمر ساعات إلى أيام مع غثيان وبعد عدوى فيروسية|vn','نوبات 20 دقيقة إلى ساعات مع طنين ونقص سمع وامتلاء الأذن|men','مع صداع شقيقي أو حساسية للضوء|mig','غثيان وقيء'],
+flags:['ضعف أو تنميل بجانب أو اضطراب كلام أو ازدواج رؤية|u','صداع مفاجئ شديد أو ألم رقبة|u','عدم القدرة على المشي أو الجلوس دون مساعدة|u','فقدان سمع مفاجئ بأذن واحدة|u','بعد ضربة على الرأس|u','دوار شديد مفاجئ مع عوامل سكتة (ضغط، سكر، رجفان، تدخين، عمر فوق 60)|u','ألم أذن أو طفح حول الأذن أو شلل وجه','أدوية سامة للأذن (Gentamicin، جرعات عالية من Aspirin أو Furosemide)|w','أكثر من 3 أسابيع|w','نوبات متكررة|w'],
+ok:'اشتباه دوار محيطي (الأذن الداخلية): يحتاج تأكيد التشخيص',
+care:['اجلس أو استلقِ أثناء النوبة وتجنب القيادة','تجنب حركات الرأس المفاجئة والإضاءة القوية','BPPV: مناورة Epley يجريها مختص وليست دواءً','مينيير: قلل الملح والكافيين والكحول','مراجعة طبيب أنف وأذن أو أعصاب لتأكيد التشخيص'],
+why:['BPPV','التهاب العصب الدهليزي أو التيه','مرض مينيير','دوار الشقيقة','سكتة جذع الدماغ أو المخيخ (يجب استبعادها)','ورم عصب سمعي (نادر)','أدوية سامة للأذن','ضغط أو اضطراب قلب'],
+tests:['Dix-Hallpike','HINTS (مختص)','قياس السمع (Audiometry)','MRI دماغ عند علامات مركزية','قياس ضغط وسكر وتخطيط قلب','فحص الأذن'],
+opts:[O('Dimenhydrinate','للنوبة الحادة 1 إلى 3 أيام فقط؛ نعاس؛ يؤخر التعافي إن طال'),O('Betahistine','لمينيير؛ حسب القانون المحلي؛ حذر مع الربو والقرحة'),O('Cinnarizine','قصير المدى؛ تجنب مع باركنسون والاكتئاب؛ نعاس'),O('Metoclopramide','للغثيان؛ للبالغين؛ قصير المدى')]},
+{name:'الدهون: الكوليسترول والدهون الثلاثية',ex:[['ld','ld2'],['tg','tg2']],minAge:18,need:1,refer:2,
+core:['LDL بين 130 و189 mg/dL (3.4 إلى 4.9 mmol/L)|ld','دهون ثلاثية بين 150 و499 mg/dL (1.7 إلى 5.6 mmol/L)|tg','HDL منخفض (أقل من 40 للرجال أو 50 للنساء)','كوليسترول كلي 240 mg/dL فأكثر (6.2 mmol/L)'],
+flags:['LDL 190 mg/dL فأكثر (4.9 mmol/L): اشتباه فرط كوليسترول عائلي|ld2','دهون ثلاثية 500 mg/dL فأكثر (5.6 mmol/L): خطر التهاب بنكرياس|tg2','ألم صدر أو ضيق نفس أو ضعف مفاجئ بجانب|u','ألم بطن شديد مع دهون ثلاثية عالية|u','ألم عضلي شديد أو بول داكن مع ستاتين|u,myo','جلطة أو سكتة أو ذبحة سابقة (وقاية ثانوية)','مرض كبد نشط أو ALT أكثر من 3 أضعاف الطبيعي|liv','قصور كلوي (eGFR أقل من 30)|w,rn','سكري|w','قصور غدة درقية غير معالج|w','تاريخ عائلي لجلطة مبكرة (قبل 55 للرجال أو 65 للنساء)|w','يتناول ستاتين حالياً ولم تنخفض النتائج|w,st','أدوية ترفع الدهون (ستيرويد، مدرات، حاصرات بيتا، أدوية HIV، ريتينويدات)|w','تداخلات قوية مع الستاتين (Clarithromycin، Itraconazole، Cyclosporine، Gemfibrozil)|w,int','التحليل غير صائم أو أثناء مرض حاد|w','كحول غزير|w'],
+ok:'اضطراب دهون: يحتاج تقدير الخطورة القلبية قبل أي دواء',
+care:['الأفضل تحليل بصيام 9 إلى 12 ساعة خاصة للدهون الثلاثية؛ أعد التحليل إذا كان غير صائم أو أثناء مرض','استبعد الأسباب الثانوية أولاً: TSH وسكر وHbA1c وكبد وكلى وبروتين البول','غذاء متوسطي، تقليل الدهون المشبعة والسكريات والكحول، خسارة وزن ونشاط 150 دقيقة أسبوعياً','الستاتينات والفايبرات بوصفة طبية وفق الخطورة القلبية الوعائية: لا تُبدأ بناءً على رقم واحد','أعد التحليل بعد 4 إلى 12 أسبوعاً من بدء العلاج وراقب الألم العضلي والكبد'],
+why:['فرط كوليسترول عائلي (LDL 190 فأكثر)','فرط دهون ثلاثية بسبب السكر أو السمنة أو الكحول','قصور الغدة الدرقية','مرض كلى أو متلازمة كلوية','أدوية ترفع الدهون','اضطراب دهون مختلط عائلي','غذاء غني بالسكريات والدهون وقلة حركة'],
+tests:['ملف دهون صائم (Total وLDL وHDL وTG وnon-HDL)','TSH','HbA1c وسكر صائم','ALT وAST (وCK عند أعراض عضلية)','كرياتينين وeGFR وبروتين البول','Lp(a) مرة واحدة','تقدير الخطورة خلال 10 سنوات (ASCVD / SCORE2)','تخطيط قلب أو تصوير تكلس الشرايين حسب الطبيب'],
+opts:[O('Atorvastatin','ستاتين بوصفة؛ خط أول لخفض LDL (حوالي 30 إلى 50% أو أكثر)؛ تجنب بالحمل والإرضاع ومرض الكبد النشط؛ راقب الألم العضلي'),O('Rosuvastatin','ستاتين بوصفة؛ حذر مع القصور الكلوي الشديد وعند الآسيويين (جرعة أقل)'),O('Ezetimibe','بوصفة؛ إضافة للستاتين أو بديل عند عدم تحمله؛ يخفض LDL حوالي 20%'),O('Fenofibrate','بوصفة؛ للدهون الثلاثية 500 فأكثر أو مع HDL منخفض؛ تجنب مع القصور الكلوي الشديد وأمراض المرارة؛ يرفع تأثير Warfarin'),O('High-dose omega-3 (EPA/DHA 2 إلى 4 غ يومياً)','بوصفة؛ للدهون الثلاثية العالية؛ قد يزيد خطر الرجفان الأذيني؛ المكملات العادية لا تكفي')]},
+{name:'روتين العناية اليومية (حسب نوع البشرة)',grp:'skin',need:1,
+dx:{oil:'بشرة دهنية',dry:'بشرة جافة',comb:'بشرة مختلطة',sens:'بشرة حساسة'},ex:[['oil','dry','comb'],['dry','comb']],
+core:['لمعان خلال ساعات من الغسل|oil','مسام واضحة وميل للحبوب|oil','شد وتقشر بعد الغسل|dry','جفاف أغلب اليوم|dry','دهنية بمنطقة T وجفاف بالخدين|comb','احمرار أو وخز مع المنتجات|sens','تحسس من العطور أو منتجات سابقة|sens'],
+flags:['تورم أو طفح حاد بعد منتج|u','عدوى (صديد أو حرارة)','بقعة تتغير بالشكل أو اللون|u'],
+ok:'روتين عناية مقترح حسب نوع البشرة',
+care:['صباحاً: غسول لطيف ثم مرطب ثم واقي شمس SPF 30 فأعلى','مساءً: غسول لطيف (تنظيف مزدوج إن استعملت مكياجاً أو واقياً) ثم مرطب أو المكوّن الفعال','أدخل منتجاً جديداً واحداً كل 2 إلى 3 أسابيع واختبره على منطقة صغيرة أولاً','لا تجمع عدة مقشرات أو الريتينول مع الأحماض بنفس الليلة'],
+why:['التهاب جلد تماسي','أكزيما أو ورديّة','عدوى جلدية'],tests:['تقييم طبيب جلدية','اختبار رقعة (Patch test) عند الاشتباه بالتحسس'],
+opts:[O('Gel / foaming cleanser (غسول جل أو رغوي لطيف)','للدهنية والمختلطة؛ مرتين يومياً'),O('Cream / milk cleanser (غسول كريمي)','للجافة والحساسة'),O('Micellar water (ماء ميسيلار)','لإزالة المكياج والواقي؛ يُمسح بلطف'),O('Gel-cream moisturizer (مرطب جل كريمي لا يسد المسام)','للدهنية والمختلطة'),O('Rich moisturizer with ceramides + glycerin (مرطب غني بالسيراميد)','للجافة والحساسة؛ يرمم الحاجز'),O('Urea 5-10% cream','للجفاف الشديد والخشن؛ قد يلسع مع الحساسة'),O('Panthenol (Provitamin B5) repair cream','مرمم ومهدئ للتهيج'),O('Salicylic acid 0.5-2% (BHA)','مقشر للدهنية والمسام؛ مرتين أسبوعياً ثم زد حسب التحمل'),O('Lactic / Glycolic acid 5-10% (AHA)','مقشر خفيف للجافة والمختلطة؛ 1 إلى 2 مرة أسبوعياً'),O('Niacinamide 4-5%','ينظم الدهون ويقوي الحاجز؛ دليل متوسط'),O('Sunscreen SPF 30-50 broad-spectrum (واقي شمس)','أساسي لكل الأنواع؛ جل للدهنية، كريمي للجافة، معدني للحساسة')]},
+{name:'حب الشباب',grp:'skin',minAge:10,need:1,crit:['n'],sev:['n','p','c'],
+dx:{c:'خفيف (رؤوس سوداء وبيضاء)',p:'متوسط (بثور التهابية)',n:'شديد (عقد وأكياس): طبيب جلدية'},
+core:['رؤوس سوداء أو بيضاء|c','بثور حمراء صغيرة أو بها صديد|p','عقد أو أكياس عميقة ومؤلمة|n','دهنية ولمعان','ظهورها قبل الدورة أو مع التوتر','آثار داكنة أو ندبات'],
+flags:['حرارة أو ألم مفاصل مع الحبوب|u','ندبات عميقة منتشرة','اشتباه تكيس مبايض (شعر زائد أو اضطراب دورة)|w','ستيرويد أو مكمل بروتين أو تستوستيرون|w','لا تحسن بعد 8 إلى 12 أسبوعاً من علاج مناسب|w','حمل|w|fa12'],
+ok:'حب شباب خفيف إلى متوسط: يُعالج بالصيدلية',
+care:['غسل لطيف مرتين فقط، بدون فرك أو عصر الحبوب','مرطب غير كوميدوجيني وواقي شمس يومياً','الصبر 6 إلى 8 أسابيع قبل تقييم النتيجة','لا تجمع عدة مقشرات أو ريتينويد مع بنزويل بيروكسيد بنفس الوقت'],
+why:['حب شباب شديد عقدي كيسي','تكيس المبايض أو فرط الأندروجين','ورديّة أو التهاب جريبات','أدوية (ستيرويد، ليثيوم، Phenytoin)'],
+tests:['تقييم طبيب جلدية','هرمونات (Testosterone وDHEAS وLH وFSH) عند اشتباه PCOS','سكر ودهون','فحص حمل قبل Isotretinoin'],
+opts:[O('Benzoyl peroxide 2.5-5% (جل أو غسول)','خط أول للبثور؛ جفاف وتهيج وتبييض الأقمشة؛ ابدأ تدريجياً'),O('Adapalene 0.1% gel','للكوميدونات والبثور؛ ليس للحمل؛ ليلاً ويوماً بعد يوم في البداية؛ واقي شمس صباحاً'),O('Azelaic acid 15-20%','بديل أخف؛ يفيد الآثار الداكنة'),O('Salicylic acid 0.5-2% (BHA)','للكوميدونات؛ تجنب المساحات الواسعة والنسب العالية بالحمل'),O('Niacinamide 4-5%','مساعد للالتهاب الخفيف والدهنية؛ دليل متوسط'),A('Clindamycin 1% topical + Benzoyl peroxide','للبثري الالتهابي؛ لا يُستعمل المضاد الحيوي الموضعي وحده لتجنب المقاومة'),O('Gentle cleanser + oil-free moisturizer','أساس أي علاج')]},
+{name:'جفاف وحساسية واحمرار البشرة',grp:'skin',need:1,
+dx:{dry:'جفاف الجلد (Xerosis)',ecz:'أكزيما / التهاب جلد',ros:'ورديّة (Rosacea)',seb:'التهاب جلد دهني',sens:'تهيج أو حساسية منتج'},ex:[['ros','ecz','seb']],
+core:['شد وتقشر|dry','يزداد بالشتاء أو الحمام الساخن|dry','حكة شديدة وبقع حمراء متقشرة|ecz','تاريخ حساسية أو ربو|ecz','احمرار وجنتين وأنف مع توهج|ros','حبوب حمراء بدون رؤوس سوداء|ros','قشور دهنية بجانب الأنف والحاجبين وفروة الرأس|seb','حرقة أو وخز بعد منتج جديد|sens'],
+flags:['تورم الوجه أو الشفتين|u','احمرار العين مع ألم|u','عدوى (فقاعات أو صديد أو حرارة)','أعراض أكثر من 4 أسابيع رغم الترطيب|w','استعمال ستيرويد قوي بالوجه|w','حمل|w|fa12'],
+ok:'مشكلة حاجز بشرة: تُعالج بالعناية والترطيب',
+care:['رطّب مرتين يومياً وبعد الاستحمام مباشرة','ماء فاتر وغسول لطيف خالٍ من العطور','تجنب المقشرات القوية والكحول والعطور','سجّل المنتجات المحرضة وتجنبها'],
+why:['أكزيما (التهاب جلد تأتبي)','ورديّة','التهاب جلد دهني','التهاب جلد تماسي','جفاف قصور الغدة الدرقية'],
+tests:['تقييم طبيب جلدية','اختبار رقعة (Patch test)','TSH عند جفاف شديد غير مبرر'],
+opts:[O('Emollient with ceramides + glycerin (مرطب بالسيراميد)','للجفاف والأكزيما والحساسة؛ مرتين يومياً'),O('Urea 5-10% cream','للجفاف الخشن؛ قد يلسع مع الحساسة والورديّة'),O('Panthenol repair cream','مرمم ومهدئ'),O('Hydrocortisone 1%','للأكزيما الالتهابية الخفيفة؛ قصير المدى؛ ليس للوجه طويلاً ولا للورديّة'),O('Azelaic acid 15-20%','للورديّة (حبوب واحمرار)'),O('Ketoconazole 2% (شامبو أو كريم)','للالتهاب الدهني'),O('Gentle syndet cleanser (غسول لطيف خالٍ من الصابون)','أساس'),O('Mineral sunscreen (zinc oxide / titanium dioxide)','يحمي ويهدئ الحساسة')]},
+{name:'التصبغات والكلف وآثار الحبوب',grp:'skin',minAge:12,need:1,
+dx:{mel:'كلف (Melasma)',pih:'تصبغ بعد الالتهاب (آثار حبوب وجروح)',lent:'بقع شمسية / تصبغ شيخوخي'},
+core:['بقع بنية متماثلة على الخدين والجبهة والشفة العليا|mel','تزداد بالشمس أو الحمل أو حبوب منع الحمل|mel','آثار داكنة بعد حبوب أو جرح أو التهاب|pih','بقع بنية على الوجه واليدين بعد عمر 40|lent'],
+flags:['بقعة تتغير بالشكل أو اللون أو تنزف أو حواف غير منتظمة أو أكبر من 6 ملم|u','بقعة جديدة بسرعة بدون سبب','حمل|w|fa12'],
+ok:'تصبغ سطحي: يُعالج بواقي الشمس والمكوّنات الفاتحة',
+care:['واقي شمس SPF 50 يومياً وتجديده: بدونه تفشل كل العلاجات','قبعة وملابس واقية','النتائج تحتاج 8 إلى 12 أسبوعاً','لا تفرك أو تقشّر بقوة فيزيد التصبغ'],
+why:['كلف (ميلازما)','تصبغ بعد الالتهاب','بقع شمسية','ورم صباغي (نادر)'],
+tests:['فحص جلدية وDermoscopy','خزعة عند الاشتباه','TSH وهرمونات عند الكلف الشديد'],
+opts:[O('Sunscreen SPF 50 broad-spectrum (واقي شمس)','الأساس؛ كل ساعتين عند التعرض'),O('Azelaic acid 15-20%','آمن نسبياً؛ يفيد الكلف وآثار الحبوب'),O('Niacinamide 4-5%','مساعد؛ دليل متوسط'),O('Vitamin C (L-ascorbic acid 10-20%) serum','صباحاً؛ مضاد أكسدة ومفتّح؛ دليل متوسط'),O('Hydroquinone 2%','للكلف؛ حتى 3 أشهر ثم استراحة؛ ليس للحمل'),O('Retinol 0.3-1% / Adapalene','ليلاً؛ ليس للحمل؛ واقي شمس صباحاً'),O('Glycolic / Lactic acid 5-10%','تقشير خفيف 1 إلى 2 مرة أسبوعياً')]},
+{name:'التجاعيد والشيخوخة الضوئية',grp:'skin',minAge:18,need:1,
+core:['خطوط دقيقة','تجاعيد أعمق','فقدان نضارة ومرونة','تصبغات شمسية','خشونة وجفاف','مسام واسعة'],
+flags:['بقعة خشنة أو جرح لا يلتئم أكثر من 4 أسابيع|u','بقعة تتغير بالشكل أو اللون|u','حمل|w|fa12'],
+ok:'شيخوخة ضوئية مبكرة: عناية وقائية وعلاجية',
+care:['واقي الشمس اليومي أهم إجراء وقائي','التدخين يسرّع الشيخوخة','نتائج الريتينول تحتاج 3 إلى 6 أشهر','ابدأ بتركيز منخفض مرتين أسبوعياً وزد تدريجياً'],
+why:['شيخوخة ضوئية','تقرن شعاعي (آفة سابقة للسرطان)','سرطان جلد'],tests:['فحص جلدية وDermoscopy','خزعة عند الاشتباه'],
+opts:[O('Retinol 0.25-1% / Retinaldehyde','ليلاً؛ دليل جيد على التجاعيد الدقيقة؛ ليس للحمل أو الإرضاع'),O('Vitamin C (L-ascorbic acid 10-20%) serum','صباحاً؛ دليل متوسط'),O('Niacinamide 4-5%','للنضارة والحاجز؛ دليل متوسط'),O('Glycolic / Lactic acid 5-10%','تقشير خفيف للنعومة'),O('Hyaluronic acid + ceramide moisturizer (مرطب)','يرطب ويخفف مظهر الخطوط مؤقتاً'),O('Sunscreen SPF 50 broad-spectrum (واقي شمس)','الأساس اليومي')]},
+{name:'واقيات الشمس (اختيار المناسب)',grp:'skin',minAge:1,need:1,
+core:['بشرة دهنية أو معرضة للحبوب|oil','بشرة جافة|dry','بشرة حساسة أو ورديّة|sens','نشاط خارجي مطوّل أو سباحة|out','أستعمله مع مكياج|mk','طفل (أكبر من 6 أشهر)|kid','حامل أو مرضعة|pg'],
+flags:['حروق شمس شديدة مع فقاعات (انتقل لقسم الحروق)|u','تاريخ سرطان جلد|w','أدوية تحسس ضوئي (Doxycycline أو Isotretinoin أو Amiodarone)|w'],
+ok:'واقي شمس مناسب',
+care:['ملعقة صغيرة للوجه والرقبة (ما يعادل إصبعين)','قبل التعرض بـ 15 دقيقة وكل ساعتين وبعد السباحة','الظل والقبعة والملابس مع الواقي','الرضع أقل من 6 أشهر: ظل وملابس بدل الواقي'],
+why:['حروق شمس','تحسس ضوئي دوائي'],tests:['تقييم طبيب جلدية'],
+opts:[O('Mineral sunscreen SPF 30-50 (zinc oxide / titanium dioxide)','للحساسة والأطفال والحمل؛ قد يترك أثراً أبيض'),O('Chemical / hybrid sunscreen SPF 50 (ملمس خفيف)','للدهنية وتحت المكياج؛ تجنبه مع الحساسة والورديّة والأطفال والحمل'),O('Gel / fluid sunscreen (غير كوميدوجيني)','للدهنية والمعرضة للحبوب'),O('Cream sunscreen with moisturizer (كريمي)','للجافة'),O('Water-resistant sunscreen SPF 50','للسباحة والرياضة؛ أعد التطبيق بعد السباحة'),O('Sunscreen stick / powder (للتجديد فوق المكياج)','مساعد')]},
+{name:'الحروق',grp:'skin',minAge:1,need:1,crit:['d3'],sev:['d3','d2','d1'],
+dx:{d1:'درجة أولى (احمرار بدون فقاعات)',d2:'درجة ثانية (فقاعات)',d3:'درجة ثالثة (جلد أبيض أو متفحم): تحويل عاجل'},
+core:['احمرار وألم بدون فقاعات|d1','فقاعات أو جلد رطب وردي مؤلم|d2','جلد أبيض أو متفحم أو بلا إحساس|d3','سببه ماء أو زيت ساخن','سببه شمس'],
+flags:['حرق بالوجه أو اليدين أو القدمين أو المفاصل أو الأعضاء التناسلية|u','حرق يلف الطرف أو الصدر|u','مساحة تعادل 10 أكف يد أو أكثر|u','حرق كيماوي أو كهربائي|u','استنشاق دخان أو حروق بالفم|u','علامات عدوى (صديد أو رائحة أو احمرار منتشر أو حرارة)','التطعيم ضد الكزاز غير محدّث|w','سكري أو نقص مناعة|w','حمل|w|fa12'],
+ok:'حرق سطحي: يُعالج بالإسعاف والعناية',
+care:['برّد فوراً بماء جارٍ فاتر (ليس مثلجاً) 20 دقيقة خلال أول 3 ساعات','انزع الخواتم والملابس غير الملتصقة','لا ثلج ولا معجون أسنان ولا زبدة','لا تفقأ الفقاعات','غطِّ بضمادة غير لاصقة نظيفة وتابع كل يوم'],
+why:['حرق حراري','حرق كيماوي أو كهربائي','عدوى جرح الحرق'],tests:['تقدير مساحة الحرق وعمقه','تحديث الكزاز','تقييم بالمستشفى عند الحروق الواسعة أو العميقة'],
+opts:[O('Hydrogel / non-adherent dressing (ضمادة هيدروجيل أو غير لاصقة)','للدرجة الثانية السطحية'),O('Medical-grade honey dressing (ضمادة عسل طبي)','دليل متوسط للدرجة الثانية'),O('Silver sulfadiazine 1%','للدرجة الثانية؛ قد يبطئ الالتئام؛ تجنبه بالحمل المتأخر وحساسية السلفا'),O('Paracetamol','للألم'),O('Ibuprofen','للألم مع الطعام'),O('Gentle moisturizer (بعد الالتئام)','للدرجة الأولى والجلد الملتئم')]},
+{name:'الجروح والخدوش',grp:'skin',need:1,
+core:['خدش أو سحجة سطحية','جرح قطعي صغير','جرح ملوث بتراب','جرح وخزي (مسمار أو شوكة)'],
+flags:['نزيف لا يتوقف بعد 10 دقائق ضغط|u','جرح عميق أو مفتوح (يحتاج خياطة)|u','عضة حيوان أو إنسان|u','جسم غريب داخل الجرح|u','جرح بالوجه أو اليد أو فوق مفصل|u','وخز عميق أو بجسم صدئ','علامات عدوى (احمرار ينتشر أو صديد أو حرارة أو خطوط حمراء)','سكري أو نقص مناعة|w','آخر جرعة كزاز قبل أكثر من 10 سنوات (5 للجروح الملوثة)|w','حمل|w|fa12'],
+ok:'جرح سطحي: يُعالج بالعناية الموضعية',
+care:['اغسل بماء جارٍ وصابون لطيف 5 دقائق','أوقف النزيف بضغط مباشر نظيف','تطهير مرة واحدة فقط؛ التطهير المتكرر يؤخر الالتئام','ضمادة رطبة نظيفة وغيّرها يومياً','تحقق من الكزاز'],
+why:['جرح بسيط','جرح يحتاج خياطة أو معالجة جراحية','عدوى جرح','عضة تحتاج وقاية من الكزاز والسعار'],tests:['تقييم عمق الجرح','تحديث الكزاز','تقييم عدوى أو جسم غريب'],
+opts:[O('Saline or clean water irrigation','لغسل الجرح'),O('Povidone iodine / Chlorhexidine (تطهير مرة واحدة)','مرة واحدة ثم ضمادة؛ انتبه لحساسية اليود'),A('Mupirocin / Fusidic acid (موضعي)','فقط عند علامات عدوى موضعية خفيفة'),O('Hydrocolloid / non-adherent dressing (ضمادة)','للحفاظ على رطوبة الجرح'),O('Silicone gel / sheets','للندبات بعد الالتئام؛ دليل جيد'),O('Paracetamol','للألم'),O('Ibuprofen','للألم مع الطعام')]},
+{name:'التهاب السحايا (اشتباه: طوارئ)',need:2,refer:1,
+core:['حرارة أو قشعريرة','صداع شديد','تيبس أو ألم بالرقبة','حساسية من الضوء','غثيان أو تقيؤ','نعاس غير معتاد أو ارتباك','ألم بالعضلات أو المفاصل مع برودة اليدين والقدمين'],
+flags:['طفح جلدي أو بقع لا تبيض عند الضغط (اختبار الكأس)|u','تيبس رقبة واضح مع حرارة|u','ارتباك أو نعاس شديد أو صعوبة بالإيقاظ|u','تشنج|u','رضيع: صراخ حاد أو رفض الرضاعة أو اليافوخ منتفخ أو ارتخاء الجسم|u','برودة أو شحوب الأطراف مع تسارع التنفس|u','صداع شديد مفاجئ مع تقيؤ بعد ضربة أو دون سبب|u','نقص مناعة أو استئصال طحال أو لم يُلقَّح ضد المكورات السحائية والمستدمية|u'],
+ok:'اشتباه التهاب سحايا أو إنتان خطير: حالة طوارئ ولا علاج لها بالصيدلية',
+care:['اتصل بالإسعاف أو انقل المريض للطوارئ فوراً ولا تنتظر ظهور الطفح','العلاج بالمستشفى فقط: مضادات حيوية وريدية فورية (وغالباً Dexamethasone) بعد أخذ مزرعة دم','لا تصرف مضاداً حيوياً فموياً ولا تؤخر النقل لتجربة مسكن','اختبار الكأس: اضغط كأساً شفافاً على الطفح، فإن بقيت البقع ظاهرة فهي علامة خطر لكن غيابها لا ينفي المرض','لا تترك المريض وحده وراقب الوعي والتنفس','المخالطون المقربون يُبلَّغ عنهم للجهات الصحية لتقييم الوقاية الدوائية'],
+why:['التهاب سحايا جرثومي (طوارئ)','التهاب سحايا فيروسي','تسمم الدم (Sepsis)','التهاب الدماغ','نزف تحت العنكبوتية','إنفلونزا أو التهاب حلق شديد'],
+tests:['بزل قطني وتحليل السائل الدماغي الشوكي','مزرعة دم وCBC وCRP وProcalcitonin','CT دماغ قبل البزل عند الاشتباه بارتفاع الضغط داخل الجمجمة','PCR لمسببات السحايا','لاكتات وغازات دم'],
+opts:[]},
+{name:'النقرس (التهاب مفصلي حاد)',minAge:18,need:3,
+core:['ألم مفاجئ شديد بمفصل واحد (غالباً إبهام القدم)','احمرار وسخونة وتورم بالمفصل','بدأ ليلاً أو فجراً','لا يحتمل لمس الغطاء','نوبات سابقة مشابهة تزول خلال 1 إلى 2 أسبوع','ارتفاع حمض اليوريك سابقاً','وجبة غنية باللحوم أو الكحول أو مدرات بول مؤخراً'],
+flags:['حرارة أو قشعريرة مع المفصل الساخن (اشتباه التهاب مفصلي إنتاني)|u','عدم القدرة على تحريك المفصل بتاتاً|u','جرح أو وخز أو عملية قرب المفصل|u','أكثر من مفصل مصاب معاً','أول نوبة بحياته بدون تشخيص سابق|w','قصور كلوي أو مرض قلب|w','قرحة معدة أو نزيف هضمي سابق|w','يتناول Warfarin أو Clarithromycin أو Cyclosporine|w','حمل أو إرضاع|w|f'],
+ok:'احتمال نوبة نقرس حادة',
+care:['راحة المفصل ورفعه وكمادات باردة 15 إلى 20 دقيقة','سوائل كثيرة وتجنب الكحول (خاصة البيرة) والمشروبات المحلاة بالفركتوز والأحشاء واللحوم الحمراء بكثرة','العلاج المضاد للالتهاب يبدأ مبكراً خلال أول 24 ساعة من النوبة','لا تبدأ Allopurinol أو Febuxostat أثناء النوبة الحادة، ولا توقفه إن كان يتناوله أصلاً','تجنب الأسبرين لتسكين الألم','مراجعة طبية لتأكيد التشخيص وقياس حمض اليوريك وتقييم العلاج الواقي'],
+why:['التهاب مفصلي إنتاني (يستبعد أولاً)','نقرس كاذب (CPPD)','التهاب مفاصل روماتويدي أو تفاعلي','التهاب النسيج الخلوي','إصابة رضية','التهاب جراب'],
+tests:['حمض اليوريك (قد يكون طبيعياً وقت النوبة)','سحب سائل المفصل وفحص البلورات','CBC وCRP وESR','كرياتينين ووظائف كلى','سونار مفصلي أو أشعة (علامة المسار المزدوج)'],
+opts:[O('Naproxen','للنقرس الحاد: 750 مغ ثم 250 مغ كل 8 ساعات حتى زوال النوبة (BNF)؛ مع الطعام؛ تجنب مع القرحة والكلى والحمل'),O('Ibuprofen','بجرعة مضادة للالتهاب لأقصر مدة (5 إلى 7 أيام)؛ نفس تحفظات NSAIDs'),O('Colchicine','فعال إذا بدأ خلال 12 إلى 36 ساعة؛ الإسهال شائع؛ تجنب مع قصور كلوي شديد ومع Clarithromycin وCyclosporine وVerapamil؛ الجرعة الزائدة سامة'),O('Prednisolone (بوصفة طبية)','عند منع NSAIDs وColchicine؛ حوالي 30 إلى 35 مغ يومياً 3 إلى 5 أيام بإشراف الطبيب؛ حذر مع السكري والقرحة')]},
+{name:'آلام المفاصل والخشونة',minAge:16,need:3,
+core:['ألم يزداد مع الحركة ويخف بالراحة','تيبس صباحي أقل من 30 دقيقة','طقطقة أو احتكاك بالمفصل','ألم بالركبتين أو الوركين أو اليدين أو أسفل الظهر','تورم خفيف بالمفصل','عمر فوق 45 سنة','وزن زائد أو إصابة سابقة بالمفصل'],
+flags:['مفصل ساخن أحمر منتفخ مع حرارة|u','عدم القدرة على تحميل الوزن أو تحريك المفصل بعد إصابة|u','تنميل أو ضعف جديد بالساق أو اليد','ألم ليلي مستمر مع نقص وزن غير مبرر','تورم عدة مفاصل مع تيبس صباحي أكثر من 30 دقيقة (اشتباه روماتويد: افتح قسم الروماتويد)','قفل المفصل أو تخلخله المتكرر','سكري أو قصور كلوي|w','قرحة معدة أو نزيف هضمي سابق|w','ضغط مرتفع أو مرض قلب|w','يتناول Warfarin أو مميعات|w'],
+ok:'احتمال ألم مفصلي تنكسي (خشونة) أو تهيج ميكانيكي',
+care:['النشاط والتمارين هي العلاج الأساسي: تقوية عضلات الفخذ للركبة وتمارين مدى حركة، ويفضل مع أخصائي علاج طبيعي','إنقاص الوزن إن كان زائداً يخفف الحمل عن الركبتين والوركين','كمادات دافئة للتيبس وباردة عند التورم الحاد','الدواء الموضعي أولاً للركبة واليد ثم الفموي بأقل جرعة وأقصر مدة','لا ينصح بالراحة التامة الطويلة','مراجعة طبية إذا استمر الألم أكثر من 4 إلى 6 أسابيع رغم العلاج'],
+why:['خشونة المفصل (Osteoarthritis)','التهاب مفاصل روماتويدي','نقرس أو نقرس كاذب','التهاب أوتار أو جراب','انزلاق أو تمزق غضروف','التهاب مفصلي إنتاني (نادر ويستبعد مبكراً)','ألم ممتد من الظهر أو الورك'],
+tests:['فحص سريري للمفصل','أشعة سينية للمفصل المصاب','ESR وCRP وRF وAnti-CCP عند الاشتباه بالتهابي','حمض اليوريك','MRI أو سونار عند الاشتباه بتمزق','سحب سائل المفصل عند التورم الحاد'],
+opts:[O('Diclofenac gel (موضعي)','خط أول للركبة واليد؛ أقل أثراً جهازياً من الأقراص؛ لا يوضع على جلد مجروح'),O('Ibuprofen','مع الطعام؛ أقل جرعة فعالة؛ تجنب مع القرحة والكلى والحمل'),O('Naproxen','تحفظات NSAIDs نفسها؛ أنسب لمن يحتاج مرتين يومياً'),O('Paracetamol','فائدته محدودة بالخشونة لكنه أكثر أماناً لمن يمنع عنهم NSAIDs'),O('Capsaicin cream (موضعي)','للركبة؛ حرقة في البداية؛ دليل متوسط')]},
+{name:'الروماتويد (اشتباه)',minAge:16,need:3,refer:2,
+core:['تيبس صباحي أكثر من 30 إلى 60 دقيقة','تورم وألم متماثل بمفاصل اليدين والمعصمين','ألم بمفاصل مقدمة القدم','ألم عند الضغط الجانبي على مفاصل اليد','تعب عام وفقدان شهية','استمرار الأعراض أكثر من 6 أسابيع','عقيدات تحت الجلد قرب الكوع'],
+flags:['مفصل واحد ساخن وأحمر مع حرارة|u','ضيق نفس أو ألم بالصدر|u','تنميل أو ضعف جديد بالأطراف أو مشية غير ثابتة|u','ألم أو احمرار شديد بالعين مع تغير الرؤية|u','يتناول أدوية مثبطة للمناعة أو بيولوجية ومعه حرارة أو عدوى|u','حمل أو تخطيط للحمل (بعض أدوية الروماتيزم ممنوعة)|w','يتناول Methotrexate (تفاعل مع NSAIDs)|w','قرحة معدة أو نزيف هضمي سابق|w','قصور كلوي|w'],
+ok:'اشتباه التهاب مفاصل روماتويدي: يحتاج تقييم روماتيزم مبكراً',
+care:['حوّل لطبيب روماتيزم مبكراً (يفضل خلال 6 أسابيع): العلاج المبكر بـ DMARDs يمنع التلف المفصلي الدائم','المسكنات (NSAIDs أو Paracetamol) تخفف الأعراض فقط ولا توقف المرض','لا تصرف Methotrexate أو أي DMARD أو ستيرويد فموي مطول دون إشراف الطبيب','إن كان يتناول Methotrexate فراجع الطبيب قبل إضافة NSAIDs','كمادات دافئة للتيبس الصباحي وتمارين مفصلية لطيفة','لا يتوقف المريض عن أدويته الموصوفة دون استشارة'],
+why:['التهاب مفاصل روماتويدي','التهاب مفاصل صدفي','الذئبة الحمراء','نقرس أو نقرس كاذب','التهاب مفاصل فيروسي (Parvovirus B19 أو التهاب الكبد)','خشونة المفاصل','التهاب الفقار اللاصق (ألم ظهر التهابي)'],
+tests:['RF وAnti-CCP','ESR وCRP','CBC','ANA','وظائف كبد وكلى قبل بدء العلاج','أشعة سينية لليدين والقدمين وسونار مفصلي','فحص TB وHBV وHCV قبل البيولوجيات حسب الطبيب'],
+opts:[O('Ibuprofen','لتخفيف الألم مؤقتاً فقط؛ مع الطعام؛ تحفظات NSAIDs'),O('Naproxen','تحفظات NSAIDs نفسها'),O('Paracetamol','أخف تأثيراً على المعدة والكلى'),O('Diclofenac gel (موضعي)','لمفصل أو مفصلين متضررين')]},
+{name:'هشاشة العظام',minAge:40,need:2,refer:2,
+core:['عمر فوق 50 أو بعد سن اليأس','كسر سابق بعد صدمة بسيطة','نقص ملحوظ بالطول أو انحناء بالظهر','ألم ظهر بعد جهد بسيط','كورتيزون فموي أكثر من 3 أشهر','كسر ورك عند أحد الوالدين','تدخين أو كحول بكثرة','سن يأس مبكر (قبل 45) أو استئصال مبيضين','قلة التعرض للشمس أو قلة الكالسيوم بالغذاء'],
+flags:['سقوط مع ألم بالورك وعدم القدرة على المشي|u','ألم ظهر مفاجئ شديد مع ضعف الساقين أو فقدان تحكم بالبول أو البراز|u','ألم ظهر مفاجئ شديد بعد حركة بسيطة (اشتباه كسر انضغاطي)','نقص وزن غير مبرر أو ألم عظمي ليلي مستمر','سقطات متكررة أو دوخة','قصور كلوي أو مرض كبد مزمن|w','يتناول Warfarin|w','مشاكل بلع أو مريء أو قرحة معدة (Bisphosphonates الفموية)|w'],
+ok:'احتمال ارتفاع خطر هشاشة العظام: يحتاج قياس كثافة العظام (DEXA) وتقييم الخطر',
+care:['حوّل لقياس كثافة العظام (DEXA) وتقييم خطر الكسر (FRAX)','الكالسيوم الكلي 1000 إلى 1200 مغ/يوم: من الغذاء أولاً (ألبان وأسماك وخضار ورقية) والمكمل للفرق فقط','فيتامين D بحسب مستوى 25(OH)D؛ جرعة الصيانة المعتادة 800 إلى 2000 وحدة يومياً','تمارين حمل الوزن ومقاومة 3 مرات أسبوعياً وتمارين توازن لمنع السقوط','أوقف التدخين وقلل الكحول','راجع الأدوية المسببة لفقد العظم أو السقوط (كورتيزون مطول، بعض مضادات الصرع، مثبطات المضخة طويلة المدى)','العلاج الدوائي (مثل Alendronate) بوصفة وإشراف الطبيب بعد التقييم'],
+why:['هشاشة عظام بعد سن اليأس','هشاشة بسبب الكورتيزون','نقص فيتامين D أو الكالسيوم','فرط نشاط الجار درقية أو الغدة الدرقية','أمراض سوء الامتصاص (الداء البطني)','قلة الحركة أو نقص الوزن الشديد','أدوية تضعف العظم'],
+tests:['DEXA (عمود فقري وورك)','FRAX','25(OH) Vitamin D','كالسيوم وفوسفات وAlkaline phosphatase وPTH','كرياتينين','TSH','CBC وESR','أجسام Celiac عند الاشتباه','أشعة جانبية للعمود الفقري عند الاشتباه بكسر انضغاطي'],
+opts:[O('Calcium (كربونات أو سترات)','للفرق عن الاحتياج الغذائي فقط؛ الكربونات مع الطعام؛ يُباعد 4 ساعات عن Levothyroxine والكينولونات والتتراسيكلين؛ يسبب إمساكاً'),O('Vitamin D','حسب مستوى الفيتامين؛ لا تتجاوز الجرعات العالية دون متابعة'),O('Bisphosphonate (مثل Alendronate) (بوصفة طبية)','علاج أساسي بعد تأكيد الهشاشة بالأشعة والفحوص؛ يؤخذ صباحاً على الريق مع كوب ماء كامل ويبقى المريض منتصباً 30 دقيقة؛ تجنب مع مشاكل المريء والكلى الشديدة')]},
+{name:'التقلصات العضلية',minAge:5,need:2,
+core:['شد مؤلم مفاجئ بالعضلة (غالباً الساق أو القدم)','يحدث ليلاً أثناء النوم','بعد مجهود أو تعرق شديد','يزول خلال دقائق بالتمدد','عضلة صلبة متكتلة أثناء النوبة','يرتبط بالحمل أو الدياليزا أو أدوية جديدة'],
+flags:['تورم أو احمرار أو سخونة بالساق مع ألم (اشتباه جلطة وريدية)|u','ضعف عضلي أو شلل مع التقلصات|u','بول داكن بعد مجهود شديد (احتمال انحلال عضلات)|u','تقلصات منتشرة مع ارتباك أو تشنج|u','تقلصات يومية متكررة أو توقظ من النوم باستمرار|w','يتناول مدرات بول أو ستاتينات أو Salbutamol أو أدوية جديدة|w','مرض كلى أو كبد أو سكري أو غدة درقية|w','ألم بالساق عند المشي يزول بالراحة (اشتباه نقص تروية)'],
+ok:'احتمال تقلصات عضلية حميدة',
+care:['تمدد العضلة بلطف: للساق اسحب القدم نحو الأعلى أو قف على الساق المصابة','تدليك وكمادات دافئة','ترطيب كافٍ والاهتمام بالأملاح عند التعرق الشديد','تمدد خفيف قبل النوم','راجع الطبيب لتعديل الدواء المسبب إن وجد','الكينين (Quinine) لا يُنصح به لخطر الأعراض الجانبية الخطيرة'],
+why:['جفاف واختلال أملاح (بوتاسيوم، مغنيسيوم، كالسيوم)','أدوية (مدرات، ستاتينات، Salbutamol، Raloxifene)','إجهاد عضلي','الحمل','قصور الكلى أو الكبد أو الغدة الدرقية','اعتلال أعصاب طرفية','قصور وريدي أو شرياني'],
+tests:['كهارل (صوديوم، بوتاسيوم، كالسيوم، مغنيسيوم)','كرياتينين','TSH وسكر','CK عند الاشتباه بمرض عضلي','دوبلر وريدي أو شرياني عند الاشتباه'],
+opts:[O('Paracetamol','لتخفيف الألم بعد التقلص عند اللزوم؛ لا يمنع حدوثه')]},
+{name:'آلام العضلات العامة',minAge:5,need:2,
+core:['ألم عضلي منتشر أو موضعي','تيبس بالعضلات','بعد مجهود أو نشاط غير معتاد','مع أعراض رشح أو إنفلونزا','ألم عند لمس العضلة','تعب عام'],
+flags:['بول داكن أو ضعف شديد مفاجئ (احتمال انحلال عضلات)|u','حرارة عالية مع تيبس رقبة أو طفح|u','تورم أو احمرار بالساق من جانب واحد (اشتباه جلطة)|u','صداع جانبي مع ألم عند المضغ بعد عمر 50 (اشتباه التهاب الشريان الصدغي)|u','ألم عضلي جديد مع تناول Statin','ألم وتيبس بالكتفين والحوض صباحاً بعد عمر 50 (اشتباه Polymyalgia rheumatica)','ألم أكثر من أسبوعين بدون سبب واضح|w','سكري أو قصور كلوي|w','حمل أو إرضاع|w|f'],
+ok:'احتمال ألم عضلي حميد (إجهاد أو أعراض فيروسية)',
+care:['راحة نسبية وحركة خفيفة تدريجية، فالراحة التامة الطويلة تبطئ الشفاء','كمادات باردة أول 48 ساعة للإصابة الحادة ثم دافئة','ترطيب وتغذية جيدة ونوم كافٍ','مسكن عند اللزوم بأقل جرعة وأقصر مدة','راجع الطبيب إذا استمر الألم أكثر من أسبوعين أو ظهر ضعف عضلي'],
+why:['إجهاد عضلي','عدوى فيروسية (إنفلونزا، كوفيد)','أدوية (Statins، فلوروكينولونات)','ألم عضلي ليفي (Fibromyalgia)','قصور الغدة الدرقية','نقص فيتامين D','Polymyalgia rheumatica','التهاب عضلات','اختلال أملاح'],
+tests:['CK','TSH','CBC وESR وCRP','25(OH) Vitamin D','كهارل وكرياتينين','سكر'],
+opts:[O('Paracetamol','خط أول للألم؛ انتبه لأدوية الرشح المركبة'),O('Ibuprofen','مع الطعام؛ تجنب مع القرحة والكلى والحمل'),O('Naproxen','تحفظات NSAIDs نفسها'),O('Diclofenac gel (موضعي)','لعضلة أو منطقة محددة؛ لا يوضع على جلد مجروح')]},
+{name:'التهاب الأوتار والأربطة',minAge:12,need:2,
+core:['ألم موضعي عند وتر (كتف، كوع، رسغ، كعب، ركبة)','يزداد مع الحركة أو الضغط على الوتر','تيبس بعد الراحة يخف بعد بدء الحركة','تورم أو سخونة خفيفة موضعية','التواء أو شد حديث بالمفصل (رباط)','نقطة ألم محددة عند اللمس','يرتبط بنشاط متكرر أو رياضة'],
+flags:['سماع طقة أو انقطاع مفاجئ مع عدم القدرة على تحريك المفصل (اشتباه تمزق وتر)|u','تشوه أو عدم القدرة على تحميل الوزن بعد إصابة (اشتباه كسر)|u','حرارة مع احمرار وسخونة وتورم شديد|u','برودة أو شحوب أو تنميل بالقدم أو اليد|u','تورم وألم بالساق من جانب واحد (اشتباه جلطة)|u','ألم وتر بعد تناول فلوروكينولون (Ciprofloxacin أو Levofloxacin): أوقفه وراجع الطبيب','ألم بعد حقن كورتيزون حديثة حول الوتر','ألم أكثر من 6 أسابيع بدون تحسن|w','سكري أو التهاب مفاصل روماتويدي|w'],
+ok:'احتمال التهاب وتر أو التواء رباط بسيط',
+care:['حماية المنطقة ثم راحة نسبية وليس تامة: تجنب الحركة المؤلمة فقط','رفع الطرف وضغط خفيف بضماد داعم دون شد يقطع الدورة','كمادات باردة 10 إلى 15 دقيقة عدة مرات يومياً أول 48 ساعة للألم الحاد','التحميل التدريجي وتمارين التقوية هي العلاج الأساسي لالتهاب الوتر المزمن، ويفضل مع أخصائي علاج طبيعي','تجنب حقن الكورتيزون المتكررة حول الأوتار الحاملة للوزن لخطر التمزق','مرخيات العضلات دليلها ضعيف ولا تعالج التهاب الوتر','راجع الطبيب إذا لم يتحسن خلال 1 إلى 2 أسبوع'],
+why:['التهاب وتر أو اعتلال وتر مزمن','تمزق جزئي أو كامل بالوتر','التواء رباط (درجة 1 إلى 3)','التهاب جراب','كسر إجهادي','التهاب مفصلي','أدوية (فلوروكينولونات، ستيرويد)'],
+tests:['فحص سريري لاختبارات الأوتار والأربطة','سونار عضلي هيكلي','MRI عند الاشتباه بتمزق','أشعة سينية لاستبعاد كسر (قواعد Ottawa للكاحل والقدم)'],
+opts:[O('Diclofenac gel (موضعي)','يخفف الألم الموضعي؛ لا يوضع على جلد مجروح'),O('Paracetamol','للألم'),O('Ibuprofen','لأقصر مدة وبأقل جرعة؛ مع الطعام؛ تحفظات NSAIDs'),O('Naproxen','تحفظات NSAIDs نفسها')]},
+];
+const R={'Gel / foaming':{h:['dry','sens']},'Cream / milk':{h:['oil']},'Gel-cream':{h:['dry']},'Rich moisturizer':{h:['oil']},'Urea':{a:3,h:['sens','oil']},'Salicylic':{a:12,h:['dry','sens']},'Lactic':{a:12,h:['sens']},'Sunscreen':{a:1},'Mineral sunscreen':{},'Chemical':{a:1,h:['sens','pg','kid']},'Gel / fluid':{h:['dry']},'Cream sunscreen':{h:['oil']},'Benzoyl':{a:12},'Adapalene':{a:12,np:[1,2,3]},'Azelaic':{a:12,h:['dry','ecz','seb']},'Retinol':{a:12,np:[1,2,3],nl:1},'Hydroquinone':{a:12,np:[1,2,3],nl:1},'Ketoconazole':{h:['dry','ecz','ros','sens']},'Silver':{a:1,np:[3]},'Ibuprofen':{a:1,np:[1,2,3]},'Colchicine':{a:18,np:[1,2,3],nl:1},'Diclofenac':{a:14,np:[1,2,3]},'Prednisolone':{a:12},'Naproxen':{a:12,np:[1,2,3],nl:1},'Mefenamic':{a:12,np:[1,2,3],nl:1},'Sumatriptan':{a:18,np:[1,2,3]},'Metoclopramide':{a:18},'Pseudoephedrine':{a:12,np:[1,2,3],nl:1},'Cetirizine':{a:2,h:['bac','vir','dry']},'Oseltamivir':{a:1},'Mometasone':{a:4},'Xylometazoline':{a:6,np:[1]},'Dextromethorphan':{a:6,np:[1],h:['wet']},'Guaifenesin':{a:6,np:[1],h:['dry']},'Acetylcysteine':{a:2,h:['dry']},'Carbocisteine':{a:2,np:[1],h:['dry']},'عسل':{a:1,h:['wet']},'مضاد هيستامين':{a:6,h:['wet']},'Benzydamine':{a:6},'أقراص':{a:6},'Clotrimazole':{h:['bv','trich']},'Miconazole':{h:['bv','trich']},'Fluconazole':{a:16,np:[1,2,3],h:['bv','trich']},'Oral fluconazole':{np:[1,2,3]},'Metronidazole':{np:[1],h:['can']},'Nitrofurantoin':{np:[1,3],nl:1},'Trimethoprim':{np:[1]},'Hydrocortisone':{a:12,h:['ros','seb']},'Diosmin':{a:18,np:[1],nl:1},'Famotidine':{a:12},'Domperidone':{a:12},'Hyoscine':{a:6,np:[1]},'Peppermint':{a:8,np:[1]},'Psyllium':{a:6},'Chlorhexidine':{a:12},'Choline':{a:16,np:[1,2,3],nl:1},'Loperamide':{a:12,np:[1],nl:1,h:['hf']},'Bisacodyl':{a:10},'Tranexamic':{a:12,np:[1,2,3],h:['amen','light']},'Ferrous':{h:['amen','light']},'Montelukast':{a:6,np:[1]},'Echinacea':{a:12,np:[1,2,3]},'Elderberry':{a:12,np:[1,2,3]},'Feverfew':{a:18,np:[1,2,3],nl:1},'Bromelain':{a:12,np:[1,2,3]},'Myo-inositol':{a:12},'Coenzyme':{a:12,np:[1,2,3]},'Zinc lozenges':{a:5},'Hedera':{a:2,np:[1,2,3],h:['dry']},'Pelargonium':{np:[1,2,3],nl:1},'D-Mannose':{a:12},'Cranberry':{a:12},'Zinc carnosine':{a:12},'Olive oil':{h:['perf']},'Acetic':{h:['perf']},'Terbinafine':{a:12,np:[1]},'Ginkgo':{a:18,np:[1,2,3],nl:1},'Panax':{a:18,np:[1,2,3],nl:1},'Xylitol':{a:2},'Capsaicin':{a:12},'Alpha-lipoic':{a:18,np:[1,2,3],nl:1},'Duloxetine':{a:18,np:[1,2,3],nl:1},'Clindamycin':{h:['can','trich']},'Tinidazole':{np:[1,2,3],nl:1,h:['can']},'Chloramphenicol':{a:2,np:[3],nl:1,h:['alg','vir','dry']},'Fusidic':{a:1,h:['alg','vir','dry']},'Olopatadine':{a:3,h:['bac','vir','dry']},'Lubricating':{h:['bac','vir','alg']},'Ondansetron':{a:4},'Dimenhydrinate':{a:2},'Racecadotril':{a:1},'Betahistine':{a:18,np:[1,2,3],nl:1},'Cinnarizine':{a:12,np:[1,2,3],nl:1},'Atorvastatin':{a:18,np:[1,2,3],nl:1,h:['liv','myo','int']},'Rosuvastatin':{a:18,np:[1,2,3],nl:1,h:['liv','myo','int']},'Ezetimibe':{a:18,np:[1,2,3],nl:1,h:['liv']},'Fenofibrate':{a:18,np:[1,2,3],nl:1,h:['rn','liv','myo']},'High-dose':{a:18},'Red yeast':{a:18,np:[1,2,3],nl:1,h:['st','liv','int','myo']},'Plant sterols':{a:18,np:[1,2,3],nl:1}};
+const SUP={
+'التهاب المسالك البولية':[O('Cranberry extract (مستخلص التوت البري، PAC 36 mg)','يقلل تكرار الالتهاب عند من لديهن التهابات متكررة؛ دليل جيد إلى متوسط؛ للوقاية فقط ولا يعالج الالتهاب القائم؛ انتبه مع Warfarin')],
+'الشقيقة / الصداع':[O('Magnesium','وقاية؛ قد يسبب إسهالاً'),O('Riboflavin (فيتامين B2)','وقاية؛ يحتاج حوالي 3 أشهر'),O('Coenzyme Q10','دليل متوسط للوقاية')],
+'آلام الدورة الشهرية':[O('Ginger (زنجبيل)','دليل جيد لتخفيف الألم'),O('Magnesium','دليل متوسط'),O('Omega-3','دليل متوسط')],
+'اضطرابات الدورة وتكيس المبايض':[O('Myo-inositol (ميو إينوزيتول)','دليل جيد في PCOS لتحسين الانتظام ومقاومة الإنسولين'),O('Vitamin D','إذا ثبت النقص'),O('Omega-3','دليل متوسط'),O('Folic acid','إذا تخطط لحمل')],
+'الرشح والإنفلونزا والسيلان':[O('Vitamin C','يقلل المدة قليلاً عند الانتظام؛ لا يمنع الرشح'),O('Zinc lozenges','يفيد إذا بدأ خلال 24 ساعة؛ غثيان وطعم معدني؛ تجنب بخاخ الأنف'),O('Vitamin D','إذا ثبت النقص'),O('Pelargonium sidoides (جيرانيوم أفريقي)','دليل متوسط للأعراض التنفسية')],
+'التهاب الجيوب الأنفية':[O('Pelargonium sidoides (جيرانيوم أفريقي)','دليل متوسط')],
+'السعال (جاف / رطب)':[O('Pelargonium sidoides (جيرانيوم أفريقي)','دليل متوسط للتهاب القصبات الحاد'),O('Hedera helix (خلاصة اللبلاب)','للسعال الرطب؛ دليل متوسط')],
+'التهاب الحلق واللوزتين (علوي)':[O('عسل (ليس لأقل من سنة)','مهدئ للحلق')],
+'التهاب الجهاز التنفسي السفلي (قصبات / رئة)':[O('Vitamin D','إذا ثبت النقص'),O('Pelargonium sidoides (جيرانيوم أفريقي)','للتهاب القصبات الحاد فقط')],
+'الربو':[O('Vitamin D','إذا ثبت النقص')],
+'التهابات المهبل والفطريات المهبلية':[O('Probiotics (Lactobacillus)','للوقاية من التكرار؛ دليل متوسط')],
+'الباسور':[O('Magnesium','لتليين البراز؛ قد يسبب إسهالاً')],
+'قرحة المعدة وعسر الهضم':[O('Probiotics','مساعد مع علاج H. pylori؛ دليل متوسط'),O('Vitamin B12','عند استخدام مثبطات المضخة لفترة طويلة')],
+'آلام البطن والقولون العصبي':[O('Probiotics','بعض السلالات للقولون العصبي؛ دليل متوسط')],
+'آلام اللثة والأسنان':[O('Vitamin C','إذا نقص مشتبه (نزيف اللثة)')],
+'الإسهال':[O('Saccharomyces boulardii','دليل جيد للإسهال الحاد وإسهال المضادات الحيوية؛ تجنب مع نقص المناعة')],
+'الإمساك':[O('Magnesium','قد يسبب إسهالاً؛ حذر مع القصور الكلوي'),O('Probiotics (Bifidobacterium)','دليل متوسط')],
+'التهاب الأذن الوسطى':[O('Xylitol (علكة / شراب)','للوقاية من تكرار التهاب الأذن الوسطى عند الأطفال؛ دليل متوسط')],
+'الفطريات الداخلية (قلاع الفم)':[O('Vitamin B12 / Iron','إذا ثبت النقص (زوايا الفم)')],
+'الغثيان والتقيؤ':[O('Ginger (زنجبيل)','دليل جيد للغثيان وغثيان الحمل؛ حذر مع مميعات الدم بجرعات عالية')],
+'الدهون: الكوليسترول والدهون الثلاثية':[O('Psyllium (قشور السيليوم 5 إلى 10 غ يومياً)','يخفض LDL حوالي 5 إلى 10%؛ مع سوائل كثيرة'),O('Plant sterols / stanols (2 غ يومياً)','يخفض LDL حوالي 8 إلى 10%؛ ليس للحمل'),O('Red yeast rice (أرز الخميرة الحمراء)','يحتوي monacolin K كالستاتين؛ جودته غير مضمونة؛ لا يُجمع مع ستاتين؛ تجنب مع الكبد والحمل')]};
+Object.assign(SUP,{
+'آلام المفاصل والخشونة':[O('Curcumin (كركمين مع بيبرين)','دليل متوسط لتخفيف ألم الركبة؛ انتبه مع مميعات الدم وحصى المرارة'),O('Vitamin D','إذا ثبت النقص')],
+'الروماتويد (اشتباه)':[O('Omega-3 (زيت السمك)','دليل متوسط لتخفيف التيبس الصباحي كمساعد فقط؛ حذر مع مميعات الدم'),O('Vitamin D','إذا ثبت النقص')],
+'التقلصات العضلية':[O('Magnesium','دليل ضعيف لكبار السن، وقد يفيد بعض الحوامل؛ قد يسبب إسهالاً؛ حذر مع القصور الكلوي')],
+'آلام العضلات العامة':[O('Vitamin D','إذا ثبت النقص')]
+});
+const sel=$('#mod');let m=MODS[0];
+let CF={};
+function fillSel(){const cur=m,sx=$('#sex').value,gr={g:el('optgroup'),s:el('optgroup')};gr.g.label='طب الصيدلية';gr.s.label='البشرة والتجميل';sel.replaceChildren();MODS.forEach((x,i)=>{if(x.f&&(sx==='m'||parseInt($('#age').value)<8))return;const o=el('option',null,x.name);o.value=i;(x.grp==='skin'?gr.s:gr.g).append(o)});sel.append(gr.g,gr.s);const k=MODS.indexOf(cur);if([...sel.options].some(o=>+o.value===k))sel.value=k}
+const EYEN={vir:'احمرار منتشر مع دمع مائي',bac:'احمرار مع إفراز أصفر أو أخضر سميك عند الزاوية والأهداب',alg:'احمرار خفيف مع تورم الأجفان ودموع وحكة',dry:'احمرار خفيف مع عروق دقيقة وجفاف السطح'};
+function eyeSVG(t){
+const tint={vir:'#f7b7b7',bac:'#f3a3a3',alg:'#fbd0d0',dry:'#fde3e3'}[t]||'#fff';
+let x='<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px"><path d="M8 55Q100-8 192 55Q100 118 8 55Z" fill="'+tint+'" stroke="#8a5a5a" stroke-width="3"/><circle cx="100" cy="55" r="25" fill="#6b4a2f"/><circle cx="100" cy="55" r="11" fill="#111"/><circle cx="93" cy="48" r="4" fill="#fff" opacity=".8"/>';
+if(t==='vir'||t==='bac'||t==='dry')x+='<g stroke="#d33" stroke-width="1.2" fill="none" opacity="'+(t==='dry'?.5:.8)+'"><path d="M20 55Q50 45 75 52M25 62Q55 66 76 58M180 55Q150 45 126 52M175 63Q148 68 125 59M60 30Q70 42 78 48M140 30Q130 42 122 48M70 82Q76 68 80 62M130 82Q124 68 120 62"/></g>';
+if(t==='bac')x+='<g fill="#d8c24a"><ellipse cx="22" cy="62" rx="9" ry="5"/><ellipse cx="36" cy="72" rx="6" ry="4"/><ellipse cx="182" cy="64" rx="7" ry="4"/></g>';
+if(t==='vir')x+='<g fill="#7ec8ff" opacity=".85"><path d="M60 92Q56 100 62 102Q68 100 64 92Z"/><path d="M110 98Q106 106 112 108Q118 106 114 98Z"/></g>';
+if(t==='alg')x+='<g fill="none" stroke="#e58b8b" stroke-width="7" opacity=".6"><path d="M10 53Q100-6 190 53"/><path d="M14 62Q100 112 186 62"/></g><g fill="#7ec8ff" opacity=".85"><path d="M60 95Q56 103 62 105Q68 103 64 95Z"/><path d="M140 95Q136 103 142 105Q148 103 144 95Z"/></g>';
+if(t==='dry')x+='<g fill="#c9a" opacity=".7"><circle cx="45" cy="55" r="1.6"/><circle cx="55" cy="63" r="1.6"/><circle cx="148" cy="57" r="1.6"/><circle cx="158" cy="66" r="1.6"/><circle cx="70" cy="70" r="1.4"/></g>';
+return x+'</svg>'}
+
+const NP='لا جرعة معتمدة لهذا العمر دون وصفة: حوّل للطبيب';
+const DZ={
+'Paracetamol':{a:'500 إلى 1000 مغ كل 4 إلى 6 ساعات، الأقصى 4 غ/يوم (3 غ لكبار السن أو أمراض الكبد أو سوء التغذية). 12 إلى 15 سنة: 750 مغ للجرعة',p:'15 مغ/كغ كل 4 إلى 6 ساعات، الأقصى 4 جرعات و75 مغ/كغ/يوم وليس أكثر من 4 غ',k:[15,15,1000]},
+'Ibuprofen':{a:'200 إلى 400 مغ كل 6 إلى 8 ساعات مع الطعام، الأقصى 1200 مغ/يوم دون وصفة (2400 مغ بوصفة)',p:'من 3 أشهر: 5 إلى 10 مغ/كغ كل 6 إلى 8 ساعات، الأقصى 30 مغ/كغ/يوم و400 مغ للجرعة',k:[5,10,400]},
+'Naproxen':{a:'250 إلى 500 مغ مرتين يومياً مع الطعام، الأقصى 1000 مغ/يوم. عسر الطمث: 500 مغ ثم 250 مغ كل 6 إلى 8 ساعات',p:NP},
+'Mefenamic acid':{a:'500 مغ ثلاث مرات يومياً مع الطعام، لا تزيد عن 7 أيام (عسر الطمث عادة 2 إلى 3 أيام)',p:NP},
+'Metoclopramide':{a:'10 مغ حتى 3 مرات يومياً، الأقصى 30 مغ/يوم، لا تزيد عن 5 أيام',p:'لا يُستعمل تحت 18 سنة دون وصفة وإشراف'},
+'Domperidone':{a:'10 مغ حتى 3 مرات يومياً (الأقصى 30 مغ/يوم)، لا تزيد عن أسبوع',p:'وزن 35 كغ فأكثر: كالبالغ. أقل من 35 كغ: 0.25 مغ/كغ حتى 3 مرات يومياً',k:[0.25,0.25]},
+'Ondansetron':{a:'4 مغ كل 8 ساعات (حتى 8 مغ كل 8 ساعات في القيء الشديد) بوصفة',p:'من 4 سنوات: 0.15 مغ/كغ للجرعة (الأقصى 4 مغ) حتى 3 مرات يومياً بوصفة',k:[0.15,0.15,4]},
+'Dimenhydrinate':{a:'50 إلى 100 مغ كل 4 إلى 6 ساعات، الأقصى 400 مغ/يوم',p:'2 إلى 5 سنوات: 12.5 إلى 25 مغ كل 6 إلى 8 ساعات (الأقصى 75 مغ/يوم). 6 إلى 11 سنة: 25 إلى 50 مغ كل 6 إلى 8 ساعات (الأقصى 150 مغ/يوم)'},
+'ORS (':{a:'بعد كل إسهال أو قيء 200 إلى 400 مل. جفاف متوسط: 75 مل/كغ خلال 4 ساعات',p:'أقل من سنتين: 50 إلى 100 مل بعد كل إسهال أو قيء. 2 إلى 10 سنوات: 100 إلى 200 مل. جفاف متوسط: 75 مل/كغ خلال 4 ساعات (WHO)',k:[75,75]},
+'Loperamide':{a:'4 مغ ثم 2 مغ بعد كل براز رخو، الأقصى 8 مغ/يوم دون وصفة (16 مغ بوصفة)، لا تزيد عن 48 ساعة',p:'لا يُستعمل تحت 12 سنة'},
+'Racecadotril':{a:'100 مغ ثلاث مرات يومياً قبل الوجبات، لا تزيد عن 7 أيام',p:'1.5 مغ/كغ ثلاث مرات يومياً، لا تزيد عن 7 أيام',k:[1.5,1.5,100]},
+'Zinc lozenges':null,
+'Zinc':{a:'لا يُعطى روتينياً للبالغين في الإسهال',p:'أقل من 6 أشهر: 10 مغ/يوم. 6 أشهر فأكثر: 20 مغ/يوم لمدة 10 إلى 14 يوماً (WHO)'},
+'Probiotics / Saccharomyces':{a:'250 مغ مرتين يومياً (حسب المنتج)',p:'250 مغ مرة إلى مرتين يومياً (حسب المنتج)'},
+'Omeprazole':{a:'عسر هضم أو ارتجاع: 20 مغ يومياً قبل الفطور 14 يوماً. قرحة: 20 إلى 40 مغ يومياً 4 إلى 8 أسابيع',p:'للأطفال بوصفة فقط حسب الوزن'},
+'Famotidine':{a:'10 إلى 20 مغ عند اللزوم أو مرتين يومياً (الأقصى 40 مغ/يوم)',p:'12 سنة فأكثر كالبالغ، وأقل منها بوصفة'},
+'Cetirizine':{a:'10 مغ مرة يومياً',p:'2 إلى 5 سنوات: 2.5 مغ مرتين يومياً. 6 إلى 11 سنة: 5 مغ مرتين يومياً'},
+'Pseudoephedrine':{a:'60 مغ كل 4 إلى 6 ساعات (الأقصى 240 مغ/يوم) أو 120 مغ مديد كل 12 ساعة، لا تزيد عن 5 أيام',p:'لا يُنصح تحت 12 سنة'},
+'Xylometazoline':{a:'1 إلى 2 بخة بكل فتحة حتى 3 مرات يومياً، لا تزيد عن 5 إلى 7 أيام',p:'0.05% من سنتين: بخة واحدة حتى 3 مرات يومياً، لا تزيد عن 5 أيام'},
+'Mometasone':{a:'بخّتان بكل فتحة مرة يومياً ثم بخة للصيانة',p:'من 3 سنوات: بخة بكل فتحة مرة يومياً'},
+'Oseltamivir':{a:'75 مغ مرتين يومياً 5 أيام',p:'مرتين يومياً 5 أيام: حتى 15 كغ 30 مغ، 15 إلى 23 كغ 45 مغ، 23 إلى 40 كغ 60 مغ، فوق 40 كغ 75 مغ'},
+'Amoxicillin':{a:'500 مغ كل 8 ساعات (1 غ كل 8 ساعات في العدوى الشديدة) 5 إلى 7 أيام',p:'25 إلى 50 مغ/كغ/يوم مقسمة كل 8 ساعات (حتى 90 مغ/كغ/يوم في التهاب الأذن الوسطى) 5 إلى 7 أيام'},
+'Azithromycin':{a:'500 مغ مرة يومياً 3 أيام',p:'10 مغ/كغ مرة يومياً 3 أيام (الأقصى 500 مغ)',k:[10,10,500]},
+'Phenoxymethylpenicillin':{a:'500 مغ كل 6 ساعات (حتى 1 غ كل 6 ساعات في الشديد) 5 إلى 10 أيام',p:'1 إلى 5 سنوات: 125 مغ كل 6 ساعات. 6 إلى 11 سنة: 250 مغ كل 6 ساعات'},
+'Cephalexin':{a:'500 مغ كل 8 ساعات (أو 250 مغ كل 6 ساعات) 5 إلى 7 أيام',p:'25 إلى 50 مغ/كغ/يوم مقسمة كل 8 إلى 12 ساعة'},
+'Nitrofurantoin':{a:'نساء: 100 مغ مديد المفعول مرتين يومياً 3 إلى 5 أيام مع الطعام',p:'غير مناسب دون وصفة'},
+'Fosfomycin':{a:'3 غ جرعة واحدة',p:'غير مناسب دون وصفة'},
+'Trimethoprim':{a:'200 مغ مرتين يومياً 3 أيام (نساء)',p:'غير مناسب دون وصفة'},
+'Pivmecillinam':{a:'400 مغ ثم 200 مغ كل 8 ساعات، 3 أيام',p:'غير مناسب دون وصفة'},
+'Metronidazole':{a:'التهاب مهبل بكتيري: 400 إلى 500 مغ مرتين يومياً 5 إلى 7 أيام. غير ذلك: 400 مغ ثلاث مرات يومياً',p:'7.5 مغ/كغ ثلاث مرات يومياً بوصفة'},
+'Tinidazole':{a:'2 غ جرعة واحدة مع الطعام',p:'بوصفة'},
+'Fluconazole':{a:'فطار مهبلي: 150 مغ جرعة واحدة',p:'بوصفة'},
+'Oral fluconazole':{a:'قلاع الفم: 50 مغ يومياً 7 إلى 14 يوماً. فطار مهبلي: 150 مغ جرعة واحدة',p:'بوصفة'},
+'Sumatriptan':{a:'50 إلى 100 مغ عند بدء النوبة، تُكرر بعد ساعتين إن عاد الألم، الأقصى 300 مغ/يوم',p:'لا يُستعمل تحت 18 سنة دون وصفة'},
+'Hyoscine butylbromide':{a:'10 إلى 20 مغ ثلاث إلى أربع مرات يومياً (الأقصى 80 مغ/يوم)',p:'6 إلى 11 سنة: 10 مغ ثلاث مرات يومياً'},
+'Tranexamic acid':{a:'1 غ ثلاث مرات يومياً حتى 4 أيام من بدء الطمث',p:'لا يُستعمل تحت 12 سنة'},
+'Ferrous':{a:'60 إلى 200 مغ حديد عنصري يومياً (الجرعة يوماً بعد يوم تحسّن الامتصاص والتحمل)',p:'للأطفال بوصفة: حوالي 3 مغ/كغ/يوم حديد عنصري'},
+'Vitamin B12 / Iron':null,
+'Vitamin B12':{a:'نقص ثابت: 1000 مكغ فموي يومياً (أو حسب الطبيب)',p:'يحدده الطبيب حسب العمر'},
+'Vitamin D':{a:'صيانة 1000 إلى 2000 وحدة/يوم. علاج نقص ثابت: حسب الطبيب (مثلاً 50000 وحدة أسبوعياً 6 إلى 8 أسابيع)',p:'رضّع 400 وحدة/يوم. أطفال 600 وحدة/يوم'},
+'Folic acid':{a:'400 مكغ يومياً (5 مغ عند عوامل خطورة أو نقص ثابت بتوجيه الطبيب)',p:'حسب العمر بتوجيه الطبيب'},
+'Atorvastatin':{a:'متوسط الشدة: 10 إلى 20 مغ يومياً. عالي الشدة (LDL 190 فأكثر أو خطورة عالية): 40 إلى 80 مغ يومياً',p:'للأطفال بوصفة المختص فقط'},
+'Rosuvastatin':{a:'متوسط: 5 إلى 10 مغ. عالي الشدة: 20 إلى 40 مغ يومياً. الآسيويون أو القصور الكلوي: ابدأ بـ 5 مغ',p:'للأطفال بوصفة المختص فقط'},
+'Ezetimibe':{a:'10 مغ مرة يومياً',p:'للأطفال بوصفة المختص فقط'},
+'Fenofibrate':{a:'145 أو 160 مغ مرة يومياً مع الطعام (200 مغ في بعض المنتجات)',p:NP},
+'High-dose':{a:'Icosapent ethyl: 2 غ مرتين يومياً مع الطعام. أو Omega-3 acid ethyl esters: 2 إلى 4 غ يومياً',p:NP},
+'Psyllium':{a:'5 إلى 10 غ يومياً مقسمة مع كوب ماء كبير',p:'6 سنوات فأكثر: نصف جرعة البالغ'},
+'Plant sterols':{a:'2 غ يومياً مع وجبة',p:NP},
+'Betahistine':{a:'ابدأ 16 مغ ثلاث مرات يومياً مع الطعام، الصيانة 24 إلى 48 مغ/يوم',p:'لا يُستعمل تحت 18 سنة'},
+'Cinnarizine':{a:'25 إلى 30 مغ ثلاث مرات يومياً بعد الطعام (حسب تركيز المنتج)',p:'5 إلى 11 سنة: نصف جرعة البالغ. تحت 5 سنوات: لا'},
+'Lactulose':{a:'15 مل مرتين يومياً (حتى 30 مل مرتين في الشديد)',p:'1 إلى 4 سنوات: 2.5 إلى 10 مل مرتين يومياً. 5 إلى 11 سنة: 5 إلى 10 مل مرتين يومياً'},
+'Bisacodyl':{a:'5 إلى 10 مغ ليلاً (تحميلة 10 مغ صباحاً)',p:'10 سنوات فأكثر: 5 مغ. أقل: بتوجيه الطبيب'},
+'Salbutamol':{a:'خفيفة: 1 إلى 2 بخة (100 مكغ للبخة) عند اللزوم. متوسطة إلى شديدة: 4 إلى 10 بخات بالفاصل كل 20 دقيقة خلال ساعة مع تحويل عاجل',p:'خفيفة: 2 إلى 4 بخات بالفاصل. متوسطة إلى شديدة: 4 إلى 10 بخات بالفاصل كل 20 دقيقة مع تحويل عاجل'},
+'Montelukast':{a:'10 مغ مساءً',p:'2 إلى 5 سنوات: 4 مغ. 6 إلى 14 سنة: 5 مغ مساءً'},
+'Guaifenesin':{a:'200 إلى 400 مغ كل 4 ساعات (الأقصى 2400 مغ/يوم)',p:'6 إلى 11 سنة: 100 إلى 200 مغ كل 4 ساعات (الأقصى 1200 مغ/يوم). تحت 6 سنوات: لا'},
+'Acetylcysteine':{a:'600 مغ مرة يومياً (أو 200 مغ ثلاث مرات)',p:'2 إلى 5 سنوات: 200 مغ مرتين يومياً. 6 إلى 14 سنة: 200 مغ مرتين إلى ثلاث'},
+'Dextromethorphan':{a:'10 إلى 20 مغ كل 4 ساعات أو 30 مغ كل 6 إلى 8 ساعات (الأقصى 120 مغ/يوم)',p:'6 إلى 11 سنة: 5 إلى 10 مغ كل 4 ساعات (الأقصى 60 مغ/يوم). تحت 6 سنوات: لا'},
+'Carbocisteine':{a:'750 مغ ثلاث مرات يومياً ثم 750 مغ مرتين',p:'2 إلى 5 سنوات: 62.5 إلى 125 مغ أربع مرات يومياً. 6 إلى 11 سنة: 250 مغ ثلاث مرات'},
+'Glucose tablets':{a:'15 إلى 20 غ جلوكوز سريع ثم أعد القياس بعد 15 دقيقة وكرر إن لزم',p:'0.3 غ/كغ (حتى 15 غ) ثم أعد القياس بعد 15 دقيقة'},
+'Diosmin':{a:'حاد: 3 غ/يوم أول 4 أيام ثم 2 غ/يوم 3 أيام. صيانة: 1 غ/يوم',p:NP},
+'Duloxetine':{a:'30 مغ يومياً أسبوعاً ثم 60 مغ يومياً (بوصفة)',p:NP},
+'Alpha-lipoic':{a:'600 مغ يومياً',p:NP},
+'Saccharomyces':{a:'250 مغ مرتين يومياً (حسب المنتج)',p:'250 مغ مرة إلى مرتين يومياً'},
+'Ginger':{a:'حتى 1 غ يومياً مقسمة',p:'يُنصح بالاستشارة تحت 12 سنة'}
+};
+const U=(a,p)=>({a,p:p===undefined?a:p});
+Object.assign(DZ,{
+'Probiotics':U('حسب المنتج: جرعة إلى جرعتين يومياً (حوالي 10 مليار CFU) طوال فترة الإسهال'),
+'Macrogol':{a:'الإمساك: كيس مذاب في 125 مل ماء مرة إلى 3 مرات يومياً (حسب المنتج)',p:'من سنتين: منتج الأطفال حسب النشرة وبإشراف'},
+'Glycerin':{a:'تحميلة 2 إلى 4 غ عند اللزوم وتُترك 15 إلى 30 دقيقة',p:'رضّع: 1 غ. أطفال: 2 غ عند اللزوم'},
+'Budesonide / Beclomethasone':{a:'بخاخ أنفي: 1 إلى 2 بخة بكل فتحة مرة إلى مرتين يومياً (حسب المنتج)',p:'من 6 سنوات حسب المنتج'},
+'Benzydamine':{a:'غرغرة 15 مل كل 1.5 إلى 3 ساعات، لا تزيد عن 7 أيام',p:'من 12 سنة غرغرة. 6 إلى 11 سنة: بخاخ حسب النشرة'},
+'أقراص مص':U('قرص كل 2 إلى 3 ساعات عند اللزوم (الأقصى حسب المنتج)','من 6 سنوات حسب المنتج'),
+'Clotrimazole cream':U('2 إلى 3 مرات يومياً 2 إلى 4 أسابيع، واستمر أسبوعين بعد الشفاء','من 12 سنة'),
+'Clotrimazole':{a:'مهبلي: 500 مغ جرعة واحدة ليلاً (أو 200 مغ 3 ليالٍ) حسب المنتج',p:'بوصفة'},
+'Miconazole cream':U('مرتين يومياً 2 إلى 4 أسابيع، واستمر أسبوعاً بعد الشفاء','من 12 سنة'),
+'Miconazole oral gel':{a:'2.5 مل أربع مرات يومياً بعد الأكل مع إبقائه بالفم، واستمر 48 ساعة بعد الشفاء',p:'من 4 أشهر: 1.25 مل أربع مرات يومياً'},
+'Miconazole':{a:'مهبلي: حسب المنتج (كريم 2%: 5 غ ليلاً 7 أيام)',p:'بوصفة'},
+'Clindamycin vaginal cream':{a:'كريم 2%: 5 غ مهبلياً ليلاً 3 إلى 7 أيام',p:'بوصفة'},
+'Hydrocortisone + Lidocaine':{a:'2 إلى 3 مرات يومياً وبعد التغوط حتى 7 أيام',p:NP},
+'Alginate':{a:'10 إلى 20 مل أو قرصان بعد الوجبات وعند النوم',p:'12 سنة فأكثر كالبالغ. 6 إلى 11 سنة: 5 إلى 10 مل بوصفة'},
+'Peppermint oil':{a:'كبسولة معوية 0.2 مل ثلاث مرات يومياً قبل الوجبات بنصف ساعة',p:'لا يُنصح تحت 8 سنوات'},
+'Chlorhexidine mouthwash':{a:'10 مل من 0.2% غرغرة دقيقة مرتين يومياً، لا تزيد عن 14 يوماً',p:'من 12 سنة'},
+'Choline salicylate gel':{a:'طبقة رقيقة على القرحة 3 إلى 4 مرات يومياً بعد الأكل',p:'لا يُستعمل تحت 16 سنة'},
+'Acetic acid ear drops':{a:'3 إلى 5 قطرات ثلاث مرات يومياً 7 أيام',p:'من 12 سنة. أقل: بوصفة'},
+'Ciprofloxacin ear drops':{a:'3 قطرات مرتين يومياً 7 أيام',p:'من سنة: 3 قطرات مرتين يومياً بوصفة'},
+'Olive oil':U('2 إلى 3 قطرات بالأذن مرة إلى مرتين يومياً 3 إلى 5 أيام لتليين الصملاخ؛ لا مع ثقب بالطبلة'),
+'Terbinafine cream':{a:'مرة إلى مرتين يومياً: قدم رياضي أسبوع، سعفة الجسم أو الأربية 1 إلى 2 أسبوع',p:'من 12 سنة'},
+'Ketoconazole':{a:'شامبو 2%: مرتين أسبوعياً 2 إلى 4 أسابيع ويُترك 3 إلى 5 دقائق',p:'من 12 سنة'},
+'Hydrocortisone 1%':{a:'طبقة رقيقة 1 إلى 2 مرة يومياً حتى 7 أيام، لا على الوجه أكثر من 5 أيام ولا على جروح مفتوحة',p:'من 10 سنوات دون وصفة. أقل: بوصفة'},
+'Nystatin oral suspension':U('1 مل أربع مرات يومياً (حتى 5 مل في بعض المنتجات حسب النشرة) مع إبقائها بالفم، 7 أيام وتستمر 48 ساعة بعد الشفاء'),
+'Artificial tears':U('قطرة إلى قطرتين حسب الحاجة (4 إلى 6 مرات يومياً). للاستعمال الكثير اختر دون مواد حافظة'),
+'Lubricating eye ointment':U('شريط صغير بكيس الملتحمة عند النوم'),
+'Olopatadine':{a:'0.1%: قطرة مرتين يومياً. 0.2%: مرة يومياً',p:'من 3 سنوات حسب التركيز'},
+'Chloramphenicol eye drops':{a:'قطرة كل ساعتين أول 48 ساعة ثم 4 مرات يومياً، 5 أيام',p:'من سنتين دون وصفة'},
+'Fusidic acid eye gel':U('قطرة مرتين يومياً 7 أيام'),
+'كمادات':U('دافئة أو باردة 15 إلى 20 دقيقة 3 إلى 4 مرات يومياً حسب الحالة'),
+'Capsaicin cream':{a:'3 إلى 4 مرات يومياً على جلد سليم 2 إلى 4 أسابيع، مع غسل اليدين بعدها',p:'لا يُستعمل تحت 12 سنة'},
+'ORS / سوائل':{a:'رشفات متكررة، حوالي 200 إلى 500 مل كل ساعة مع المراقبة',p:'رشفات صغيرة متكررة حسب العمر'},
+'Saline nasal spray':U('1 إلى 2 بخة بكل فتحة حتى 6 مرات يومياً'),
+'Saline irrigation':{a:'حوالي 120 مل بماء مغلي مبرد مع ملح معقم لكل فتحة مرة إلى مرتين يومياً',p:'من 4 سنوات بإشراف'},
+'عسل وشراب':{a:'ملعقة صغيرة (5 مل) عند اللزوم حتى 4 مرات يومياً',p:'من سنة فقط: نصف إلى ملعقة صغيرة عند اللزوم. ممنوع تحت سنة'},
+'مضاد هيستامين ليلي':{a:'Chlorphenamine 4 مغ كل 4 إلى 6 ساعات (الأقصى 24 مغ/يوم) أو Diphenhydramine 25 إلى 50 مغ ليلاً',p:'6 إلى 11 سنة: Chlorphenamine 2 مغ كل 4 إلى 6 ساعات (الأقصى 12 مغ/يوم). تحت 6 سنوات: لا'},
+'Gel / foaming cleanser':U('مرتين يومياً صباحاً ومساءً ثم يُشطف'),
+'Cream / milk cleanser':U('مرة إلى مرتين يومياً'),
+'Micellar water':U('مرة مساءً لإزالة المكياج ثم يُشطف'),
+'Gel-cream moisturizer':U('مرتين يومياً'),
+'Rich moisturizer':U('مرتين يومياً وبعد الاستحمام خلال 3 دقائق'),
+'Urea 5-10%':{a:'مرة إلى مرتين يومياً؛ 10% للجفاف الشديد وقد يلسع على جلد متشقق',p:'5% فقط من سنتين'},
+'Panthenol':U('1 إلى 3 مرات يومياً'),
+'Salicylic acid':{a:'0.5 إلى 2%: مرة يومياً ثم مرتين حسب التحمل',p:'من 12 سنة'},
+'Lactic':{a:'5 إلى 10%: مرتين إلى 3 أسبوعياً مساءً ثم يومياً حسب التحمل مع واقٍ شمس صباحاً',p:'من 12 سنة'},
+'Glycolic':{a:'5 إلى 10%: مرتين إلى 3 أسبوعياً مساءً ثم يومياً حسب التحمل مع واقٍ شمس صباحاً',p:'من 12 سنة'},
+'Niacinamide':{a:'4 إلى 5% مرة إلى مرتين يومياً',p:'من 12 سنة'},
+'Sunscreen':U('كمية كافية (نحو ملعقة صغيرة للوجه) قبل الخروج بـ 15 دقيقة، وتجديد كل ساعتين وبعد السباحة أو التعرق','تحت 6 أشهر: تجنب الشمس بدل الواقي. بعدها واقٍ معدني'),
+'Mineral sunscreen':U('كمية كافية قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين وبعد السباحة','تحت 6 أشهر: تجنب الشمس بدل الواقي. بعدها واقٍ معدني'),
+'Chemical / hybrid sunscreen':{a:'كمية كافية قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين وبعد السباحة',p:'يُفضّل المعدني للأطفال'},
+'Gel / fluid sunscreen':{a:'كمية كافية قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين وبعد السباحة',p:'يُفضّل المعدني للأطفال'},
+'Cream sunscreen':U('كمية كافية قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين','تحت 6 أشهر: تجنب الشمس بدل الواقي'),
+'Water-resistant sunscreen':U('قبل الخروج بـ 15 دقيقة وتجديد كل ساعتين وبعد السباحة أو التعرق','تحت 6 أشهر: تجنب الشمس بدل الواقي'),
+'Sunscreen stick':U('إعادة تطبيق كل ساعتين، ولا يغني عن الواقي الأساسي','تحت 6 أشهر: تجنب الشمس'),
+'Benzoyl peroxide':{a:'2.5 إلى 5% مرة يومياً مساءً، ابدأ كل يومين ثم يومياً',p:'من 12 سنة'},
+'Adapalene':{a:'0.1% مرة مساءً على جلد جاف، ابدأ كل يومين. تجنب الحمل',p:'من 12 سنة'},
+'Retinol':{a:'مساءً مرتين أسبوعياً ثم تدريجياً يومياً حسب التحمل مع واقٍ صباحاً. تجنب الحمل',p:'من 12 سنة'},
+'Azelaic acid':{a:'15 إلى 20% مرتين يومياً',p:'من 12 سنة'},
+'Clindamycin 1% topical':{a:'مرة إلى مرتين يومياً، 8 إلى 12 أسبوعاً مع تقييم',p:'من 12 سنة'},
+'Gentle':U('مرتين يومياً'),
+'Emollient':U('مرتين يومياً وبعد الاستحمام خلال 3 دقائق'),
+'Hyaluronic':U('مرتين يومياً على بشرة رطبة'),
+'Vitamin C':{a:'10 إلى 20% مرة صباحاً قبل واقي الشمس',p:'من 12 سنة'},
+'Hydroquinone 2%':{a:'مرة إلى مرتين يومياً 8 إلى 12 أسبوعاً ثم استراحة. تجنب الحمل',p:'لا يُستعمل تحت 12 سنة'},
+'Hydrogel':U('تغيير كل 1 إلى 3 أيام حسب الإفرازات'),
+'Medical-grade honey':U('تغيير كل 1 إلى 3 أيام حسب الإفرازات'),
+'Silver sulfadiazine 1%':{a:'طبقة 3 إلى 5 ملم مرة إلى مرتين يومياً للحروق، وانتبه لحساسية السلفا',p:'لا يُستعمل تحت شهرين'},
+'Saline or clean water':U('غسل بتيار لطيف 5 دقائق على الأقل قبل التغطية'),
+'Povidone iodine':{a:'مرة إلى مرتين يومياً لفترة قصيرة. حذر مع أمراض الغدة الدرقية والحمل',p:'حذر تحت سنتين'},
+'Mupirocin':U('مرتين إلى 3 مرات يومياً 5 إلى 10 أيام'),
+'Hydrocolloid':U('تغيير كل 3 إلى 5 أيام أو عند التسريب'),
+'Silicone gel':U('مرتين يومياً أو رقع 12 ساعة يومياً لمدة 2 إلى 3 أشهر على جلد مندمل')
+});
+Object.assign(DZ,{
+'Colchicine':{a:'النقرس الحاد (جرعة منخفضة): بأقراص 0.5 مغ: قرصان (1 مغ) ثم قرص واحد (0.5 مغ) بعد ساعة، ثم قرص مرة إلى مرتين يومياً حتى زوال النوبة. لا يُكرر الكورس قبل 3 أيام',p:NP},
+'Diclofenac gel':{a:'جل 1%: 2 إلى 4 غ على المنطقة المؤلمة 3 إلى 4 مرات يومياً حسب حجمها (الأقصى المعتاد 32 غ/يوم لكل المناطق). لا يُتجاوز أسبوعين دون مراجعة',p:NP},
+'Calcium':{a:'الاحتياج الكلي 1000 إلى 1200 مغ/يوم من الغذاء والمكمل معاً. المكمل عادة 500 إلى 600 مغ كالسيوم عنصري مرة إلى مرتين يومياً (الكربونات مع الطعام، السترات في أي وقت). لا تتجاوز 2000 إلى 2500 مغ/يوم من كل المصادر',p:'حسب العمر والغذاء بإشراف الطبيب'}
+});
+function doseOf(n){let b=null,l=-1;for(const k in DZ)if(n.startsWith(k)&&k.length>l){b=k;l=k.length}return b?DZ[b]:null}
+function doseLine(o){const d=doseOf(o.n);if(!d)return '';const ag=parseFloat($('#age').value),wt=parseFloat($('#wt').value);let t;
+if(isNaN(ag))t='أدخل العمر لعرض الجرعة المناسبة. للبالغ: '+d.a;
+else if(ag<12){t=d.p;if(d.k&&wt>0){const f=x=>Math.min(x*wt,d.k[2]||1e9),r=x=>x.toFixed(x<10?1:0),lo=f(d.k[0]),hi=f(d.k[1]);t+=' ← حوالي '+(lo===hi?r(lo):r(lo)+' إلى '+r(hi))+(o.n.startsWith('ORS')?' مل':' مغ')+(o.n.startsWith('ORS')?' خلال 4 ساعات':' للجرعة')+' (الوزن '+wt+' كغ)'}}
+else t=d.a+(ag<18?' | 12 إلى 17 سنة: تحقق من النشرة وخفّف حسب الوزن':'');
+return t}
+function planBox(name,opts,title,lvl,sups){
+const c=el('div','card');c.append(el('h3',null,'قرارك كصيدلاني: العلاج الموصى به'));
+c.append(el('div','note','الجرعات مرجعية عامة (BNF وإرشادات WHO وEMA ونشرات الأدوية) وتتغير بالشدة والوظائف الكلوية والكبدية وتركيز المنتج المحلي: تحقق منها قبل الصرف.'));
+if(lvl===1)c.append(el('div','note','حالة تستدعي تحويلاً عاجلاً: تخفيف مؤقت للأعراض فقط، ولا تؤخر التحويل.'));
+if(lvl===2)c.append(el('div','note','حالة مشكوك فيها: يمكنك البدء بعلاج مؤقت حسب تقديرك مع التحويل أو المتابعة القريبة.'));
+if(opts.some(o=>o.ab))c.append(el('div','note','المضادات الحيوية: قرارك ومسؤوليتك ضمن القوانين المحلية. التزم بالجرعة والمدة، وأوصِ بإكمال الكورس والمراجعة إن لم يتحسن خلال 48 إلى 72 ساعة.'));
+const boxes=[],add=(l,sp)=>l.forEach(o=>{const d=el('div','ck'),k=el('input'),lb=el('label'),id='o'+Math.random().toString(36).slice(2);k.type='checkbox';k.id=id;lb.htmlFor=id;lb.append(el('span',null,o.n),el('div','cn',o.c));const dl=doseLine(o);if(dl)lb.append(el('div','dz','💊 '+dl));
+d.append(k,lb);c.append(d);boxes.push([k,o,sp])});
+add(opts,0);
+if(sups&&sups.length){c.append(el('h3',null,'مكملات وفيتامينات ومقويات مناعة (مساعدة)'),el('div','note','الدليل العلمي متفاوت؛ لا تغني عن العلاج ولا تؤخر التحويل.'));add(sups,1)}
+const other=el('input');other.type='text';other.placeholder='علاج آخر أو تعديل: الاسم، الجرعة، المدة';
+const nt=el('textarea');nt.rows=2;nt.placeholder='نصائح ومتابعة للمريض';
+const out=el('textarea');out.rows=7;out.readOnly=true;out.hidden=true;
+const b=el('button','btn','إنشاء الملخص');
+b.onclick=()=>{const L=['الحالة: '+name,'التاريخ: '+new Date().toLocaleDateString('ar'),'النتيجة: '+title];
+const g=s=>boxes.filter(x=>x[0].checked&&x[2]===s).map(x=>x[1].n);
+if(g(0).length)L.push('العلاج المختار: '+g(0).join('، '));
+if(g(1).length)L.push('المكملات المختارة: '+g(1).join('، '));
+if(other.value.trim())L.push('علاج آخر: '+other.value.trim());
+if(nt.value.trim())L.push('نصائح ومتابعة: '+nt.value.trim());
+out.value=L.join('\n');out.hidden=false;out.select();try{navigator.clipboard.writeText(out.value)}catch(e){}};
+c.append(el('label','f','علاج آخر (اختياري)'),other,el('label','f','نصائح ومتابعة'),nt,b,out);return c}
+function checks(box,list){box.replaceChildren();list.forEach((t,i)=>{const [tx,tg,sp]=t.split('|'),d=el('div','ck'),c=el('input');c.type='checkbox';c.id=box.id+i;c.onchange=sync;d.dataset.t=tg||'';if(sp){if(sp.includes('f'))d.dataset.f=1;const a=sp.match(/a(\d+)/);if(a)d.dataset.a=a[1]}const l=el('label',null,tx);l.htmlFor=c.id;d.append(c,l);box.append(d)})}
+function sync(){const age=parseInt($('#age').value),sx=$('#sex').value,pw=sx!=='f'||(!isNaN(age)&&age<12);$('#pregw').hidden=pw;if(pw)$('#preg').checked=false;$('#tri').hidden=!$('#preg').checked;const its=[...document.querySelectorAll('#core .ck,#flags .ck')],on=new Set();
+its.forEach(d=>{if(d.firstChild.checked)d.dataset.t.split(',').forEach(t=>t&&on.add(t))});
+its.forEach(d=>{const c=d.firstChild,t=d.dataset.t.split(',').filter(Boolean);
+const bad=(d.dataset.f&&sx!=='f')||(d.dataset.a&&!isNaN(age)&&age<+d.dataset.a)||t.some(x=>(CF[x]||[]).some(y=>on.has(y)));
+if(bad)c.checked=false;c.disabled=!!bad;d.classList.toggle('dis',!!bad)})}
+function load(){m=MODS[+sel.value];CF={};(m.ex||[]).forEach(g=>g.slice(1).forEach(b=>{(CF[g[0]]=CF[g[0]]||[]).push(b);(CF[b]=CF[b]||[]).push(g[0])}));checks($('#core'),m.core);checks($('#flags'),m.flags);$('#out').replaceChildren();sync()}
+sel.onchange=load;fillSel();load();
+function buildKq(){const c=$('#kq');c.replaceChildren();MODS.forEach((x,i)=>{if(x.grp!=='skin')return;const b=el('button','btn s',x.name);b.onclick=()=>{document.querySelector('nav button[data-t=assess]').click();sel.value=i;load()};c.append(b)})}
+buildKq();
+/* ===== صندوق وصف الشكوى: يقترح الأقسام المناسبة بالكلمات المفتاحية (بدون إنترنت) ===== */
+const CNRM=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+const CTBL=[
+[/بطن|مغص|معص/,['القولون','قرحة','الزائدة','المرارة','البنكرياس','المعدة والأمعاء','الإمساك','الإسهال','الدورة الشهرية','المسالك البولية','الغثيان']],
+[/معده|حموضه|عسر هضم|ارتجاع|تجشو|نفخه|تخمه/,['قرحة','المعدة والأمعاء','المرارة','البنكرياس','الغثيان','القولون']],
+[/اسفل البطن|اسفل بطن|حوض|دوره|طمث|حيض|عاده شهريه|مبيض|تكيس/,['الدورة الشهرية','تكيس','المهبل','المسالك البولية','الزائدة']],
+[/زايده|زائده|يمين البطن|اسفل اليمين|اسفل يمين/,['الزائدة','المرارة','المسالك البولية']],
+[/مراره|حصي مرار|اعلي البطن|اعلي يمين|تحت الاضلاع|دهنيات/,['المرارة','البنكرياس','قرحة']],
+[/بنكرياس|الم يمتد للظهر|بطن.*ظهر|ظهر.*بطن/,['البنكرياس','المرارة','قرحة']],
+[/قولون|انتفاخ|غازات|غاز|هضم/,['القولون','الإمساك','الإسهال','قرحة']],
+[/اسهال|رخو|بطنه ماشي|بطن ماش/,['الإسهال','المعدة والأمعاء']],
+[/امساك|قبض|براز قاسي|مسك/,['الإمساك','الباسور','القولون']],
+[/باسور|بواسير|شرج|مقعده|نزيف براز/,['الباسور','الإمساك']],
+[/غثيان|استفراغ|تقي|ترجيع|دوخه سفر|مرض الحركه/,['الغثيان','المعدة والأمعاء','الدوخة','الدوار']],
+[/بول|تبول|مثانه|كلي|كلى|خاصره|مسالك/,['المسالك البولية','المهبل']],
+[/مهبل|افرازات|حكه نسائيه|التهاب نسائي/,['المهبل','المسالك البولية']],
+[/صداع|راس|شقيقه|نصف الراس/,['الشقيقة','السحايا','الجيوب','الدوخة','الدوار']],
+[/حراره|سخونه|حمي|قشعريره|رجفه/,['الرشح','السحايا','الحلق','السفلي','المسالك البولية','المعدة والأمعاء']],
+[/رقبه|تيبس/,['السحايا','العضلات العامة','المفاصل والخشونة','الأوتار']],
+[/زكام|رشح|سيلان|عطاس|انفلونزا|برد|انف|احتقان/,['الرشح','الجيوب','الحلق','السعال']],
+[/جيوب|وجه|وراء العين|سينوس/,['الجيوب','الشقيقة','الرشح']],
+[/سعال|كحه|بلغم|صدر|ضيق نفس|صفير|ربو|تنفس/,['السعال','السفلي','الربو','الرشح']],
+[/حلق|بلعوم|لوز|بلع|بحه/,['الحلق','الرشح']],
+[/اذن|اذان|سمع|طنين|شمع|طرش/,['الأذن الخارجية','الأذن الوسطى','انسداد الأذن','الدوار']],
+[/عين|عيون|دمع|رمد|جفن/,['العين']],
+[/اسنان|ضرس|لثه|قلاع|(^| )سن( |$)|(^| )الفم( |$)/,['اللثة','الفطريات الداخلية','الحلق']],
+[/جلد|طفح|بقعه|حكه|اكزيما|سعفه|قشور|تقشر/,['الفطريات الجلدية','جفاف وحساسية','الجروح','حب الشباب','التصبغات']],
+[/حب الشباب|حبوب|بثور|اكنه|مسام|دهنيه/,['حب الشباب','روتين']],
+[/بشره|كلف|تصبغ|تجاعيد|خطوط|شيخوخه|واقي شمس|ترطيب/,['التصبغات','التجاعيد','واقيات','روتين','جفاف وحساسية']],
+[/حرق|حروق|مسلوق|ماء ساخن|زيت ساخن/,['الحروق','الجروح']],
+[/جرح|خدش|سحجه|نزيف|عضه|قطع/,['الجروح']],
+[/دوخه|دوار|دايخ|دوران|توازن|الغرفه تدور/,['الدوخة','الدوار','فقر الدم','التعب العام']],
+[/تعب|ارهاق|خمول|ضعف عام|اعياء|نعاس|شحوب|اصفرار|فقر دم|انيميا/,['التعب العام','فقر الدم','الوهن','الدهون']],
+[/كوليسترول|دهون|شحوم/,['الدهون']],
+[/تنميل|خدر|وخز|اعصاب|كهرباء/,['الأعصاب الطرفية','العضلات العامة','التقلصات']],
+[/ضعف عضل|جفن مدلي|ازدواج|صعوبه مضغ|وهن/,['الوهن','الأعصاب الطرفية']],
+[/قدم|كاحل|رجل|ابهام|كعب|ساق|سمانه|فخذ|ركبه|ركب/,['الأوتار','النقرس','المفاصل والخشونة','التقلصات','العضلات العامة','الأعصاب الطرفية','الجروح','الفطريات الجلدية']],
+[/كاحل|التواء|التوا|ربط|رباط|وتر|تمزق|رياضه|اصابه/,['الأوتار','العضلات العامة','المفاصل والخشونة']],
+[/نقرس|ابهام القدم|اصبع كبير|يوريك|احمرار مفصل/,['النقرس','الأوتار','المفاصل والخشونة','الروماتويد']],
+[/مفصل|مفاصل|خشونه|ورك|رسغ|معصم|كوع|كتف|اصابع|طقطقه|(^| )(يد|ايد|ايدي|اليد)( |$)/,['المفاصل والخشونة','الروماتويد','النقرس','الأوتار','هشاشة','العضلات العامة']],
+[/تيبس صباح|تورم مفاصل|روماتويد|روماتيزم|رثيه/,['الروماتويد','المفاصل والخشونة','النقرس']],
+[/عظام|هشاشه|كسر|كالسيوم|فيتامين د|سن اليأس|انحناء/,['هشاشة','المفاصل والخشونة']],
+[/تقلص|شد|خرمه|كرامب|تشنج/,['التقلصات','العضلات العامة','الأوتار']],
+[/عضل|الم جسم|اوجاع جسم|وجع جسم|مجهود/,['العضلات العامة','التقلصات','الأوتار','الرشح']],
+[/ظهر|عمود|فقرات|ديسك|عرق النسا/,['العضلات العامة','المفاصل والخشونة','هشاشة','الأعصاب الطرفية','المسالك البولية','البنكرياس']],
+[/سحايا|تيبس رقبه|طفح لا يبيض|رهاب الضوء|حساسيه الضوء|حساسيه من الضوء/,['السحايا'],3]
+];
+const CSTOP=new Set(['التهاب','التهابات','اشتباه','الحاده','العامه','غير','حسب','نوع','المناسب','والاعراض']);
+function suggestMods(text,names){const t=CNRM(text);if(t.length<2)return[];const sc=names.map(()=>0);
+CTBL.forEach(([re,frs,w])=>{if(re.test(t))frs.forEach(f=>{names.forEach((n,i)=>{if(n.includes(f))sc[i]+=w||1})})});
+names.forEach((n,i)=>{CNRM(n).split(/[^\u0621-\u064Aa-z]+/).forEach(w=>{const x=w.replace(/^ال/,'');if(x.length>=4&&!CSTOP.has(w)&&t.includes(x))sc[i]+=2})});
+return sc.map((s,i)=>[i,s]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10)}
+function wireComplaint(){const inp=$('#cmpt'),res=$('#cmpr');if(!inp)return;
+const run=()=>{res.replaceChildren();const t=inp.value.trim();if(t.length<2)return;
+const vis=new Set([...sel.options].map(o=>+o.value)),idx=MODS.map((x,i)=>i).filter(i=>vis.has(i)),
+r=suggestMods(t,idx.map(i=>MODS[i].name)).map(([k,s])=>[idx[k],s]);
+if(!r.length){res.append(el('div','note','ما لقيت قسماً مطابقاً: جرّب كلمات أخرى مثل بطن، معدة، قدم، كاحل، صداع، سعال، جلد، دورة، مفاصل، أو اختر الحالة يدوياً.'));return}
+res.append(el('div','note','أقسام مقترحة حسب الوصف (اضغط لفتح القسم). هذا اقتراح بالكلمات المفتاحية وليس تشخيصاً:'));
+const w=el('div');w.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+r.forEach(([i])=>{const b=el('button','btn s',MODS[i].name);b.onclick=()=>{sel.value=i;load();$('#core').scrollIntoView({behavior:'smooth',block:'start'})};w.append(b)});
+res.append(w);
+if(/جلد|طفح|بقعه|حكه|اكزيما|سعفه|قشور|تقشر|حبوب|بثور/.test(CNRM(t))){const b=el('button','btn s','📷 مقارنة حالة جلدية بالصور');b.onclick=()=>document.querySelector('nav button[data-t=skin]').click();res.append(b)}};
+inp.oninput=run;$('#sex').addEventListener('change',run);$('#age').addEventListener('change',run)}
+wireComplaint();
+function refresh(){const old=m;fillSel();if(MODS[+sel.value]!==old)load();else sync()}
+$('#sex').onchange=refresh;$('#preg').onchange=sync;$('#age').onchange=refresh;$('#age').oninput=sync;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+['assess','skin','beauty','lib'].forEach(s=>$('#'+s).hidden=s!==b.dataset.t)});
+
+$('#go').onclick=()=>{
+const age=parseInt($('#age').value),sex=$('#sex').value,pr=sex==='f'&&$('#preg').checked,tri=$('#tri').value,crit=[],urg=[],amb=[];
+if(isNaN(age)){msg('أدخل العمر');return}
+if(m.minAge&&age<m.minAge)crit.push('العمر أقل من '+m.minAge+' سنة');
+if(m.maxAge&&age>m.maxAge)amb.push('العمر أكثر من '+m.maxAge+' سنة: راجع وظائف الكلى والأدوية المرافقة');
+if(m.fOnly&&sex==='m')crit.push('مريض ذكر');
+if(pr)amb.push((tri==='L'?'إرضاع':'حمل (الثلث '+({1:'الأول',2:'الثاني',3:'الثالث'}[tri])+')')+': استُبعدت الأدوية غير المناسبة لهذه المرحلة؛ أبلغ الطبيب المتابع'+(m.pn?'، '+m.pn:''));
+document.querySelectorAll('#flags .ck').forEach(d=>{if(!d.firstChild.checked)return;const t=d.dataset.t.split(','),tx=d.lastChild.textContent;(t.includes('u')?urg:t.includes('w')?amb:crit).push(tx)});
+const n=document.querySelectorAll('#core input:checked').length,o=$('#out');o.replaceChildren();
+const tg=new Set();document.querySelectorAll('#core .ck').forEach(d=>{if(d.firstChild.checked)d.dataset.t.split(',').forEach(t=>t&&tg.add(t))});(m.crit||[]).forEach(t=>{if(tg.has(t))crit.push(m.dx[t])});
+let cls,title,acts,lvl=0;
+if(urg.length){cls='rd';title='تحويل عاجل إلى الطبيب';acts=urg.concat(crit);lvl=1}
+else if(crit.length||amb.length>=3){cls='rd';title='يُنصح بمراجعة الطبيب (حالة مشكوك فيها)';acts=crit.length?crit:amb;lvl=2}
+else if(n>=m.need&&m.refer){cls='rd';title=m.ok;acts=m.care;lvl=m.refer}
+else if(n>=m.need){cls='ok';title=m.ok;acts=m.care}
+else{cls='wa';title='الأعراض لا تكفي لترجيح: '+m.name;acts=['أعد السؤال أو ابحث عن سبب آخر','نصائح عامة وتخفيف الأعراض حسب تقديرك','مراجعة طبية إذا استمرت الأعراض أو تفاقمت']}
+const r=el('div','res '+cls),ul=el('ul');
+r.append(el('b',null,title));acts.forEach(a=>ul.append(el('li',null,a)));r.append(ul);o.append(r);
+if(m.dx){const cnt={};document.querySelectorAll('#core .ck').forEach(d=>{if(d.firstChild.checked)d.dataset.t.split(',').forEach(t=>{if(m.dx[t])cnt[t]=(cnt[t]||0)+1})});const ks=m.sev?m.sev.filter(k=>cnt[k]):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+if(ks.length){const c=el('div','card');c.append(el('h3',null,'التشخيص الأرجح من الأعراض'));ks.forEach((k,i)=>c.append(el('div',i?'cn':null,(i?'':'الأرجح: ')+m.dx[k]+' ('+cnt[k]+' علامات)')));
+if(m.svg){const w=el('div','eye');w.innerHTML=eyeSVG(ks[0]);c.append(w,el('div','note','رسم توضيحي تقريبي للشكل المتوقع، وليس صورة طبية: '+EYEN[ks[0]]))}
+if(m.dxnote)c.append(el('div','note',m.dxnote));o.append(c)}}
+if(amb.length){const c=el('div','card'),u=el('ul');c.append(el('h3',null,'علامات تستدعي الحذر (لا تمنع تدخلك)'));amb.forEach(x=>u.append(el('li',null,x)));c.append(u,el('div','note','تابع المريض خلال 48 إلى 72 ساعة، وحوّله إن لم يتحسن أو ظهرت علامات حمراء.'));o.append(c)}
+if(cls==='rd')[['الأسباب المحتملة (لإخبار المريض)',m.why],['الفحوصات المقترحة لاتخاذ القرار الطبي',m.tests]].forEach(([h,l])=>{const c=el('div','card'),u=el('ul');c.append(el('h3',null,h));l.forEach(x=>u.append(el('li',null,x)));c.append(u);o.append(c)});
+const on=new Set(),pt=pr&&tri!=='L'?+tri:0,lc=pr&&tri==='L';
+document.querySelectorAll('#core .ck,#flags .ck').forEach(d=>{if(d.firstChild.checked)d.dataset.t.split(',').forEach(t=>t&&on.add(t))});
+const keep=x=>{const k=Object.keys(R).find(k=>x.n.startsWith(k)),r=k?R[k]:{};return !(r.a&&age<r.a)&&!(r.np&&pt&&r.np.includes(pt))&&!(r.nl&&lc)&&!(r.h&&r.h.some(t=>on.has(t)))};
+const ops=(lvl===1||cls==='wa'?m.opts.filter(x=>!x.ab):m.opts).filter(keep);
+const sps=lvl===1?[]:(SUP[m.name]||[]).filter(keep);if(ops.length||sps.length)o.append(planBox(m.name,ops,title,lvl,sps));
+o.append(el('div','note','العتبات والتوصيات مبنية على بروتوكولات عامة، وتُراجع وفق المرجع المحلي قبل الاعتماد.'))};
+
+function msg(t){const d=el('div','toast',t);document.body.append(d);setTimeout(()=>d.remove(),8000)}
+function snap(cb){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('الكاميرا غير متاحة داخل هذا العرض. التقط الصورة بتطبيق الكاميرا ثم اخترها من المعرض.');return}
+const w=el('div'),v=el('video'),b=el('button','btn','التقاط'),x=el('button','btn s','إلغاء');
+w.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;padding:12px;gap:8px';
+v.autoplay=true;v.playsInline=true;v.muted=true;v.style.cssText='flex:1;min-height:0;width:100%;object-fit:contain';
+w.append(v,b,x);document.body.append(w);let s;
+const end=()=>{if(s)s.getTracks().forEach(t=>t.stop());w.remove()};
+x.onclick=end;
+navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(ms=>{s=ms;v.srcObject=ms},e=>{end();msg('تعذّر فتح الكاميرا ('+(e&&e.name||'')+'). افتح الصفحة من متصفح الجوال وامنح إذن الكاميرا، أو التقط الصورة بتطبيق الكاميرا ثم اخترها من المعرض.')});
+b.onclick=()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;if(!c.width)return;c.getContext('2d').drawImage(v,0,0);c.toBlob(bl=>{end();if(bl)cb(bl)},'image/jpeg',.9)}}
+
+function shrink(f,max=1024){return new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);
+i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
+c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};
+i.onerror=no;i.src=u})}
+
+const RULES=[
+['سرطان وأورام جلدية',/melanoma|ميلانيني|basal cell|carcinoma|keratoacanthoma|كيراتوأكانثوما|squamous|سرطان/i],
+['صدفية',/صدفية|الصدفية|psoria|Hallopeau|هالوبو/i],
+['اضطرابات جلدية أخرى',/Dermatitis herpetiformis|adverse drug|دوائي|Drug induced|Calcinosis|Aquagenic|Amyloidosis|النشواني|Sweet|neutrophilic|Achenbach|أخنباخ|Antisynthetase|Nailfold|Acitretin|الأسيتريتين|acrocyanosis|lupus|الذئبة|Trachyonychia|Keloid|Elastosis|mastocytosis|cartilaginous|Lipodystrophy|Granulomatous cheilitis|Lipoid|Weathering|Alopecia|الثعلبة|Habit-tic|collagenous vasculopathy|pemphigoid|Elephantiasis|Acne|Papules|Pustules|Nodules\)|Cysts|حب الشباب|الدُّخَن|Neonatal milia|جفاف الجلد|Acrylic|Nail cosmetics|epidermal naevus/i],
+['بكتيرية',/بكتيري|streptococcal|العقدي|Cat scratch|السل الجلدي|tuberculosis/i],
+['فطرية',/فطر|Candida|المبيضات|Tinea|سعفة|السعفة|Yeast|خميرة|الخميرة|Athlete|Jock|الرياضي|حكة اللعب|Onychomycosis|Aspergillus|Versicolor|المبرقشة|Ringworm|Kerion|الشهدة|Black Dot|النقاط السوداء|Angular cheilitis|الشفة الزاوي/i],
+['فيروسية',/Herpes|هربس|الهربس|القوباء المنطقية|Shingles|Zoster|Wart|الثآليل|Molluscum|الميليساء|المليساء|Cowpox|جدري|Hand, Foot|اليد والقدم والفم|HFMD|Roseola|الطفح الوردي|الحصبة|Measles/i],
+['طفيلية / حشرية',/larva migrans|الدودة|Scabies|الجرب|قمل|Lice/i],
+['أكزيما / التهابية',/eczema|الأكزيما|اكزيما|إكزيما|dermatitis|التهاب الجلد|Lichen|الحزاز|Rosacea|الوردية|Seborrh|الدهني|Pityriasis rosea|النخالية الوردية|Urticaria|الشرى|الأرتيكاريا|Pompholyx|folliculitis|الجريبات|Eosinophilic|طفح الحرارة|Cradle/i]
+];
+function autoCat(name,cur){name=String(name||'');for(const [c,rx] of RULES)if(rx.test(name))return c;return cur||'اضطرابات جلدية أخرى'}
+
+let refs=[],cref=[],lref=[],db=null,assets=null,sample=null;
+const IDBN='pharmacyLib',IDS='refs';
+function idb(){return new Promise((ok,no)=>{try{const q=indexedDB.open(IDBN,1);q.onupgradeneeded=()=>q.result.createObjectStore(IDS,{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})}
+const tx=async(m,f)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction(IDS,m),r=f(t.objectStore(IDS));t.oncomplete=()=>{d.close();ok(r&&r.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
+function mergeRefs(){refs=cref.concat(lref);draw()}
+function storInfo(){try{navigator.storage.estimate().then(e=>{const n=$('#stor');if(n)n.textContent='المساحة المستخدمة: '+(e.usage/1048576).toFixed(1)+' MB من '+Math.round(e.quota/1048576)+' MB'}).catch(()=>{})}catch(e){}}
+async function loadLocal(){try{const a=await tx('readonly',s=>s.getAll());lref.forEach(r=>URL.revokeObjectURL(r.url));lref=(a||[]).map(r=>({...r,local:true,url:URL.createObjectURL(r.blob)}))}catch(e){lref=[];const n=$('#stor');if(n)n.textContent='تخزين المتصفح غير متاح ('+(e&&e.name||'خطأ')+'): '+(db&&assets?'ستُحفظ الصور مباشرة في السحابة.':'افتح الملف من متصفح كروم مباشرة أو استعمل الصفحة المنشورة.');mergeRefs();return}mergeRefs();storInfo()}
+async function addLocal(o){const id='l'+Date.now()+'-'+Math.random().toString(36).slice(2,7);try{await tx('readwrite',s=>s.put({id,kind:o.kind,name:o.name,category:o.category||'',notes:o.notes||'',features:o.features||'',blob:o.blob,ts:Date.now()}))}catch(e){if(db&&assets){const up=await assets.upload(o.blob);await db.collection('refs').doc(id).set({kind:o.kind,name:o.name,category:o.category||'',notes:o.notes||'',features:o.features||'',url:up.url,assetId:up.id});return}throw e}await loadLocal()}
+async function delLocal(ids){await tx('readwrite',s=>{ids.forEach(i=>s.delete(i))});await loadLocal()}
+const b2d=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+const d2b=u=>{const m=u.match(/^data:([^;]+);base64,(.*)$/);if(!m)throw 0;const t=atob(m[2]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return new Blob([a],{type:m[1]})};
+async function saveFile(name,blob){let d=null;try{d=await claude.use('downloads')}catch(e){}
+if(d){try{await d.save({filename:name,data:blob});return true}catch(e){return false}}
+if(typeof claude!=='undefined')return false;
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),1000);return true}
+$('#ex').onclick=async()=>{try{const a=(await tx('readonly',s=>s.getAll()))||[],cl=(typeof cref!=='undefined'?cref:[]).filter(r=>r.url);
+if(!a.length&&!cl.length){msg('لا توجد صور للتصدير');return}
+const jobs=a.map(r=>async()=>({...r,blob:await b2d(r.blob)})).concat(cl.map(r=>async()=>({id:r.id,kind:r.kind||'derm',name:r.name,category:r.category||'',features:r.features||'',notes:r.notes||'',blob:await b2d(await (await fetch(r.url)).blob())}))),
+day=new Date().toISOString().slice(0,10),PART=100;let part=0,out=[],n=0,bad=0,saved=0;
+const flush=async()=>{if(!out.length)return;part++;const ok=await saveFile('pharmacy-library-'+day+'-part'+part+'.json',new Blob([JSON.stringify({v:1,refs:out})],{type:'application/json'}));if(!ok)throw new Error('nosave');saved+=out.length;out=[]};
+msg('جارٍ تجهيز '+jobs.length+' صورة للتصدير، لا تغلق الصفحة...');
+for(const j of jobs){try{out.push(await j());n++}catch(e){bad++}if(out.length>=PART)await flush()}
+await flush();msg('تم حفظ '+saved+' صورة في '+part+' ملف'+(bad?' وتعذّر '+bad:'')+'. استوردها كلها في النسخة الجديدة.')}catch(e){msg(e&&e.message==='nosave'?'لم يُحفظ الملف: وافق على نافذة الحفظ التي تظهر لكل جزء (أو افتح الرابط في متصفح)':'تعذّر التصدير')}};
+$('#sy').onclick=async()=>{if(!db||!assets){msg('المزامنة تحتاج اتصالاً وفتح الصفحة المنشورة بحسابك');return}
+const a=await tx('readonly',s=>s.getAll());if(!a||!a.length){msg('لا توجد صور محلية للمزامنة');return}
+$('#sy').disabled=true;let n=0,f=0;
+for(const r of a){try{const up=await assets.upload(r.blob);await db.collection('refs').doc(r.id).set({kind:r.kind,name:r.name,category:r.category||'',notes:r.notes||'',features:r.features||'',url:up.url,assetId:up.id});await delLocal([r.id]);n++}catch(e){f++}}
+$('#sy').disabled=false;msg('تمت مزامنة '+n+' صورة'+(f?' وتعذّرت '+f+' (أعد المحاولة)':''))};
+let rcArm=0;
+$('#rcb').onclick=async()=>{const b=$('#rcb'),T='🔁 مراجعة وإعادة تصنيف المكتبة تلقائياً';
+const diff=refs.filter(r=>(r.kind||'derm')==='derm'&&autoCat(r.name,r.category)!==(r.category||''));
+if(!diff.length){msg('كل التصنيفات مطابقة للقواعد الحالية');return}
+if(!rcArm){rcArm=1;b.textContent='سيتم تعديل '+diff.length+' تصنيفاً. اضغط ثانية للتأكيد';setTimeout(()=>{rcArm=0;b.textContent=T},6000);return}
+rcArm=0;b.disabled=true;let n=0,f=0;
+for(const r of diff){const c=autoCat(r.name,r.category);try{if(r.local){const a=await tx('readonly',s=>s.get(r.id));if(a){a.category=c;await tx('readwrite',s=>s.put(a))}}else if(db){await db.collection('refs').doc(r.id).update({category:c})}else{f++;continue}n++}catch(e){f++}}
+b.disabled=false;b.textContent=T;await loadLocal();msg('تم تعديل '+n+' تصنيفاً'+(f?' وتعذّر '+f:''))};
+$('#im').onclick=()=>$('#imf').click();
+$('#imf').onchange=async e=>{const fl=[...e.target.files];e.target.value='';if(!fl.length)return;let n=0,bad=0;try{const have=new Set((await tx('readonly',s=>s.getAllKeys()))||[]);for(const f of fl){try{const j=JSON.parse(await f.text());for(const r of j.refs||[]){if(have.has(r.id))continue;const b=d2b(r.blob);await tx('readwrite',s=>s.put({...r,blob:b}));have.add(r.id);n++}}catch(x){bad++}}await loadLocal();msg('تم استيراد '+n+' صورة'+(bad?' (ملفات غير صالحة: '+bad+')':''))}catch(x){msg('ملف غير صالح')}};
+const LBL={local:'المقارنة المحلية',claude:'Claude',openai:'ChatGPT',gemini:'Gemini'};
+const EXT=typeof claude==='undefined';
+const AI={cfg:{local:{on:true},claude:{on:true,key:'',model:''},openai:{on:false,key:'',model:'gpt-4o'},gemini:{on:false,key:'',model:'gemini-2.0-flash'}}};
+try{const o=JSON.parse(localStorage.getItem('aiCfg')||'{}');for(const k in o)Object.assign(AI.cfg[k]||(AI.cfg[k]={}),o[k])}catch(e){}
+function activeEngines(){return engStatus().filter(x=>x.ok).map(x=>x.id)}
+function parseJ(t){try{t=String(t);return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return null}}
+const STOP=new Set(['dermatitis','eczema','skin','syndrome','disease','infection','التهاب','الجلد','جلدي','جلد','مرض','عدوى','حالة']);
+function toks(n){n=String(n||'').toLowerCase().replace(/[\u064B-\u0652]/g,'');const o=new Set();(n.match(/[a-z]{4,}/g)||[]).forEach(w=>STOP.has(w)||o.add(w));(n.match(/[\u0621-\u064A]+/g)||[]).forEach(w=>{w=w.replace(/^ال/,'');if(w.length>=3&&!STOP.has(w))o.add(w)});return o}
+function sameDx(a,b){const x=toks(a),y=toks(b);for(const t of x)if(y.has(t))return true;return false}
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const sumEng=ok=>ok.map(o=>({id:o.id,name:o.j.candidates[0].name,conf:o.j.candidates[0].confidence}));
+function unionFlags(ok){const f=uniq(ok.flatMap(o=>o.j.red_flags||[]));ok.forEach(o=>o.j.candidates.forEach(c=>{if(typeof ONC!=='undefined'&&ONC.test(c.name||''))f.push('اشتباه ورم جلدي ذكره '+LBL[o.id]+': '+c.name)}));return uniq(f).slice(0,10)}
+function mergeAgree(ok,failed){const nl=ok.filter(o=>o.id!=='local'),b=ok.find(o=>o.id==='claude')||nl[0]||ok[0],j=JSON.parse(JSON.stringify(b.j)),cf=nl.length?nl:ok;
+j.candidates[0].confidence=Math.round(cf.reduce((s,o)=>s+(+o.j.candidates[0].confidence||0),0)/cf.length);
+j.red_flags=unionFlags(ok);j.confirm_questions=uniq(ok.flatMap(o=>o.j.confirm_questions||[])).slice(0,6);
+j._multi={mode:'agree',engines:sumEng(ok),failed};return j}
+function mergeScore(ok,failed){const M=[];ok.forEach(o=>o.j.candidates.forEach(c=>{let m=M.find(x=>sameDx(x.name,c.name));if(!m)M.push(m={name:c.name,confidence:0,n:0,matches:c.matches,differences:c.differences});m.confidence+=+c.confidence||0;m.n++}));
+M.forEach(m=>m.confidence=Math.round(m.confidence/ok.length));M.sort((a,b)=>b.n-a.n||b.confidence-a.confidence);
+const j=JSON.parse(JSON.stringify((ok.find(o=>o.id!=='local')||ok[0]).j));j.candidates=M.slice(0,3);j.red_flags=unionFlags(ok);
+j._multi={mode:'merge',engines:sumEng(ok),failed,comparison:'تعذّرت المراجعة الإضافية، فرُتبت النتائج بعدد المحركات التي ذكرت كل تشخيص ثم متوسط الثقة.'};return j}
+async function reviewRun(q,imgs,ok,ENG,failed){const order=ok.map(o=>o.id).filter(x=>x!=='local').sort((x,y)=>(y==='claude')-(x==='claude'));let rid=null;
+const tx='أنت مراجع مساعد لصيدلاني. حللت عدة محركات ذكاء اصطناعي نفس الصورة وتعارضت نتائجها. لا تعتمد على التصويت: قارن الأدلة (ما تؤيده الصورة وما يخالفه) والتشخيصات المتنافسة.\nالمهمة الأصلية:\n'+q+'\n\nنتائج المحركات:\n'+ok.map(o=>'['+LBL[o.id]+'] '+JSON.stringify({observation:o.j.observation,candidates:o.j.candidates,red_flags:o.j.red_flags})).join('\n')+'\n\nأخرج JSON بنفس مخطط المهمة الأصلية، ويكون أول مرشح هو الأرجح والبقية تشخيصات بديلة، وأضف حقلين: "comparison":"مقارنة موجزة للأدلة وسبب ترجيح الأول","disagreements":["نقاط الخلاف بين المحركات"]. أبقِ أي علامة خطر ذكرها أي محرك.';
+let j=null;for(const id of order){try{const x=parseJ(await withTO(callEngine(id,tx,imgs),TO));if(x&&x.candidates&&x.candidates.length){j=x;rid=id;break}}catch(e){}}if(!j)throw 0;
+j.red_flags=uniq((j.red_flags||[]).concat(unionFlags(ok))).slice(0,10);
+j._multi={mode:'review',engines:sumEng(ok),failed,comparison:j.comparison,disagreements:j.disagreements,reviewer:rid};return j}
+
+/* ===== المقارنة المحلية: بصمة لون وملمس، مجانية، بدون إنترنت وبدون Claude ===== */
+const LS=96;let LOCALCTX=null;const LCACHE=new Map();
+function lFeat(d){const S=LS,g=new Float32Array(S*S);
+for(let i=0;i<S*S;i++)g[i]=(.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2])/255;
+const reg=(lo,hi)=>{const h=new Float32Array(108),gd=new Float32Array(8),gm=new Float32Array(6),sm=new Float64Array(6),sq=new Float64Array(6);let n=0,gn=0;
+for(let y=lo;y<hi;y++)for(let x=lo;x<hi;x++){const i=y*S+x,r=d[4*i]/255,gg=d[4*i+1]/255,b=d[4*i+2]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),df=mx-mn,sat=mx?df/mx:0;
+let hu=0;if(df){if(mx===r)hu=((gg-b)/df+6)%6;else if(mx===gg)hu=(b-r)/df+2;else hu=(r-gg)/df+4}hu/=6;
+h[(Math.min(11,hu*12|0)*3+Math.min(2,sat*3|0))*3+Math.min(2,mx*3|0)]++;
+const c=[r,gg,b,sat,mx,(r-gg+1)/2];for(let k=0;k<6;k++){sm[k]+=c[k];sq[k]+=c[k]*c[k]}n++;
+if(x>0&&y>0&&x<S-1&&y<S-1){const gx=g[i+1]-g[i-1],gy=g[i+S]-g[i-S],mg=Math.hypot(gx,gy);gd[((Math.atan2(gy,gx)+Math.PI)/(2*Math.PI)*8|0)%8]+=mg;gm[Math.min(5,mg*12|0)]++;gn++}}
+const m=[];for(let k=0;k<6;k++){const mu=sm[k]/n;m.push(mu,Math.sqrt(Math.max(0,sq[k]/n-mu*mu)))}
+const gs=gd.reduce((a,b)=>a+b,0)||1,R=a=>Array.from(a,x=>+x.toFixed(4));
+return{h:R(h.map(x=>x/n)),m:R(m),gd:R(gd.map(x=>x/gs)),gm:R(gm.map(x=>x/(gn||1)))}};
+return{f:reg(0,S),c:reg(S*.25|0,S*.75|0)}}
+const lInter=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=Math.min(a[i],b[i]);return s};
+function lSim(A,B){const one=(a,b)=>{let md=0;for(let i=0;i<12;i++)md+=Math.abs(a.m[i]-b.m[i]);md/=12;
+return .5*lInter(a.h,b.h)+.2*Math.exp(-6*md)+.2*lInter(a.gd,b.gd)+.1*lInter(a.gm,b.gm)};
+return .4*one(A.f,B.f)+.6*one(A.c,B.c)}
+function lRank(pf,items){const G={};
+items.forEach(it=>{const s=lSim(pf,it.f);(G[it.name]=G[it.name]||{name:it.name,category:it.category,features:it.features,s:[]}).s.push(s)});
+return Object.values(G).map(g=>{g.s.sort((a,b)=>b-a);const t=g.s.slice(0,2);g.score=.6*g.s[0]+.4*(t.reduce((a,b)=>a+b,0)/t.length);g.n=g.s.length;return g}).sort((a,b)=>b.score-a.score)}
+async function lFromSrc(src){const b=src instanceof Blob?src:await (await fetch(src)).blob(),u=URL.createObjectURL(b);
+try{const im=await new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u}),w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h),cv=document.createElement('canvas');cv.width=cv.height=LS;
+const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,LS,LS);return lFeat(x.getImageData(0,0,LS,LS).data)}finally{URL.revokeObjectURL(u)}}
+async function localItems(kind){
+if(typeof LIBIDX!=='undefined'&&LIBIDX&&LIBIDX.items)return LIBIDX.items.filter(r=>(r.kind||'derm')===kind);
+const out=[];for(const r of refs.filter(r=>(r.kind||'derm')===kind)){let f=LCACHE.get(r.id);
+if(!f){try{f=await lFromSrc(r.blob||r.url);LCACHE.set(r.id,f)}catch(e){continue}}
+out.push({kind:r.kind||'derm',name:r.name,category:r.category||'',features:r.features||r.notes||'',f})}
+return out}
+async function localCompare(patient){const kind=(LOCALCTX&&LOCALCTX.kind)||'derm',items=await localItems(kind);
+if(!items.length)throw new Error('لا توجد صور مرجعية في المكتبة');
+const R=lRank(await lFromSrc(patient),items).slice(0,3);
+return JSON.stringify({observation:'',candidates:R.map(g=>({name:g.name,confidence:Math.round(g.score*100),matches:'تشابه لوني وملمسي '+Math.round(g.score*100)+'% مع '+g.n+' صورة مرجعية'+(g.features?': '+g.features:''),differences:'المقارنة الآلية المحلية على اللون والملمس فقط'})),red_flags:[],confirm_questions:[],treatments:[]})}
+
+const TO=90000;let ENGUSE=[];
+const why=e=>{const m=String(e&&e.message||e);if(e&&e.name==='TO')return'لا يستجيب (انتهت المهلة)';if(/401|403|invalid|api key|authentication|permission/i.test(m))return'المفتاح غير صالح أو غير مصرّح';if(/429|rate|quota|limit/i.test(m))return'تجاوز الحد المسموح';if(/Failed to fetch|NetworkError|network|Load failed/i.test(m))return'لا اتصال أو الخدمة محجوبة';return m.slice(0,80)||'خطأ غير معروف'};
+function withTO(p,ms){return new Promise((ok,no)=>{const t=setTimeout(()=>no(Object.assign(new Error('timeout'),{name:'TO'})),ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})})}
+function engStatus(){const c=AI.cfg,o=[];
+if(c.local.on===false)o.push({id:'local',ok:false,why:'مغلقة في الإعدادات'});else o.push({id:'local',ok:true});
+if(c.claude.on===false)o.push({id:'claude',ok:false,why:'مغلق في الإعدادات'});else if(sample||c.claude.key)o.push({id:'claude',ok:true});else o.push({id:'claude',ok:false,why:'غير متاح: لا جلسة Claude ولا مفتاح'});
+for(const id of ['openai','gemini']){const x=c[id];if(!x.on)o.push({id,ok:false,why:'مغلق في الإعدادات'});else if(!x.key)o.push({id,ok:false,why:'لا يوجد مفتاح'});else o.push({id,ok:true})}
+return o}
+async function ping(id){if(id==='local')return;const c=AI.cfg[id];if(id==='claude'&&sample){try{await sample.limits();return}catch(e){if(!c.key)throw e}}
+const H={claude:()=>fetch('https://api.anthropic.com/v1/models?limit=1',{headers:{'x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}}),openai:()=>fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+c.key}}),gemini:()=>fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':c.key}})};
+const r=await H[id]();if(!r.ok)throw new Error(r.status+(r.status===401||r.status===403?' invalid key':r.status===429?' rate limit':''))}
+async function checkEngines(){const st=engStatus(),off=navigator.onLine===false;
+const r=await Promise.all(st.map(async x=>{if(!x.ok)return x;if(x.id==='local')return x;if(off)return{id:x.id,ok:false,why:'لا اتصال بالإنترنت'};try{await withTO(ping(x.id),8000);return x}catch(e){return{id:x.id,ok:false,why:why(e)}}}));
+return{use:r.filter(x=>x.ok).map(x=>x.id),skip:r.filter(x=>!x.ok).map(x=>({id:x.id,why:x.why}))}}
+async function multiRun(q,imgs,ENG,a,SKIP){a.textContent='جارٍ المقارنة عبر '+ENG.map(x=>LBL[x]).join(' و')+'...';
+const res=await Promise.allSettled(ENG.map(id=>withTO(callEngine(id,q,imgs),TO).then(t=>({id,j:parseJ(t)}))));
+const ok=res.filter(r=>r.status==='fulfilled'&&r.value.j&&r.value.j.candidates&&r.value.j.candidates.length).map(r=>r.value);
+const failed=ENG.filter(id=>!ok.find(o=>o.id===id)).map(id=>{const r=res[ENG.indexOf(id)];return{id,why:r.status==='rejected'?why(r.reason):'ردّ غير مفهوم'}});
+const excl=(SKIP||[]).concat(failed),fin=j=>{j._multi.skipped=excl;delete j._multi.failed;return j};
+if(!ok.length){const e=new Error('all');e.skipped=excl;throw e}
+if(ok.length===1){const j=ok[0].j;j._multi={mode:'single',engines:sumEng(ok),failed};return fin(j)}
+const t0=ok[0].j.candidates[0].name;
+if(ok.every(o=>sameDx(o.j.candidates[0].name,t0)))return fin(mergeAgree(ok,failed));
+a.textContent='اختلفت المحركات: جارٍ المراجعة الإضافية للأدلة...';
+try{return fin(await reviewRun(q,imgs,ok,ENG,failed))}catch(e){return fin(mergeScore(ok,failed))}}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+async function callEngine(id,q,imgs){const c=AI.cfg[id]||{};
+if(id==='local')return await localCompare(imgs[0]);
+if(id==='claude'&&sample){try{return (await sample(q,{images:imgs,cache:false})).text}catch(e){if(!c.key)throw e}}
+const B=await Promise.all((imgs||[]).map(b64));let r,j;
+if(id==='claude'){r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:c.model||'claude-sonnet-5-5',max_tokens:2500,messages:[{role:'user',content:B.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})).concat([{type:'text',text:q}])}]})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.content.map(x=>x.text||'').join('')}
+if(id==='openai'){r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+c.key},body:JSON.stringify({model:c.model||'gpt-4o',messages:[{role:'user',content:[{type:'text',text:q}].concat(B.map(d=>({type:'image_url',image_url:{url:'data:image/jpeg;base64,'+d}})))}],response_format:{type:'json_object'}})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.choices[0].message.content}
+if(id==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(c.model||'gemini-2.0-flash')+':generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts:[{text:q}].concat(B.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})))}],generationConfig:{responseMimeType:'application/json'}})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.candidates[0].content.parts.map(p=>p.text||'').join('')}
+throw new Error('محرك غير معروف')}
+async function textFallback(q,pref){const order=[...new Set((pref||[]).concat(activeEngines()))].filter(x=>x!=='local');let last=null;
+for(const id of order){try{const t=await withTO(callEngine(id,q,[]),TO);if(parseJ(t))return{text:t,id}}catch(e){last=e}}
+const e=new Error(last?why(last):'none');e.none=!order.length;throw e}
+async function imgLimit(ST){let mc=8;
+if(ST.use.includes('claude')&&sample){try{const l=await withTO(sample.limits(),4000);if(!l||!l.images){ST.use=ST.use.filter(x=>x!=='claude');ST.skip.push({id:'claude',why:'إرسال الصور غير مفعّل في جلسة Claude'})}else mc=Math.min(mc,l.images.maxCount||mc)}catch(e){}}
+return Math.max(2,mc)}
+async function compareRun(q,imgs,patient,a,ST){
+const CLOUD=ST.use.filter(x=>x!=='local'),LOC=ST.use.includes('local'),SKIP=ST.skip.slice(),
+localJ=async sk=>{const j=parseJ(await localCompare(patient));if(!(j&&j.candidates&&j.candidates.length))throw new Error('لا توجد صور مرجعية للمقارنة المحلية');j._multi={mode:'single',engines:sumEng([{id:'local',j}]),skipped:sk};return j};
+if(!CLOUD.length&&!LOC){const e=new Error('none');e.skipped=SKIP;e.none=true;throw e}
+if(!CLOUD.length){ENGUSE=['local'];a.textContent='لا يوجد محرك سحابي متاح: جارٍ استخدام المقارنة المحلية (دقتها محدودة)...';return await localJ(SKIP)}
+ENGUSE=CLOUD;
+try{let j;
+if(CLOUD.length>1)j=await multiRun(q,imgs,CLOUD,a,SKIP);
+else{a.textContent='جارٍ المقارنة عبر '+LBL[CLOUD[0]]+'...';j=parseJ(await withTO(callEngine(CLOUD[0],q,imgs),TO));if(!(j&&j.candidates&&j.candidates.length))throw new Error('ردّ غير مفهوم');j._multi={mode:'single',engines:sumEng([{id:CLOUD[0],j}]),skipped:SKIP}}
+return j}catch(e){if(!LOC)throw e;
+const sk=(e.skipped||SKIP.concat(CLOUD.map(id=>({id,why:why(e)}))));
+a.textContent='تعذّرت المحركات السحابية: جارٍ استخدام المقارنة المحلية (دقتها محدودة)...';ENGUSE=['local'];return await localJ(sk)}}
+
+function buildAI(){const h=$('#aicf');if(!h)return;h.replaceChildren();
+[['local','المقارنة المحلية (مجانية، تعمل بدون إنترنت وبدون Claude)'],['claude','Claude (عبر جلستك تلقائياً إن وُجدت، أو بمفتاح Anthropic)'],['openai','ChatGPT (OpenAI)'],['gemini','Gemini (Google)']].forEach(([id,t])=>{const c=AI.cfg[id],d=el('div'),ck=el('div','ck'),cb=el('input'),lb=el('label',null,t);cb.type='checkbox';cb.checked=!!c.on;cb.id='ai_'+id;lb.htmlFor=cb.id;cb.onchange=()=>{c.on=cb.checked};ck.append(cb,lb);
+const k=el('input');k.type='password';k.placeholder='API key';k.value=c.key||'';k.autocomplete='off';k.oninput=()=>{c.key=k.value.trim()};
+const m=el('input');m.type='text';m.placeholder='اسم النموذج';m.value=c.model||'';m.oninput=()=>{c.model=m.value.trim()};
+d.append(ck);if(id!=='local')d.append(k,m);h.append(d)});
+h.append(el('div','note','كل محرك مستقل عن الآخر: ChatGPT وGemini يعملان بمفتاح كل منهما حتى لو Claude مغلق، وClaude يعمل عبر جلستك أو بمفتاحه. إن تعذّر أي محرك يكمل الباقون تلقائياً، وإن تعذّرت كل المحركات السحابية تُستخدم المقارنة المحلية (دقتها محدودة). ملاحظة: داخل صفحة claude.ai المنشورة قد تُحجب اتصالات OpenAI وGoogle، فاستخدم الملف المستقل أو رابطاً مستضافاً خارج Claude.'))}
+$('#aick').onclick=async()=>{const o=$('#aist');o.textContent='جارٍ الفحص...';const t=await checkEngines();o.replaceChildren();t.use.forEach(id=>o.append(el('div',null,'✅ '+LBL[id]+': متاح')));t.skip.forEach(x=>o.append(el('div',null,'⛔ '+LBL[x.id]+': '+x.why)))};
+$('#aisv').onclick=()=>{try{localStorage.setItem('aiCfg',JSON.stringify(AI.cfg));msg('تم حفظ إعدادات المحركات')}catch(e){msg('تعذّر الحفظ في هذا المتصفح')}};
+
+const h53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+function shareGate(){if(!SHARE)return;const d=document,ai=$('#aiset');if(ai)ai.hidden=true;
+if(typeof SHARE_CFG==='undefined')return;const C=SHARE_CFG;
+if(C.to){const w=d.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:9998;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'280\' height=\'170\'><text x=\'140\' y=\'85\' text-anchor=\'middle\' transform=\'rotate(-24 140 85)\' font-size=\'17\' fill=\'%23888\' fill-opacity=\'.18\' font-family=\'Tahoma,Arial\'>'+encodeURIComponent(C.to+' • نسخة خاصة')+'</text></svg>")';d.body.append(w)}
+const bl=()=>{const o=d.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center';d.body.append(o);return o};
+if(C.exp&&new Date()>new Date(C.exp+'T23:59:59')){bl().textContent='انتهت صلاحية هذه النسخة. اطلب نسخة جديدة من الصيدلية.';return}
+if(C.h){const o=bl(),i=d.createElement('input'),b=d.createElement('button'),m=d.createElement('div');i.type='password';i.placeholder='رمز الدخول';b.textContent='دخول';b.className='btn';m.textContent='هذه نسخة خاصة بـ '+(C.to||'زميل')+'. أدخل رمز الدخول.';o.append(m,i,b);b.onclick=()=>{if(h53(i.value.trim()+C.s)===C.h)o.remove();else m.textContent='الرمز غير صحيح'}}}
+$('#gb').onclick=async()=>{if(!EXT){msg('أنشئ نسخ الزملاء من الملف المستقل على كروم');return}
+const to=$('#gn').value.trim(),exp=$('#ge').value.trim(),cd=$('#gc').value.trim();
+if(!to){msg('اكتب اسم الزميل');return}
+if(exp&&!/^\d{4}-\d{2}-\d{2}$/.test(exp)){msg('صيغة التاريخ: 2027-01-31');return}
+const cfg={to,exp};if(cd){cfg.s=Math.random().toString(36).slice(2,8);cfg.h=h53(cd+cfg.s)}
+const idx=[];try{for(const k of ['derm','skin'])idx.push(...await localItems(k))}catch(e){}
+const out=SRC.replace('const SHARE='+'false;','const SHARE=true;const SHARE_CFG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';').replace('const LIBIDX='+'null;','const LIBIDX='+JSON.stringify({items:idx}).replace(/</g,'\\u003c')+';');
+await saveFile('pharmacy-assistant-'+to.replace(/[^\w\u0600-\u06FF]+/g,'_')+'.html',new Blob([out],{type:'text/html'}));msg('تم إنشاء نسخة '+to)};
+function mkCmp(P,kind,cats){
+let patient=null;const pr=()=>{const e=$('#'+P+'r');return !!(e&&e.checked)};
+$('#'+P+'b').onclick=()=>$('#'+P+'f').click();$('#'+P+'g').onclick=()=>$('#'+P+'h').click();
+const gotP=async e=>{const f=e.blob||e.target.files[0];if(!f)return;
+patient=await shrink(f);const p=$('#'+P+'pv');p.src=URL.createObjectURL(patient);p.hidden=false;$('#'+P+'c').hidden=false;$('#'+P+'i').hidden=true;$('#'+P+'p').replaceChildren();if(e.target)e.target.value=''};
+$('#'+P+'f').onchange=gotP;$('#'+P+'h').onchange=gotP;
+const pj=t=>{try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return null}};
+function showDx(a,j,age){
+const oncN=new Set(refs.filter(r=>r.category==='سرطان وأورام جلدية').map(r=>r.name));const onc=kind==='derm'&&((j.candidates||[]).some(x=>oncN.has(x.name)||ONC.test(x.name||''))||(j.red_flags||[]).some(x=>ONC.test(x)));
+a.hidden=true;const sp=$('#'+P+'p');sp.replaceChildren();
+if(j.observation){const ob=el('div','card');ob.append(el('h3',null,'ما أراه في الصورة'),el('div',null,j.observation));sp.append(ob)}
+if(j._multi){const m=j._multi,cd=el('div','card');cd.append(el('h3',null,m.mode==='agree'?'اتفقت المحركات: نتيجة موحدة':m.mode==='review'?'اختلفت المحركات: مراجعة إضافية للأدلة':m.mode==='merge'?'اختلفت المحركات: دمج النتائج':'محرك واحد'));
+m.engines.forEach(e=>cd.append(el('div','cn',LBL[e.id]+': '+e.name+' ('+e.conf+'%)')));
+cd.append(el('div','note','المحركات المستخدمة: '+m.engines.map(e=>LBL[e.id]).join('، ')));
+if(m.engines.some(e=>e.id==='local'))cd.append(el('div','note','المقارنة المحلية تقيس تشابه اللون والملمس فقط، وهي أقل دقة من الذكاء الاصطناعي. اعتبرها ترتيباً لأقرب الصور المرجعية وليست تشخيصاً.'));
+(m.skipped||[]).forEach(x=>cd.append(el('div','cn','⛔ مستبعد: '+LBL[x.id]+' — '+x.why)));
+if(m.comparison)cd.append(el('div',null,m.comparison));
+(m.disagreements||[]).forEach(x=>cd.append(el('div','cn','• '+x)));
+if(m.mode==='review'||m.mode==='merge')cd.append(el('div','note','المرشح الأول هو الأرجح، والبقية تشخيصات بديلة.'));
+sp.append(cd)}
+const c=el('div','card');c.append(el('h3',null,'نتيجة المقارنة (الاحتمالات)'));
+(j.candidates||[]).forEach((x,i)=>{const d=el('div','res '+(i?'wa':'ok')),u=el('ul');d.append(el('b',null,(i+1)+') '+x.name+' – '+x.confidence+'%'));[['التشابه',x.matches],['الاختلاف',x.differences]].forEach(([h,v])=>{if(v)u.append(el('li',null,h+': '+v))});d.append(u);c.append(d)});
+if((j.red_flags||[]).length){const d=el('div','res rd'),u=el('ul');d.append(el('b',null,'علامات خطر تحقق منها'));j.red_flags.forEach(x=>u.append(el('li',null,x)));d.append(u);c.append(d)}
+if(onc){const d=el('div','res rd');d.append(el('b',null,'اشتباه ورم جلدي: تحويل عاجل'),el('div',null,'لا تعتمد على المقارنة بالصور. حوّل المريض لطبيب الجلدية لفحص بالمنظار الجلدي (Dermoscopy) وخزعة عند الحاجة، ولا تُصرف علاجات موضعية لهذه الآفة. أي آفة تنزف أو تتقرح أو تتغير بالحجم أو اللون أو الشكل تحتاج فحصاً خلال أسابيع.'));c.append(d)}
+sp.append(c);
+const qb=el('div','card'),boxes=[];qb.append(el('h3',null,'تأكيد التشخيص: فعّل ما وجدته عند المريض'));
+(j.confirm_questions||[]).forEach((t,i)=>{const d=el('div','ck'),k=el('input'),l=el('label',null,t);k.type='checkbox';k.id=P+'cq'+i;l.htmlFor=k.id;d.append(k,l);qb.append(d);boxes.push([k,t])});
+const bt=el('button','btn','تأكيد التشخيص النهائي'),fin=el('div');
+bt.onclick=async()=>{bt.disabled=true;fin.textContent='جارٍ التأكيد...';
+try{const q='أنت مساعد دعم قرار لصيدلاني. المرشحون من مقارنة الصورة: '+JSON.stringify(j.candidates)+'\nنتائج الأسئلة التأكيدية: '+boxes.map(x=>x[1]+' = '+(x[0].checked?'نعم':'لا')).join('؛ ')+'\nالعمر: '+(age||'غير معروف')+'. ملاحظات: '+($('#'+P+'n').value||'لا توجد')+(pr()?'\nالشخص حامل أو مرضعة: استبعد المكونات غير الآمنة.':'')+'\nأجب بـ JSON فقط: {"final":"التشخيص المرجّح","confidence":"عالية أو متوسطة أو منخفضة","reason":"سبب مختصر","refer":false,"refer_reason":"","why":["أسباب محتملة"],"tests":["فحوصات مقترحة"],"treatments":[{"n":"المادة الفعالة","c":"ملاحظة","ab":false}]}. إن كانت الثقة منخفضة أو توجد علامات خطر فاجعل refer=true.';
+let rs;try{rs=await textFallback(q,ENGUSE)}catch(e){fin.textContent=e.none?'التأكيد النصي يحتاج محرك ذكاء اصطناعي (ChatGPT أو Gemini أو Claude). بدونه اعتمد على فحصك وقرارك.':'تعذّر التأكيد: '+(e.message||'');bt.disabled=false;return}
+const f=pj(rs.text);fin.replaceChildren();
+if(!f){fin.textContent=rs.text;bt.disabled=false;return}
+if(onc){f.refer=true;f.refer_reason=(f.refer_reason||'')+' اشتباه ورم جلدي'}
+const d=el('div','res '+(f.refer?'wa':'ok'));d.append(el('b',null,'التشخيص المرجّح: '+f.final+' (الثقة '+f.confidence+')'),el('div',null,f.reason||''));
+if(f.refer)d.append(el('div',null,'يُنصح بمراجعة الطبيب: '+(f.refer_reason||'')));fin.append(d);
+if(f.refer)[['الأسباب المحتملة',f.why],['الفحوصات المقترحة',f.tests]].forEach(([h,l])=>{if(!(l||[]).length)return;const cc=el('div','card'),u=el('ul');cc.append(el('h3',null,h));l.forEach(x=>u.append(el('li',null,x)));cc.append(u);fin.append(cc)});
+const ag=parseInt(age),keep=x=>{const k=Object.keys(R).find(k=>x.n.startsWith(k)),rr=k?R[k]:{};return (isNaN(ag)||!(rr.a&&ag<rr.a))&&!(pr()&&rr.np)};
+fin.append(planBox((kind==='skin'?'بشرة: ':'حالة جلدية: ')+f.final,(f.treatments||[]).map(x=>x.ab?A(x.n,x.c):O(x.n,x.c)).filter(keep),f.final,f.refer?2:0,[]))}
+catch(e){fin.textContent='تعذّر التأكيد'}bt.disabled=false};
+qb.append(bt,fin);if(boxes.length||ENGUSE.some(x=>x!=='local'))sp.append(qb)}
+$('#'+P+'c').onclick=async()=>{
+const a=$('#'+P+'i');a.hidden=false;a.textContent='جارٍ المقارنة...';$('#'+P+'p').replaceChildren();LOCALCTX={kind};
+if(SHARE&&!(typeof LIBIDX!=='undefined'&&LIBIDX)){a.textContent='المقارنة بالصور غير مفعّلة في هذه النسخة.';return}
+a.textContent='جارٍ فحص المحركات...';const ST=await checkEngines(),ENG=ST.use,SKIP=ST.skip;ENGUSE=ENG;
+if(!ENG.length){a.textContent='لا يوجد محرك متاح الآن: '+SKIP.map(x=>LBL[x.id]+' ('+x.why+')').join('، ');return}
+try{
+const mc=await imgLimit(ST);
+const G={};refs.filter(r=>(r.kind||'derm')===kind).forEach(r=>{(G[r.name]=G[r.name]||{name:r.name,category:r.category||'',features:r.features||r.notes||'',imgs:[]}).imgs.push(r.blob||r.url)});
+let gs=Object.values(G);
+if(gs.length>mc-1){try{const R=lRank(await lFromSrc(patient),await localItems(kind)),ord=new Map(R.map((g,i)=>[g.name,i]));gs.sort((x,y)=>(ord.has(x.name)?ord.get(x.name):1e9)-(ord.has(y.name)?ord.get(y.name):1e9))}catch(e){}}
+gs=gs.slice(0,mc-1);const per=Math.max(1,Math.min(2,Math.floor((mc-1)/Math.max(gs.length,1))));const imgs=[patient],L=[];let k=1;
+for(const g of gs){const ix=[];for(const u of g.imgs.slice(0,per)){try{imgs.push(await shrink(typeof u==='string'?await (await fetch(u)).blob():u,768));k++;ix.push(k)}catch(e){}}if(ix.length)L.push('- '+g.name+(g.category?' ['+g.category+']':'')+' (الصور '+ix.join('، ')+')'+(g.features?': '+g.features:''))}
+const age=$('#'+P+'a').value,sub=kind==='skin'?'بشرة (مشكلة عناية أو تجميل أو حرق أو جرح)':'حالة جلدية',extra=(kind==='skin'?' التوصيات تتضمن حسب الحالة: غسول، مرطب أو مرمم، مقشر (إن لزم)، واقي شمس، مكوّنات فعالة بتراكيز شائعة، مع روتين صباحي ومسائي مختصر في حقل matches للمرشح الأول.':'')+(pr()?' الشخص حامل أو مرضعة: استبعد Retinoids وHydroquinone والمكونات غير الآمنة.':'');
+const q='أنت مساعد دعم قرار لصيدلاني. الصورة 1 ل'+sub+' عند مريض'+(age?' عمره '+age+' سنة':'')+'. '+(L.length?'الصور التالية مرجعية للحالات التالية مع وصفها:\n'+L.join('\n')+'\nقارن بصرياً.':'لا توجد صور مرجعية؛ اعتمد على وصفك للصورة.')+'\nملاحظات الصيدلاني: '+($('#'+P+'n').value||'لا توجد')+
+'\nأجب بـ JSON فقط: {"observation":"وصف دقيق لما تراه في صورة المريض: الموضع واللون والشكل والحواف والتقشر والإفرازات","candidates":[{"name":"","confidence":0,"matches":"أوجه التشابه","differences":"أوجه الاختلاف"}],"red_flags":["علامات خطر للتحقق منها"],"confirm_questions":["4 إلى 6 أسئلة تأكيدية قصيرة يسألها الصيدلاني للمريض أو يفحصها لتأكيد الحالة المرجّحة"],"treatments":[{"n":"المادة الفعالة","c":"ملاحظة وتحفظ قصير","ab":false}]}. أقصى 3 مرشحين، وتجنّب التأكيد القاطع من الصورة وحدها. أي اشتباه بورم جلدي (عدم تناظر، حدود غير منتظمة، ألوان متعددة، قطر فوق 6 ملم، تغير بمرور الوقت) يوضع ضمن red_flags.'+extra;
+let j=null;try{j=await compareRun(q,imgs,patient,a,ST)}catch(e){a.textContent=(e.none?'لا يوجد محرك متاح الآن: ':'تعذّرت كل المحركات: ')+(e.skipped||[]).map(x=>LBL[x.id]+' ('+x.why+')').join('، ')+(e.none||e.skipped?'':why(e));return}
+if(!j||!j.candidates){a.textContent='لم تصل نتيجة مفهومة من المحرك.';return}
+showDx(a,j,age)
+}catch(e){a.textContent=e&&e.code==='not_granted'?'لم يتم السماح بالمقارنة.':'تعذّرت المقارنة ('+(e&&e.code||'خطأ')+'): '+(e&&e.message||'')}};
+
+}
+let ref=null;
+$('#rb').onclick=()=>$('#rf').click();$('#rg').onclick=()=>$('#rh').click();
+const gotR=async e=>{const f=e.blob||e.target.files[0];if(!f)return;
+ref=await shrink(f,900);const p=$('#rpv');p.src=URL.createObjectURL(ref);p.hidden=false;$('#rs').hidden=false;if(e.target)e.target.value='';if(sample&&$('#ai').checked)readOne()};
+$('#rf').onchange=gotR;$('#rh').onchange=gotR;
+$('#rs').onclick=async()=>{
+const name=$('#rn').value.trim();if(!name||!ref){msg('أدخل اسم الحالة والصورة');return}
+try{
+await addLocal({kind:$('#rk').value,name,category:$('#rc').value||($('#rk').value==='derm'?autoCat(name,''):''),notes:$('#rt').value.trim(),blob:ref});
+$('#rn').value='';$('#rt').value='';ref=null;$('#rpv').hidden=true;$('#rs').hidden=true;
+}catch(e){msg('تعذّر الحفظ: '+(e&&e.name||''))}};
+function draw(){const g=$('#refs');g.replaceChildren();const G={};refs.forEach(r=>{const k=(r.kind||'derm')+'|'+r.name;const q=(G[k]=G[k]||{n:r.name,k:r.kind||'derm',c:r.category,u:[],l:[]});q.u.push(r.url);if(r.local)q.l.push(r.id)});const ks=Object.keys(G);$('#cnt').textContent=refs.length+' صورة / '+ks.length+' حالة';
+$('#rl').replaceChildren();[...new Set(ks.map(k=>G[k].n))].forEach(n=>{const o=el('option');o.value=n;$('#rl').append(o)});
+ks.forEach(k=>{const x=G[k],d=el('div','ref'),i=el('img');i.src=x.u[0];i.alt=x.n;d.append(i,el('div',null,(x.k==='skin'?'🧴 ':'🩺 ')+x.n+(x.c?' – '+x.c:'')+' ('+x.u.length+')'));if(x.l.length){const b=el('button','btn s','🗑 حذف المحلي');b.style.cssText='margin:0 6px 6px;width:calc(100% - 12px);padding:6px;font-size:12px';let c=0;b.onclick=async()=>{if(!c){c=1;b.textContent='اضغط ثانية للتأكيد';setTimeout(()=>{c=0;b.textContent='🗑 حذف المحلي'},4000);return}await delLocal(x.l)};d.append(b)}g.append(d)})}
+
+const CATS=['فطرية','بكتيرية','فيروسية','أكزيما / التهابية','صدفية','طفيلية / حشرية','صبغية / أخرى','سرطان وأورام جلدية','اضطرابات جلدية أخرى'];
+const ONC=/سرطان|ورم|ميلانوم|melanoma|carcinoma|basal cell|squamous|actinic|BCC|SCC/i;
+const CATS_S=['حب الشباب','جفاف وحساسية','تصبغات وكلف','تجاعيد وشيخوخة ضوئية','حروق','جروح وندوب','دهنية ومسام','أخرى'];
+function fillRc(){const sl=$('#rc');sl.replaceChildren();[['','بدون تصنيف']].concat(($('#rk').value==='skin'?CATS_S:CATS).map(x=>[x,x])).forEach(([v,t])=>{const o=el('option',null,t);o.value=v;sl.append(o)})}
+$('#rk').onchange=fillRc;fillRc();
+const BPf=k=>{const cs=k==='skin'?CATS_S:CATS;return 'الصورة (لقطة شاشة) '+(k==='skin'?'لمشكلة بشرة أو معلومة عناية':'لحالة جلدية')+' وفيها نص شرح مكتوب. اقرأ كل النص الظاهر. أجب بـ JSON فقط: {"name":"اسم الحالة أو المشكلة","category":"إحدى: '+cs.join('، ')+'","features":"ملخص علامات التمييز والتشخيص المكتوبة في الصورة (حتى 50 كلمة)","notes":"مصدر أو نص إضافي إن وُجد"}. إن لم يظهر الاسم استنتجه من النص وإلا اتركه فارغاً.'};
+async function readOne(){const k=$('#rk').value,pl=$('#rn').placeholder;$('#rn').placeholder='جارٍ قراءة الصورة عبر Claude...';
+try{const r=await sample(BPf(k),{images:[ref],cache:false}),j=JSON.parse(r.text.replace(/```json|```/g,'').trim()),cs=k==='skin'?CATS_S:CATS;
+if(j.name&&!$('#rn').value)$('#rn').value=j.name;
+if(j.category&&cs.includes(j.category))$('#rc').value=j.category;
+if((j.notes||j.features)&&!$('#rt').value)$('#rt').value=[j.features,j.notes].filter(Boolean).join(' | ').slice(0,600)}catch(e){}
+$('#rn').placeholder=pl}
+let batch=[];
+$('#bb').onclick=()=>$('#bf').click();
+$('#bf').onchange=async e=>{
+const fs=[...e.target.files];e.target.value='';const kind=$('#bk').value,cats=kind==='skin'?CATS_S:CATS;if(!fs.length)return;
+let useAI=!!sample&&$('#ai').checked;if(!useAI)msg('اكتب اسم كل حالة يدوياً.');
+batch=[];const L=$('#bl');L.replaceChildren();$('#bs').hidden=true;
+for(let i=0;i<fs.length;i++){
+const row=el('div','card'),st=el('div','note','جارٍ قراءة الصورة '+(i+1)+' من '+fs.length+'...');row.append(st);L.append(row);
+try{
+const blob=await shrink(fs[i],1280);
+let j={};if(useAI){try{const r=await sample(BPf(kind),{images:[blob],cache:false});j=JSON.parse(r.text.replace(/```json|```/g,'').trim())}catch(x){j={};if(x&&(x.code==='not_granted'||x.code==='rate_limited'))useAI=false}}
+const it={kind,blob,name:j.name||'',category:cats.includes(j.category)?j.category:cats[cats.length-1],notes:j.notes||'',features:j.features||''};
+row.replaceChildren();const im=el('img','pv');im.src=URL.createObjectURL(blob);im.style.maxHeight='140px';
+const nm=el('input');nm.type='text';nm.setAttribute('list','rl');nm.value=it.name;nm.oninput=()=>{it.name=nm.value};
+const ct=el('select');cats.forEach(c=>{const o=el('option',null,c);o.value=c;ct.append(o)});ct.value=it.category;ct.onchange=()=>{it.category=ct.value};
+const rm=el('button','btn s','حذف');rm.onclick=()=>{it.skip=1;row.remove()};
+const ft=el('textarea');ft.rows=3;ft.value=it.features;ft.oninput=()=>{it.features=ft.value};
+row.append(im,el('label','f','اسم الحالة (مقروء من الصورة؛ نفس الاسم يجمع الصور في مجموعة)'),nm,el('label','f','التصنيف'),ct,el('label','f','علامات التمييز (قابلة للتعديل)'),ft,rm);
+batch.push(it);
+}catch(x){st.textContent='تعذّرت قراءة الصورة '+(i+1)+' ('+(x&&x.code||'خطأ')+'): '+(x&&x.message||'')}
+}
+if(batch.length)$('#bs').hidden=false};
+$('#bs').onclick=async()=>{
+const L=batch.filter(x=>!x.skip&&x.name.trim());if(!L.length){msg('اكتب اسم الحالة لكل صورة');return}
+$('#bs').disabled=true;let k=0,fe='';
+for(const it of L){try{await addLocal({kind:it.kind,name:it.name.trim(),category:it.category||(it.kind==='derm'?autoCat(it.name,''):''),notes:it.notes,features:it.features,blob:it.blob});k++}catch(x){fe=x&&x.name||'خطأ'}}
+batch=[];$('#bl').replaceChildren();$('#bs').hidden=true;$('#bs').disabled=false;msg('تم حفظ '+k+' صورة'+(fe?' وتعذّر الباقي ('+fe+')':''))};
+mkCmp('s','derm',CATS);mkCmp('k','skin',CATS_S);
+loadLocal();try{navigator.storage.persist()}catch(e){}
+buildAI();shareGate();
+(async()=>{
+let own=false;try{const u=await claude.use('user');own=!!(u&&await u.isOwner())}catch(e){}
+document.querySelector('nav button[data-t="lib"]').hidden=SHARE||!(own||typeof claude==='undefined');
+try{sample=await claude.use('sample')}catch(e){}
+try{assets=await claude.use('assets')}catch(e){}
+try{db=await claude.use('db')}catch(e){}
+{const n=$('#libmsg');n.hidden=false;n.textContent=(db&&assets)?'الصور الجديدة تُحفظ في هذا المتصفح بدون اتصال. ما أُضيف سابقاً على السحابة يبقى ظاهراً.':'وضع بدون اتصال: الصور تُحفظ في هذا المتصفح، والمقارنة المحلية تعمل بدون اتصال، أما Claude فيحتاج اتصالاً.'};$('#sy').hidden=!(db&&assets)
+if(db){try{db.collection('refs').onSnapshot(s=>{cref=s.docs.map(d=>({...d.data(),id:d.id}));mergeRefs()},()=>{})}catch(e){}}
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
