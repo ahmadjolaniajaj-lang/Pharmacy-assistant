@@ -66,7 +66,7 @@ img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-
 
 <section id="assess">
 <div class="card" id="cmpbox"><h3>وصف الشكوى</h3><label class="f">اكتب شكوى المريض بكلماتك (مثال: وجع ومغص بالبطن، أو وجع بالقدم والكاحل) فتظهر الأقسام المناسبة</label><input type="text" id="cmpt" autocomplete="off" placeholder="مثال: وجع بالقدم والكاحل"><div id="cmpr"></div></div>
-<div class="card" id="pmbox"><h3>أدوية المريض الحالية</h3><label class="f">اختياري: اكتبها مفصولة بفاصلة فتظهر التداخلات وتُوسم خيارات العلاج المتداخلة</label><input type="text" id="pmed" autocomplete="off" placeholder="مثال: Warfarin, ميتفورمين"><div id="pmr"></div></div>
+<div class="card" id="pmbox"><h3>أدوية المريض الحالية</h3><label class="f">اختياري: اكتبها مفصولة بفاصلة فتظهر التداخلات وتُوسم خيارات العلاج المتداخلة</label><input type="text" id="pmed" autocomplete="off" placeholder="مثال: Warfarin, ميتفورمين"><div id="pmr"></div><button class="btn" id="pmai" type="button">🤖 فحص بالذكاء الاصطناعي</button><div id="pmaio"></div></div>
 <div class="card">
 <h3>بيانات المريض</h3>
 <label class="f">الحالة</label><select id="mod"></select>
@@ -118,7 +118,7 @@ img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-
 </div>
 </section>
 
-<section id="ddi" hidden><div class="card"><h3>التداخلات الدوائية</h3><label class="f">أدوية المريض (افصل بفاصلة)</label><textarea id="ddt" rows="3" placeholder="مثال: Warfarin, Ibuprofen, ميتفورمين"></textarea><div id="ddr"></div></div></section>
+<section id="ddi" hidden><div class="card"><h3>التداخلات الدوائية</h3><label class="f">أدوية المريض (افصل بفاصلة)</label><textarea id="ddt" rows="3" placeholder="مثال: Warfarin, Ibuprofen, ميتفورمين"></textarea><div id="ddr"></div><button class="btn" id="ddai" type="button">🤖 فحص بالذكاء الاصطناعي</button><div id="ddaio"></div></div></section>
 <section id="sup" hidden></section>
 <section id="lib" hidden>
 <div class="card" id="batch"><h3>رفع دفعة صور مكتوب عليها اسم الحالة</h3>
@@ -152,7 +152,7 @@ img.pv{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-
 </main>
 
 <script>
-const SHARE=true;const SHARE_CFG={"to":"زميل","exp":""};
+const SHARE=true;const SHARE_CFG={"to": "زميل", "exp": ""};
 const GUARD=null;
 const LIBIDX=null;
 (function(){const G=GUARD;if(!G)return;
@@ -947,10 +947,10 @@ const GD=[
 ['tram','Tramadol','tramadol|tramal|ترامادول|ترامال'],
 ['maoi','MAOI','phenelzine|tranylcypromine|moclobemide|selegiline|rasagiline|linezolid|مودوبيمايد|سيليجيلين|لينزوليد'],
 ['sum','Triptan','sumatriptan|triptan|imigran|سوماتريبتان|ايميجران|ريزاتريبتان'],
-['cipro','كينولون','ciprofloxacin|levofloxacin|moxifloxacin|ofloxacin|\\bcipro\\b|سيبرو|ليفوفلوكساسين|موكسيفلوكساسين|اوفلوكساسين'],
+['cipro','كينولون','levofloxacin|moxifloxacin|ofloxacin|norfloxacin|ليفوفلوكساسين|موكسيفلوكساسين|ciprofloxacin|levofloxacin|moxifloxacin|ofloxacin|\\bcipro\\b|سيبرو|ليفوفلوكساسين|موكسيفلوكساسين|اوفلوكساسين'],
 ['mac3a','Clarithromycin/Erythromycin','clarithromycin|erythromycin|klacid|كلاريثروميسين|ايريثروميسين|كلاسيد'],
 ['azithro','Azithromycin','azithromycin|zithromax|ازيثروميسين|ازثرومايسين|زيثروماكس'],
-['metro','Metronidazole/Tinidazole','metronidazole|tinidazole|flagyl|ميترونيدازول|تينيدازول|فلاجيل'],
+['metro','Metronidazole/Tinidazole','tinidazole|ornidazole|secnidazole|تينيدازول|ارنيدازول|metronidazole|tinidazole|flagyl|ميترونيدازول|تينيدازول|فلاجيل'],
 ['flu','مضاد فطري آزولي','ketoconazole|posaconazole|fluconazole|itraconazole|voriconazole|miconazole|diflucan|فلوكونازول|ايتراكونازول|فوريكونازول|ميكونازول|ديفلوكان'],
 ['omep','Omeprazole/Esomeprazole','omeprazole|esomeprazole|losec|nexium|اوميبرازول|ايسوميبرازول|لوسك|نكسيوم'],
 ['ppi','PPI','omeprazole|esomeprazole|pantoprazole|lansoprazole|rabeprazole|pantoloc|اوميبرازول|ايسوميبرازول|بانتوبرازول|لانسوبرازول|رابيبرازول|لوسك|نكسيوم'],
@@ -959,7 +959,7 @@ const GD=[
 ['ca','كالسيوم','calcium|caltrate|كالسيوم'],
 ['mg','مغنيسيوم','magnesium|مغنيسيوم|مغنيزيوم|مغنسيوم'],
 ['zn','زنك','zinc|زنك'],
-['tetra','Tetracycline/Doxycycline','doxycycline|tetracycline|minocycline|دوكسيسيكلين|تتراسيكلين|مينوسيكلين'],
+['tetra','Tetracycline/Doxycycline','lymecycline|minocycline|ليمسايكلين|مينوسايكلين|doxycycline|tetracycline|minocycline|دوكسيسيكلين|تتراسيكلين|مينوسيكلين'],
 ['pseud','Pseudoephedrine','pseudoephedrine|sudafed|decongestant|سودوايفدرين|سودافيد|مزيل احتقان'],
 ['digox','Digoxin','digoxin|lanoxin|ديجوكسين|لانوكسين'],
 ['amio','Amiodarone','amiodarone|cordarone|اميودارون|كوردارون'],
@@ -978,7 +978,7 @@ const GD=[
 ['colch','Colchicine','colchicine|كولشيسين'],
 ['theo','Theophylline','theophylline|aminophylline|ثيوفيلين|امينوفيلين'],
 ['mtx','Methotrexate','methotrexate|ميثوتريكسات'],
-['steroid','كورتيزون فموي','prednisolone|prednisone|dexamethasone|methylprednisolone|betamethasone|بريدنيزولون|بريدنيزون|ديكساميثازون|ميثيل بريدنيزولون|كورتيزون'],
+['steroid','كورتيزون فموي','dexamethasone|betamethasone|hydrocortisone|methylprednisolone|ديكساميثازون|بيتاميثازون|هيدروكورتيزون|prednisolone|prednisone|dexamethasone|methylprednisolone|betamethasone|بريدنيزولون|بريدنيزون|ديكساميثازون|ميثيل بريدنيزولون|كورتيزون'],
 ['para','Paracetamol','paracetamol|acetaminophen|panadol|باراسيتامول|بنادول|بانادول|اسيتامينوفين'],
 ['cran','توت بري','cranberry|توت بري|كرانبيري'],
 ['gink','Ginkgo','ginkgo|جنكو|جينكو'],
@@ -1024,7 +1024,7 @@ const GD=[
 ['k','بوتاسيوم','potassium|kcl|slow-?k|بوتاسيوم'],
 ['alc','كحول','alcohol|ethanol|كحول|خمر'],
 ['caf','كافيين','caffeine|coffee|كافيين|قهوه'],
-['bleedh','عشب/مكمل مميّع','garlic|ginger|turmeric|curcumin|omega|fish oil|vitamin e|ثوم|زنجبيل|كركم|اوميجا|اوميغا|زيت السمك'],
+['bleedh','عشب/مكمل مميّع','nigella|حبه البركه|نيجيلا|garlic|ginger|turmeric|curcumin|omega|fish oil|vitamin e|ثوم|زنجبيل|كركم|اوميجا|اوميغا|زيت السمك'],
 ['vitk','فيتامين K','vitamin k|phytonadione|فيتامين ك|فيتامين k'],
 ['folic','حمض الفوليك','folic|folate|فوليك'],
 ['mr','مرخي عضلات','baclofen|cyclobenzaprine|orphenadrine|methocarbamol|thiocolchicoside|chlorzoxazone|eperisone|باكلوفين|اورفينادرين|ميثوكاربامول|ثيوكولشيكوسيد|ميوفيسك'],
@@ -1033,6 +1033,45 @@ const GD=[
 ['terb','Terbinafine','terbinafine|lamisil|تيربينافين|لاميزيل'],
 ['ant','مضاد كولينرجي للمثانة','oxybutynin|solifenacin|tolterodine|اوكسيبوتينين|سوليفيناسين|تولتيرودين'],
 ['ipra','Ipratropium/Tiotropium','ipratropium|tiotropium|atrovent|spiriva|ايبراتروبيوم|تيوتروبيوم|سبيريفا'],
+['retin','ريتينويد فموي (Isotretinoin)','isotretinoin|acitretin|roaccutane|neotigason|ايزوتريتينوين|ايزوتريتينوئين|رواكيوتين|اسيتريتين'],
+['vita','فيتامين A','vitamin a|retinol|ريتينول|فيتامين ايه'],
+['topd','مستحضر جلدي موضعي','benzoyl|adapalene|\\btretinoin|azelaic|mupirocin|fusidic|clotrimazole|miconazole|permethrin|calamine|panthenol|بنزويل|ادابالين|ازيليك|ميوبيروسين|فيوسيدك|كلوتريمازول|بيرميثرين|كالامين|بانثينول'],
+['minox','Minoxidil','minoxidil|مينوكسيديل|مينوكسيدل'],
+['ari5','Finasteride/Dutasteride','finasteride|dutasteride|propecia|avodart|فيناستيريد|دوتاستيريد|بروبيشيا'],
+['aarr','مضاد لانظمية','flecainide|propafenone|فليكاينيد|بروبافينون'],
+['ezet','Ezetimibe','ezetimibe|ezetrol|ايزيتيميب|ايزيترول'],
+['ivab','Ivabradine/Ranolazine','ivabradine|ranolazine|procoralan|ايفابرادين|رانولازين|بروكورلان'],
+['hydral','Hydralazine','hydralazine|هيدرالازين'],
+['antip','Cilostazol/Dipyridamole','cilostazol|dipyridamole|pentoxifylline|persantin|سيلوستازول|ديبيريدامول|بنتوكسيفيلين'],
+['ics','ستيرويد مستنشق','budesonide|fluticasone|beclomethasone|ciclesonide|symbicort|seretide|pulmicort|بوديزونيد|فلوتيكازون|بيكلوميثازون|سيمبيكورت|سيريتايد|بولميكورت'],
+['mont','Montelukast','montelukast|singulair|مونتيلوكاست|سينجيولير'],
+['muco','مقشّع/مذيب مخاط','acetylcysteine|ambroxol|bromhexine|guaifenesin|carbocisteine|mucosolvan|اسيتيل سيستيين|امبروكسول|برومهكسين|جوايفينيسين|كاربوسيستين|موكوسولفان'],
+['loper','Loperamide','loperamide|imodium|لوبيراميد|ايموديوم'],
+['lax','ملين','lactulose|bisacodyl|senna|macrogol|psyllium|duphalac|laxative|لاكتولوز|بيساكوديل|سنا|دوفالاك|ملين'],
+['sucral','Sucralfate','sucralfate|antepsin|سكرالفات|انتيبسين'],
+['gi2','مضاد تشنج/غازات/كبد','mebeverine|simethicone|ursodeoxycholic|ursofalk|duspatalin|ميبيفيرين|سيميثيكون|اورسوديوكسيكوليك|دسباتالين'],
+['mesal','Mesalazine','mesalazine|mesalamine|pentasa|ميسالازين|بنتاسا'],
+['anthel','مضاد طفيليات/ديدان','albendazole|mebendazole|ivermectin|praziquantel|nitazoxanide|albenza|alinia|البندازول|ميبندازول|ايفرمكتين|برازيكوانتيل|نيتازوكسانيد|الينيا'],
+['osel','Oseltamivir','oseltamivir|tamiflu|اوسيلتاميفير|تاميفلو'],
+['fosfo','Fosfomycin','fosfomycin|monuril|فوسفوميسين|مونوريل'],
+['lin','Linezolid','linezolid|zyvox|لينزوليد|زيفوكس'],
+['aminog','أمينوغليكوزيد','gentamicin|amikacin|tobramycin|streptomycin|جنتاميسين|اميكاسين|توبرامايسين'],
+['tb','دواء سل','isoniazid|ethambutol|pyrazinamide|ايزونيازيد|ايثامبوتول|بيرازيناميد'],
+['tamox','Tamoxifen/Letrozole','tamoxifen|letrozole|anastrozole|nolvadex|femara|تاموكسيفين|ليتروزول|اناستروزول'],
+['estro','هرمونات أنثوية','estradiol|premarin|progesterone|dydrogesterone|duphaston|utrogestan|clomiphene|clomid|ايستراديول|بروجسترون|دوفاستون|اوتروجيستان|كلوميفين'],
+['antith','مضاد غدة درقية','carbimazole|methimazole|propylthiouracil|neomercazole|كاربيمازول|ميثيمازول|بروبيل ?ثيوراسيل|نيومركازول'],
+['dem','Donepezil/Memantine','donepezil|memantine|aricept|دونيبيزيل|ميمانتين|اريسبت'],
+['ldopa','Levodopa/باركنسون','levodopa|carbidopa|sinemet|pramipexole|ropinirole|ليفودوبا|سينيميت|براميبيكسول'],
+['bus','Buspirone','buspirone|buspar|بوسبيرون'],
+['hydrox','Hydroxyzine','hydroxyzine|atarax|هيدروكسيزين|اتاراكس'],
+['mela','Melatonin','melatonin|ميلاتونين'],
+['adhd','منبّه ADHD','methylphenidate|ritalin|atomoxetine|ميثيلفينيديت|ريتالين|اتوموكسيتين'],
+['lic','عرق السوس','licorice|liquorice|عرق السوس|عرق سوس'],
+['gluco','Glucosamine','glucosamine|chondroitin|جلوكوزامين|كوندرويتين'],
+['grape','جريب فروت','grapefruit|جريب فروت|جريبفروت|غريب فروت|ليمون هندي'],
+['vitc','فيتامين C','vitamin c|ascorbic|فيتامين سي|فيتامين c'],
+['b12','فيتامين B12','b12|cobalamin|methylcobalamin|cyanocobalamin|فيتامين ب12|ميثيل ?كوبالامين'],
+['orli','Orlistat','orlistat|xenical|اورليستات|زينيكال'],
 ['serr','Serratiopeptidase','serratiopeptidase|serrapeptase|serodase|سيراتيوبيبتيداز|سيراتيوبيبتيدايز|سيروداز'],
 ['escin','Escin / Aescin','escin|aescin|horse chestnut|reparil|ايسين|ريباريل|كستناء الحصان']
 ];
@@ -1099,7 +1138,32 @@ const DDR=[
 ['terb','ssri|tca|bb|apsy','c','يثبط CYP2D6 فيرفع مستوى هذه الأدوية'],
 ['ant','hyo|sed|tca','c','أثر مضاد كولينرجي مضاعف'],['ipra','hyo|ant|tca','c','أثر مضاد كولينرجي مضاعف'],
 ['pde5','mac3a|flu','c','يرفع مستوى مثبط PDE5؛ خفّض الجرعة'],
-['ppi','mtx','c','يرفع Methotrexate بالجرعات العالية']
+['ppi','mtx','c','يرفع Methotrexate بالجرعات العالية'],
+['retin','tetra','m','خطر ارتفاع الضغط داخل الجمجمة؛ ممنوع'],['retin','vita','m','سمية فيتامين A؛ ممنوع'],['retin','mtx','m','سمية كبدية'],['retin','alc','c','يزيد الدهون الثلاثية وسمية الكبد'],['retin','ocp','c','قد يقلل فعالية حبوب البروجستيرون وحدها؛ يلزم منع حمل موثوق أثناء العلاج'],
+['lin','ssri|maoi|tram|mirt|traz|tca|sum|dxm','m','خطر متلازمة السيروتونين'],['lin','pseud','m','ارتفاع الضغط'],
+['aminog','diur|nsaid','c','سمية كلوية وأذنية'],
+['minox','bb|ccb|acei|arb|diur|alpha','c','هبوط ضغط (Minoxidil الفموي)'],
+['aarr','bb|ccb','m','بطء قلب وتثبيط انقباض القلب'],['aarr','tca|ssri|terb','c','يرفع مستوى مضاد اللانظمية (CYP2D6)'],
+['hydral','bb|ccb|acei|arb|diur|alpha|nitr|pde5','c','هبوط ضغط'],
+['antip','warf|noac|asa|clop|p2y|hep','c','يزيد خطر النزف'],
+['ics','flu|mac3a','c','يرفع مستوى الستيرويد المستنشق'],
+['sucral','cipro|levo|warf|tetra','c','يقلل الامتصاص؛ فاصل ساعتين'],
+['lax','digox|diur','c','الاستعمال المزمن يخفض البوتاسيوم'],
+['tb','alc|para','m','سمية كبدية'],
+['tamox','ssri','c','Fluoxetine وParoxetine يقللان فعالية Tamoxifen'],['tamox','warf','m','Tamoxifen يرفع INR'],
+['estro','ind','c','يخفض مستوى الهرمونات'],['estro','levo','c','الإستروجين يزيد الحاجة لـ Levothyroxine'],
+['antith','warf','c','يتغير تأثير Warfarin مع تغيّر حالة الغدة'],
+['dem','hyo|ant|tca','c','يضاد التأثير'],
+['ldopa','maoi','m','أزمة ارتفاع ضغط'],['ldopa','apsy|mcp','c','يضاد تأثير Levodopa'],['ldopa','iron','c','يقلل امتصاص Levodopa'],
+['bus','maoi','m','أزمة ارتفاع ضغط'],['bus','ssri','c','احتمال متلازمة السيروتونين'],['bus','flu|mac3a','c','يرفع مستوى Buspirone'],
+['hydrox','sed|benzo|opi|gaba|alc','c','زيادة التهدئة'],
+['adhd','maoi','m','أزمة ارتفاع ضغط'],['adhd','pseud','c','ارتفاع ضغط وخفقان'],
+['lic','diur','c','هبوط البوتاسيوم'],['lic','digox','m','هبوط البوتاسيوم يزيد سمية Digoxin'],['lic','acei|arb|kspar','c','يضعف خفض الضغط'],
+['gluco','warf','c','قد يرفع INR'],
+['grape','statin','c','يرفع مستوى Simvastatin وAtorvastatin'],['grape','ccb','c','يرفع مستوى حاصرات الكالسيوم'],['grape','cyc','m','يرفع مستوى مثبط المناعة'],
+['vitc','warf','c','الجرعات العالية جداً قد تخفض INR'],
+['b12','metf','c','Metformin يخفض B12 على المدى الطويل؛ راقب'],['b12','ppi|h2','c','يقلل امتصاص B12 على المدى الطويل'],
+['orli','levo|warf|cyc','c','يقلل امتصاص الدواء؛ باعد 4 ساعات']
 ];
 let PMED='';
 function ddGroups(t){const x=CNRM(t),g=new Set();for(const k in GX)if(GX[k].re.test(x))g.add(k);return g}
@@ -1504,6 +1568,19 @@ const cfg={to,exp};if(cd){cfg.s=Math.random().toString(36).slice(2,8);cfg.h=h53(
 const idx=[];try{for(const k of ['derm','skin'])idx.push(...await localItems(k))}catch(e){}
 const out=SRC.replace('const SHARE='+'false;','const SHARE=true;const SHARE_CFG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';').replace('const LIBIDX='+'null;','const LIBIDX='+JSON.stringify({items:idx}).replace(/</g,'\\u003c')+';');
 await saveFile('pharmacy-assistant-'+to.replace(/[^\w\u0600-\u06FF]+/g,'_')+'.html',new Blob([out],{type:'text/html'}));msg('تم إنشاء نسخة '+to)};
+async function aiDDI(o){const ms=PMED.split(/[,،;؛\n+]+/).map(x=>x.trim()).filter(x=>x.length>1);
+if(ms.length<1){o.textContent='اكتب أدوية المريض أولاً';return}
+o.textContent='جارٍ الفحص...';try{const ST=await checkEngines(),CL=ST.use.filter(x=>x!=='local');
+if(!CL.length){o.textContent='يتطلب هذا الفحص محركاً ذكياً مفعّلاً (Claude أو ChatGPT أو Gemini) من الإعدادات.';return}
+const q='أنت صيدلاني سريري. الأدوية: '+ms.join('، ')+'. حلّل التداخلات الدوائية بين كل زوج منها (بما في ذلك المكمّلات والأعشاب والكحول إن ذُكرت)، وأخبرني بأي اسم لم تتعرف عليه. أجب بـ JSON فقط: {"interactions":[{"drugs":["",""],"severity":"high|moderate|low","effect":"الأثر باختصار بالعربية","action":"التوصية العملية للصيدلاني"}],"unrecognized":[]}. لا تخترع تداخلاً؛ وإن لم تجد تداخلات مهمة فاترك المصفوفة فارغة.';
+let j=null,by='';for(const id of CL){try{j=parseJ(await withTO(callEngine(id,q,[]),TO));if(j&&Array.isArray(j.interactions)){by=id;break}}catch(e){}}
+if(!j||!Array.isArray(j.interactions)){o.textContent='تعذّر الفحص الآن. حاول لاحقاً.';return}
+o.replaceChildren();const ic={high:'🔴',moderate:'🟠',low:'🟡'};
+j.interactions.forEach(x=>o.append(el('div','note',(ic[x.severity]||'🟡')+' '+(x.drugs||[]).join(' + ')+': '+(x.effect||'')+(x.action?' — '+x.action:''))));
+if(!j.interactions.length)o.append(el('div','note','لم يجد النموذج تداخلات مهمة بين هذه الأدوية.'));
+if((j.unrecognized||[]).length)o.append(el('div','note','لم يتعرف على: '+j.unrecognized.join('، ')));
+o.append(el('div','note','نتيجة ذكاء اصطناعي ('+LBL[by]+') وليست مرجعاً دوائياً؛ تأكد من Lexicomp أو Medscape قبل الصرف.'))}catch(e){o.textContent='تعذّر الفحص: '+(e.message||e)}}
+[['ddai','ddaio'],['pmai','pmaio']].forEach(([b,o])=>{const B=$('#'+b);if(!B)return;B.hidden=SHARE;B.onclick=()=>aiDDI($('#'+o))});
 function mkCmp(P,kind,cats){
 let patient=null;const pr=()=>{const e=$('#'+P+'r');return !!(e&&e.checked)};let lastCmp=null;
 $('#'+P+'b').onclick=()=>$('#'+P+'f').click();$('#'+P+'g').onclick=()=>$('#'+P+'h').click();
